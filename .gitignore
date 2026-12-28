@@ -13,3 +13,7 @@ __pycache__/
 # Extension secret, written by radar.py serve
 extension/config.js
 data/output_dir
+
+# Interview prep content is personal: stories and reported company loops stay local (served from data/prep_bank.json)
+prep/behavioral.json
+prep/companies.json

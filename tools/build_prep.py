@@ -79,7 +79,10 @@ def main():
     bank = {"rounds": rounds, "companies": companies()}
     data = json.dumps(bank, ensure_ascii=False, separators=(",", ":"))
     bank = dict(v=hashlib.sha1(data.encode()).hexdigest()[:10], **bank)
-    data = json.dumps(bank, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("<!--", "<\\!--")
+    os.makedirs(os.path.join(D, "data"), exist_ok=True)
+    with open(os.path.join(D, "data", "prep_bank.json"), "w") as fh:  # private: served by radar.py at /api/prep_bank, never in the page
+        fh.write(json.dumps(bank, ensure_ascii=False, separators=(",", ":")))
+    data = '{"v":"","rounds":{},"companies":{"companies":[]}}'  # the page starts empty and fetches the bank
     f = os.path.join(D, "web", "index.html")
     html = open(f).read()
     # The old checklist page this replaces.
@@ -91,7 +94,7 @@ def main():
     for r in ROUNDS:
         d = rounds.get(r)
         print(f"{r:11}", "missing" if not d else f"{len(d['units'])} units, {sum(len(u['tasks']) for u in d['units'])} tasks, {len(d['cheats'])} cards, {len(d['sources'])} sources")
-    print("companies  ", len(bank["companies"]["companies"]), "| page data", round(len(data) / 1024), "KB")
+    print("companies  ", len(bank["companies"]["companies"]), "| written to data/prep_bank.json")
 
 
 if __name__ == "__main__":

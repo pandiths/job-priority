@@ -2071,6 +2071,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(outreach.history(db()))
         if u.path == "/api/followups":
             return self.reply(followups())
+        if u.path == "/api/prep_bank":
+            try:
+                with open(os.path.join(D, "data", "prep_bank.json"), "rb") as fh:
+                    return self.reply(fh.read())
+            except OSError:
+                return self.reply({"v": "", "rounds": {}, "companies": {"companies": []}})
         if u.path == "/api/referral_contacts":
             return self.reply(referral_contacts(c))
         if u.path == "/api/referrals":

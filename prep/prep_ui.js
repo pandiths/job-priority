@@ -2,6 +2,8 @@
 // Progress lives in the study table through /api/study: "pb-<task>" = task done, "ps-<task>" = review again,
 // "pd-<YYYY-MM-DD>-<round>" = that round's daily block was done on that day.
 const BANK=(()=>{try{return JSON.parse($("#prepBank").textContent)}catch{return{v:"",rounds:{},companies:{companies:[]}}}})();
+// The content is private (data/prep_bank.json, written by tools/build_prep.py) and comes from the server, not the page.
+fetch("/api/prep_bank").then(r=>r.json()).then(d=>{if(d&&d.rounds){Object.assign(BANK,d);if(["prep","learn"].includes(view))render()}}).catch(()=>{});
 const P_NAME={dsa:"DSA coding",aicode:"AI-assisted coding",sysdesign:"System design",mldesign:"ML / LLM design",mlconcepts:"ML concepts",behavioral:"Behavioral"};
 const P_ORDER=Object.keys(P_NAME);
 const P_DAILY=[["dsa",2,45],["mlconcepts",6,15],["behavioral",1,10]];   // every day: round, tasks, minutes
