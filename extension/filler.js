@@ -37,13 +37,20 @@ window.__jr = (() => {
     let t = e.labels && e.labels.length ? [...e.labels].map((l) => l.innerText).join(" ") : "";
     if (!t && e.getAttribute("aria-labelledby")) t = e.getAttribute("aria-labelledby").split(/\s+/).map((i) => byId(e, i)?.innerText || "").join(" ");
     if (!t) t = e.getAttribute("aria-label") || "";
-    for (let c = e, i = 0; !t && c && i < 8; i++) {
+    // A label that is only a required mark ("*") is not the question: component forms (SmartRecruiters) keep the
+    // real text several hosts up, in a label-content slot.
+    const real = (s) => /[a-z0-9]/i.test(s || "");
+    if (!real(t)) t = "";
+    for (let c = e, i = 0; !t && c && i < 12; i++) {
       c = up(c);
       if (!c) break;
-      if (c.shadowRoot && (c.getAttribute("label") || c.getAttribute("aria-label"))) { t = c.getAttribute("label") || c.getAttribute("aria-label"); break; }
-      const pool = [...c.querySelectorAll("label, legend, [class*='label' i], [class*='question' i]"), ...(c.shadowRoot ? c.shadowRoot.querySelectorAll("label, legend, [class*='label' i]") : [])];
-      const l = pool.find((x) => !x.contains(e) && text(x));
+      if (c.shadowRoot && real(c.getAttribute("label") || c.getAttribute("aria-label"))) { t = c.getAttribute("label") || c.getAttribute("aria-label"); break; }
+      const pool = [...c.querySelectorAll("label, legend, [slot='label-content'], [class*='label' i], [class*='question' i]"), ...(c.shadowRoot ? c.shadowRoot.querySelectorAll("label, legend, [class*='label' i]") : [])];
+      const l = pool.find((x) => !x.contains(e) && real(text(x)));
       if (l) t = text(l);
+      // No label element at all (Rippling's written questions): the smallest block that holds this field alone
+      // and some text carries the question. Checked before climbing to a label that belongs to another field.
+      else if (!c.shadowRoot && c.querySelectorAll && c.querySelectorAll("input:not([type=hidden]), textarea, select").length === 1 && real(text(c)) && text(c).length <= 400) t = text(c);
     }
     return clean(t || e.placeholder || e.name || "");
   };
@@ -59,7 +66,8 @@ window.__jr = (() => {
     return "";
   };
   const dateGroup = (e) => { for (let c = up(e), i = 0; c && i < 6; i++, c = up(c)) { const l = c.querySelectorAll && [...c.querySelectorAll("label, legend")].find((x) => !x.contains(e) && text(x) && !/^(month|year|day|mm|yyyy|dd)$/i.test(text(x))); if (l) return text(l); } return ""; };
-  const optText = (e) => clean((e.labels && e.labels[0] && text(e.labels[0])) || e.getAttribute("aria-label") || (e.parentElement && text(e.parentElement)) || e.value);
+  const real1 = (x) => !!(x && /[a-z0-9]/i.test(text(x)));
+  const optText = (e) => e.tagName === "BUTTON" ? clean(text(e)) : e.getAttribute("role") === "radio" && e.getAttribute("label") ? clean(e.getAttribute("label")) : e.getAttribute("role") === "radio" && real1(byId(e, e.getAttribute("aria-labelledby") || "")) ? clean(text(byId(e, e.getAttribute("aria-labelledby")))) : clean((e.labels && e.labels[0] && text(e.labels[0])) || e.getAttribute("aria-label") || (e.parentElement && text(e.parentElement)) || e.value);
   const groupQ = (els) => {
     const lg = els[0].closest("fieldset")?.querySelector("legend")?.innerText;
     if (lg) return clean(lg);
@@ -68,7 +76,12 @@ window.__jr = (() => {
     if (rg?.getAttribute("aria-labelledby")) return clean(byId(rg, rg.getAttribute("aria-labelledby"))?.innerText);
     const opts = els.map(optText);
     for (let c = els[0].parentElement, i = 0; c && i < 6; i++, c = c.parentElement) {
-      if (els.every((x) => c.contains(x)) && c.innerText.length > opts.join(" ").length + 3) { let t = c.innerText; for (const o of opts) t = t.replace(o, ""); return clean(t); }
+      if (!els.every((x) => c.contains(x))) continue;
+      // The question is the box's text minus the options. Options are dropped as whole lines or whole words only
+      // ("No" must not be cut out of "ServiceNow"); component forms keep option text out of innerText altogether.
+      let t = c.innerText.split("\n").map((l) => l.trim()).filter((l) => l && !opts.includes(clean(l))).join(" ");
+      for (const o of opts) t = t.replace(new RegExp("(^|\\s)" + o.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=\\s|$)"), " ");
+      if (clean(t).length > 3) return clean(t);
     }
     return "";
   };
@@ -87,8 +100,31 @@ window.__jr = (() => {
       if (tag === "input" && !/^(file|radio|checkbox)$/.test(type) && role !== "combobox" && role !== "spinbutton" && (e.tabIndex === -1 || e.getAttribute("aria-hidden") === "true" || getComputedStyle(e).opacity === "0")) continue;
       if (type === "file") { const c = closest(up(e) || e, "div, label, section, [class*='drop' i]") || up(e); if (!vis(e) && !(c && vis(c))) continue; }
       else if (!vis(e) && type !== "radio" && type !== "checkbox") continue;
+      // Yes/No questions drawn as two buttons over a hidden checkbox (Ashby): a radio with options Yes and No.
+      // Ticking the checkbox would only mean "Yes", and these are not consents.
+      if (type === "checkbox" && !vis(e)) {
+        let box = up(e), btns = [];
+        for (let i = 0; box && i < 4; i++, box = up(box)) { btns = [...box.querySelectorAll("button")].filter((b) => vis(b) && /^(yes|no)$/i.test(text(b))); if (btns.length) break; }
+        if (btns.length === 2) {
+          seen.add(e);
+          const n = id++;
+          btns.forEach((b, k) => b.setAttribute("data-jr-opt", n + "|" + k));
+          let label = "";
+          for (let c = box, i = 0; c && i < 4 && !label; i++, c = up(c)) { const l = c.querySelector && c.querySelector("label, legend, [class*='label' i], [class*='question' i]"); if (l && !/^(yes|no)$/i.test(text(l))) label = text(l); }
+          if (!label) { let t = text(up(box) || box); for (const b of btns) t = t.replace(text(b), ""); label = clean(t); }
+          const on = btns.find((b) => /active|selected/i.test(b.className) || b.getAttribute("aria-pressed") === "true");
+          fields.push({ id: n, type: "radio", label, required: req(e, label), options: btns.map((b) => clean(text(b))), value: on ? clean(text(on)) : "" });
+          continue;
+        }
+      }
+      // A hidden native radio that mirrors a drawn option (Rippling: role=radio boxes plus aria-hidden inputs in the
+      // same group) is the same question, not a second one.
+      if (type === "radio" && e.getAttribute("aria-hidden") === "true" && e.closest("[role=radiogroup]")?.querySelector("[role=radio]:not(input)")) { seen.add(e); continue; }
       if (type === "radio" || role === "radio" || type === "checkbox") {
-        const group = type === "checkbox" && !e.name ? [e] : role === "radio" ? [...(e.closest("[role=radiogroup]") || e.parentElement).querySelectorAll("[role=radio]")] : [...e.getRootNode().querySelectorAll(`input[type="${type}"][name="${CSS.escape(e.name)}"]`)];
+        // Checkboxes with no name that sit together in one "checkboxes" box are one question's options (Phenom's
+        // demographic page: "I have a disability*" Yes / No / I don't wish to answer), not separate questions.
+        const cbBox = type === "checkbox" && !e.name ? e.closest(".checkboxes") : null, mates = cbBox ? [...cbBox.querySelectorAll("input[type=checkbox]")].filter((x) => !x.name) : [];
+        const group = type === "checkbox" && !e.name ? (mates.length > 1 ? mates : [e]) : role === "radio" ? [...(e.closest("[role=radiogroup]") || e.parentElement).querySelectorAll("[role=radio]")] : [...e.getRootNode().querySelectorAll(`input[type="${type}"][name="${CSS.escape(e.name)}"]`)];
         const shown = group.filter((x) => vis(x) || vis(x.parentElement) || (x.labels && x.labels[0] && vis(x.labels[0])));
         group.forEach((x) => seen.add(x));
         if (!shown.length) continue;
@@ -99,7 +135,9 @@ window.__jr = (() => {
           const l = optText(shown[0]);
           fields.push({ id: n, type: "checkbox", label: clean(l.length > 15 ? l : groupQ(shown) + " " + l), required: req(shown[0], l), value: on(shown[0]) ? "checked" : "" });
         } else {
-          const label = groupQ(shown);
+          // In a "checkboxes" box the question is the text just outside it; the page's legend is not this question.
+          const own = mates.length > 1 && up(cbBox) ? clean(text(up(cbBox)).replace(text(cbBox), "")) : "";
+          const label = own.length > 3 ? own : groupQ(shown);
           fields.push({ id: n, type: type === "checkbox" ? "checkbox group" : "radio", label, required: shown.some((x) => req(x, label)), options: shown.map(optText), value: shown.filter(on).map(optText).join("; ") });
         }
         continue;
@@ -121,14 +159,36 @@ window.__jr = (() => {
         // Upload buttons often say only "Attach"; the surrounding block names the document (Resume/CV, Cover Letter).
         let fl = label;
         for (let c = up(e), i = 0; c && i < 8 && (!fl || fl.length < 12 || (/^(attach|upload|browse|choose)/i.test(fl) && fl.length < 30)); i++, c = up(c)) if (text(c).length > 6) fl = text(c).slice(0, 120);
+        // A label that names no document at all ("You are applying for -") is the page's text, not this upload's:
+        // the nearest block around the hidden input that does name one ("Upload Resume") is the real label.
+        const DOC = /resume|résumé|\bcv\b|curriculum|cover letter|attach|upload|document|transcript|portfolio|\bfiles?\b/i;
+        if (!DOC.test(fl)) for (let c = up(e), i = 0; c && i < 5; i++, c = up(c)) { const t = text(c); if (t.length > 6 && DOC.test(t)) { fl = t.slice(0, 160); break; } }
+        // The field's own box: the largest ancestor holding no other upload. Its text carries the hint under the label
+        // ("Additional Attachments" + "Cover Letter, Portfolio, …"), and filenames outside it belong to other uploads.
+        let own = null;
+        for (let c = up(e), i = 0; c && i < 8; i++, c = up(c)) { if (!c.querySelectorAll || c.querySelectorAll("input[type=file]").length > 1 || c.querySelector("input:not([type=file]):not([type=hidden]), select, textarea") || text(c).length > 300) break; own = c; }
+        const ownText = own ? text(own) : "";
+        if (ownText.length > fl.length && ownText.toLowerCase().includes(fl.toLowerCase().slice(0, 20))) fl = ownText.slice(0, 160);
         const h = hints(e);
         let uploaded = e.files && e.files.length ? e.files[0].name : "";
-        for (let c = up(e), i = 0; !uploaded && c && i < 6; i++, c = up(c)) { const m = (text(c) + " " + [...(c.querySelectorAll ? c.querySelectorAll("[aria-label]") : [])].map((x) => x.getAttribute("aria-label")).join(" ")).match(/[\w.-]+\.(pdf|docx?)\b/i); if (m) uploaded = m[0]; }
+        for (let c = up(e), i = 0; !uploaded && c && i < 6; i++, c = up(c)) { if (!own || !own.contains(c)) break; const m = (text(c) + " " + [...(c.querySelectorAll ? c.querySelectorAll("[aria-label]") : [])].map((x) => x.getAttribute("aria-label")).join(" ")).match(/[\w.-]+\.(pdf|docx?)\b/i); if (m) uploaded = m[0]; }
         fields.push({ id: n, type: "file", label: (h ? `[section: ${h}] ` : "") + fl, required: req(e, fl), value: uploaded });
       } else {
         const shown = spin && byId(e, e.id.replace(/-input$/, "-display"));
         fields.push({ id: n, type: spin ? "date part" : tag === "textarea" ? "textarea" : type || "text", label, required: req(e, label), value: shown ? (/^(mm|yyyy|dd)$/i.test(text(shown)) ? "" : text(shown)) : clean(e.value) });
       }
+    }
+    // Upload tiles with no file input until their button is pressed (SAP SuccessFactors: "Upload a CV" opens a small
+    // "Upload from Device" box, and the input exists only inside it). The tile's button stands in for the field.
+    for (const b of all("[id$='_attachIcon']")) {
+      const pre = b.id.slice(0, -"_attachIcon".length), tile = byId(b, pre + "_attach");
+      if (!tile || !vis(tile) || outside(b)) continue;
+      const lab = byId(b, (b.getAttribute("aria-labelledby") || "").split(" ")[0]);
+      const label = clean((lab ? text(lab) : "").replace(/\*/g, "")) || text(byId(b, pre + "_attachLabel") || tile).slice(0, 80);
+      const name = byId(b, pre + "_attachDownloadLabelLink");
+      const n = id++;
+      b.setAttribute("data-jr", n);
+      fields.push({ id: n, type: "file", label, required: !!(lab && lab.querySelector(".requiredField")) || /required/i.test(text(byId(b, pre + "_ariaAttachLabel") || b)), value: tile.classList.contains("successBtn") && name ? clean(name.title || text(name)) : "" });
     }
     return { fields, password };
   }
@@ -139,7 +199,8 @@ window.__jr = (() => {
       if (f.type !== "combobox" || f.value) continue;
       const el = one(`[data-jr="${f.id}"]`);
       press(el.closest("[class*='control' i]") || el); el.focus(); await sleep(500);
-      f.options = [...new Set(all("[role=option], [data-automation-id=promptOption]").filter(vis).map(text).filter(Boolean))].slice(0, 120);
+      if (!optionEls(el).length) { press(el); await sleep(400); } // some lists open only on a click on the box itself
+      f.options = [...new Set(optionEls(el).map(text).filter(Boolean))].slice(0, 120);
       key(el, "Escape"); el.blur(); await sleep(150);
       if (!f.options.length) delete f.options;
       else if (f.options.length >= 100) f.options_partial = true; // long lists load more as you type
@@ -159,8 +220,16 @@ window.__jr = (() => {
     el.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
   };
   const typeText = (el, v) => { el.focus(); setValue(el, v); el.dispatchEvent(new Event("change", { bubbles: true, composed: true })); el.dispatchEvent(new FocusEvent("blur")); el.blur(); };
-  const findOption = (want) => {
+  // The options of an open dropdown. Most sites mark them role=option. Oracle Recruiting (Ford, JPMorgan) lists
+  // them as grid cells inside the list its input points at with aria-controls.
+  const optionEls = (el) => {
     const os = all("[role=option], [data-automation-id=promptOption]").filter(vis);
+    if (os.length) return os;
+    const list = el && el.getAttribute && document.getElementById(el.getAttribute("aria-controls") || "");
+    return list ? [...list.querySelectorAll("[role=gridcell]")].filter(vis) : [];
+  };
+  const findOption = (want, el) => {
+    const os = optionEls(el);
     return os.find((o) => norm(text(o)) === norm(want)) || os.find((o) => norm(text(o)).startsWith(norm(want)));
   };
   const fileFrom = (f) => { const b = atob(f.b64), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new File([u], f.name, { type: "application/pdf" }); };
@@ -182,14 +251,27 @@ window.__jr = (() => {
     if (a.type === "file") {
       const f = a.answer === "RESUME" ? files.resume : a.answer === "COVER" ? files.cover : null;
       if (!f || !f.b64) return false;
-      const dt = new DataTransfer(); dt.items.add(fileFrom(f)); el.files = dt.files;
-      el.dispatchEvent(new Event("input", { bubbles: true, composed: true })); el.dispatchEvent(new Event("change", { bubbles: true, composed: true }));
+      const put = (inp) => { const dt = new DataTransfer(); dt.items.add(fileFrom(f)); inp.files = dt.files; inp.dispatchEvent(new Event("input", { bubbles: true, composed: true })); inp.dispatchEvent(new Event("change", { bubbles: true, composed: true })); };
+      if (el.tagName !== "INPUT") {
+        // An upload tile: press it, give the file to the input that appears, and count it only once the tile names the file.
+        const had = new Set(all("input[type=file]")), tile = byId(el, el.id.replace(/_attachIcon$/, "_attach"));
+        el.click();
+        let inp = null;
+        for (let i = 0; i < 20 && !inp; i++) { await sleep(300); inp = all("input[type=file]").find((x) => !had.has(x)); }
+        if (!inp) return false;
+        put(inp);
+        // Done when the upload box has closed and the tile shows this file's name (a tile that held an older file is not proof).
+        for (let i = 0; i < 60; i++) { await sleep(500); if (!inp.isConnected && tile && tile.classList.contains("successBtn") && text(tile).includes(f.name)) return true; }
+        return false;
+      }
+      put(el);
       await sleep(1500); return true;
     }
     if (a.type === "combobox") {
       press(el.closest("[class*='control' i]") || el); el.focus(); await sleep(400);
-      let o = findOption(a.answer);
-      if (!o && el.tagName === "INPUT") { setValue(el, a.answer); await sleep(1300); o = findOption(a.answer); }
+      if (!optionEls(el).length) { press(el); await sleep(400); }
+      let o = findOption(a.answer, el);
+      if (!o && el.tagName === "INPUT") { setValue(el, a.answer); await sleep(1300); o = findOption(a.answer, el); }
       if (!o) { if (el.tagName === "INPUT") setValue(el, ""); key(el, "Escape"); el.blur(); return false; }
       press(o); await sleep(300); el.blur(); return true;
     }
@@ -232,7 +314,7 @@ window.__jr = (() => {
     const failed = [], dateParts = [];
     for (const a of list) {
       const f = scanned.get(a.id);
-      if (!f || (f.value && !a.replace) || NEVER.test(f.label)) continue;
+      if (!f || (f.value && !a.replace) || (NEVER.test(f.label) && !a.standing)) continue; // standing: a visa answer from the applicant's own standing answers
       if (f.type === "date part") { const el = one(`[data-jr="${a.id}"]`); if (el) dateParts.push({ el, answer: a.answer, label: f.label }); continue; }
       let ok = false;
       try { ok = await fillOne({ ...a, type: f.type }, files); } catch { ok = false; }

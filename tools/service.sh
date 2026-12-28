@@ -5,6 +5,8 @@
 #   tools/service.sh status     is it running, and is the job-search Chrome up
 #   tools/service.sh logs       follow the server log
 #   tools/service.sh uninstall  stop it and remove the LaunchAgent
+#   tools/service.sh schedule-scan [HH]  scan every day at HH:00 (default 03), keeping the Mac awake until it ends
+#   tools/service.sh unschedule-scan     stop the daily scan
 set -euo pipefail
 
 LABEL=com.jobradar.server
@@ -107,11 +109,55 @@ uninstall() {
   echo "Removed. Start it by hand with: python3 radar.py serve"
 }
 
+SCAN_LABEL=com.jobradar.scan
+SCAN_PLIST="$HOME/Library/LaunchAgents/$SCAN_LABEL.plist"
+
+schedule_scan() {
+  local hour="${1:-3}"
+  hour=$((10#$hour))
+  [ "$hour" -ge 0 ] && [ "$hour" -le 23 ] || { echo "Hour must be 0-23"; exit 2; }
+  mkdir -p "$LOGS" "$(dirname "$SCAN_PLIST")"
+  # Python.app runs directly (it has Full Disk Access; a wrapper like caffeinate would be refused ~/Documents).
+  # --keep-awake makes the scan hold off idle sleep until it ends. If the Mac is asleep at that hour,
+  # launchd runs the missed scan once when it wakes. The scan's own 6-hour limit still applies.
+  cat >"$SCAN_PLIST" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>$SCAN_LABEL</string>
+  <key>ProgramArguments</key>
+  <array><string>$PY</string><string>$D/radar.py</string><string>scan</string><string>--no-notify</string><string>--keep-awake</string></array>
+  <key>WorkingDirectory</key><string>$D</string>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>$NODE_BIN:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string></dict>
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>$hour</integer><key>Minute</key><integer>0</integer></dict>
+  <key>ProcessType</key><string>Background</string>
+  <key>LowPriorityIO</key><true/>
+  <key>StandardOutPath</key><string>$LOGS/scan.log</string>
+  <key>StandardErrorPath</key><string>$LOGS/scan.log</string>
+</dict>
+</plist>
+PLIST
+  launchctl print "$TARGET/$SCAN_LABEL" >/dev/null 2>&1 && launchctl bootout "$TARGET/$SCAN_LABEL" || true
+  launchctl bootstrap "$TARGET" "$SCAN_PLIST"
+  printf "Daily scan scheduled for %02d:00. Log: %s/scan.log\n" "$hour" "$LOGS"
+}
+
+unschedule_scan() {
+  launchctl print "$TARGET/$SCAN_LABEL" >/dev/null 2>&1 && launchctl bootout "$TARGET/$SCAN_LABEL" || true
+  rm -f "$SCAN_PLIST"
+  echo "Daily scan removed."
+}
+
 case "${1:-status}" in
   install) install ;;
   deploy) deploy ;;
   status) status ;;
   logs) tail -f "$LOGS/server.log" ;;
   uninstall) uninstall ;;
-  *) echo "usage: $0 install|deploy|status|logs|uninstall"; exit 2 ;;
+  schedule-scan) schedule_scan "${2:-3}" ;;
+  unschedule-scan) unschedule_scan ;;
+  *) echo "usage: $0 install|deploy|status|logs|uninstall|schedule-scan [HH]|unschedule-scan"; exit 2 ;;
 esac

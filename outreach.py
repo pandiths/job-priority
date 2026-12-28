@@ -9,6 +9,7 @@ password = a Google app password).
 import datetime as dt
 import imaplib
 import json
+import os
 import re
 import smtplib
 import subprocess
@@ -44,12 +45,29 @@ def migrate(c):
         c.execute("ALTER TABLE contacts ADD COLUMN source TEXT")
 
 
-def keychain(service):
-    """(account, secret) for a Keychain item, or (None, None)."""
-    attrs = subprocess.run(["security", "find-generic-password", "-s", service], capture_output=True, text=True).stdout
+def keychain(service, account=None):
+    """(account, secret) for a Keychain item, or (None, None). With account, that exact item."""
+    who = ["-a", account] if account else []
+    attrs = subprocess.run(["security", "find-generic-password", *who, "-s", service], capture_output=True, text=True).stdout
     acct = re.search(r'"acct"<blob>="([^"]*)"', attrs)
-    secret = subprocess.run(["security", "find-generic-password", "-s", service, "-w"], capture_output=True, text=True).stdout.rstrip("\n")
+    secret = subprocess.run(["security", "find-generic-password", *who, "-s", service, "-w"], capture_output=True, text=True).stdout.rstrip("\n")
     return (acct.group(1) if acct else None), (secret or None)
+
+
+# Optional, private: data/apollo_accounts.json lists Keychain accounts for apollo-api-key in the order to try,
+# e.g. ["personal", "backup"]. A later key is used only when Apollo says the earlier one has run out of credits.
+APOLLO_ACCOUNTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "apollo_accounts.json")
+
+
+def search_keys():
+    try:
+        with open(APOLLO_ACCOUNTS) as f:
+            order = [a for a in json.load(f) if isinstance(a, str) and a]
+    except (OSError, ValueError):
+        order = []
+    keys = [keychain(SEARCH_KEY, a)[1] for a in order]
+    keys = [k for k in keys if k]
+    return keys or [keychain(SEARCH_KEY)[1]]
 
 
 def guess_domain(company, url):
@@ -65,20 +83,28 @@ SEARCH_KEY, LISTS_KEY = "apollo-api-key", "apollo-lists-key"
 
 
 def apollo(path, params=None, opener=urllib.request.urlopen, method="POST", body=None, key_service=SEARCH_KEY):
-    _, key = keychain(key_service)
-    if not key and key_service == LISTS_KEY:
-        _, key = keychain(SEARCH_KEY)  # until a separate lists key is saved, lists come from the search account
-    if not key:
+    if key_service == SEARCH_KEY:
+        keys = search_keys()
+    else:
+        _, key = keychain(key_service)
+        # Until a separate lists key is saved, lists come from the first search account only (never a backup key).
+        keys = [key or search_keys()[0]]
+    keys = [k for k in keys if k]
+    if not keys:
         raise RuntimeError(f"No Apollo API key saved as {key_service}. Create one in Apollo (Settings > Integrations > API) and run: security add-generic-password -a apollo -s {key_service} -w")
     query = f"?{urllib.parse.urlencode(params, doseq=True)}" if params else ""
     data = None if method == "GET" else json.dumps(body or {}).encode()
-    req = urllib.request.Request(f"{APOLLO}/{path}{query}", data=data, method=method,
-                                 headers={"x-api-key": key, "Content-Type": "application/json", "Cache-Control": "no-cache", "Accept": "application/json"})
-    try:
-        with opener(req, timeout=30) as r:
-            return json.load(r)
-    except urllib.error.HTTPError as e:
-        raise RuntimeError(f"Apollo said {e.code}: {e.read().decode(errors='replace')[:200]}")
+    for i, key in enumerate(keys):
+        req = urllib.request.Request(f"{APOLLO}/{path}{query}", data=data, method=method,
+                                     headers={"x-api-key": key, "Content-Type": "application/json", "Cache-Control": "no-cache", "Accept": "application/json"})
+        try:
+            with opener(req, timeout=30) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode(errors="replace")
+            if e.code == 422 and "insufficient credits" in msg.lower() and i + 1 < len(keys):
+                continue  # this account is out of credits; try the next key
+            raise RuntimeError(f"Apollo said {e.code}: {msg[:200]}")
 
 
 def company_key(name):

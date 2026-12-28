@@ -14,7 +14,28 @@ const busy = new Set();
 const picked = new Map();
 const postingKey = (url) => { try { const u = new URL(url); return u.host + "/" + u.pathname.split("/").filter(Boolean).slice(0, 2).join("/"); } catch { return url; } };
 
-chrome.action.onClicked.addListener((tab) => run(tab.id, null));
+// On LinkedIn the icon saves the post you are looking at; everywhere else it fills the application form.
+const onLinkedIn = (url) => { try { return /(^|\.)linkedin\.com$/.test(new URL(url).hostname); } catch { return false; } };
+chrome.action.onClicked.addListener((tab) => (onLinkedIn(tab.url) ? savePost(tab.id) : run(tab.id, null)));
+
+async function savePost(tabId) {
+  if (busy.has(tabId)) return;
+  busy.add(tabId);
+  const show = (r) => inFrames(tabId, [0], (res, server) => window.__jrPost.show(res, server), [r, SERVER]).catch(() => {});
+  try {
+    await chrome.scripting.executeScript({ target: { tabId, frameIds: [0] }, files: ["post.js"] });
+    const [{ result: post }] = await inFrames(tabId, [0], () => window.__jrPost.grab());
+    if (!post || post.text.length < 20) return show({ error: "No post found here. Scroll so the post is in the middle of the window, or select its text, then click the icon again." });
+    let r;
+    try { r = await api("post", post); }
+    catch { return show({ error: "Job Radar isn't running. In Terminal: cd ~/Documents/JobSearch/radar && python3 radar.py serve" }); }
+    await show(r.error === "forbidden" ? { error: "Job Radar refused the extension. Reload it in chrome://extensions after restarting the server." } : r);
+  } catch (e) {
+    await show({ error: "Stopped: " + (e.message || e) });
+  } finally {
+    busy.delete(tabId);
+  }
+}
 chrome.runtime.onMessage.addListener((m, sender) => {
   if (m.type === "jr-fill") run(sender.tab.id, m.jobId);
 });

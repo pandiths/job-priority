@@ -2,6 +2,8 @@
 import datetime as dt
 import io
 import json
+import urllib.error
+import tempfile
 import os
 import sqlite3
 import sys
@@ -27,6 +29,10 @@ class FakeResponse(io.BytesIO):
 
     def __exit__(self, *a):
         self.close()
+
+
+# Tests never read the developer's private Apollo account order.
+outreach.APOLLO_ACCOUNTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "no_such_apollo_accounts.json")
 
 
 def opener(payload, seen):
@@ -194,6 +200,50 @@ class Outreach(unittest.TestCase):
             r = outreach.send(self.c, JOB, self.add_contact(), "s", "b", smtp=FakeSMTP)
             self.assertIn("job-radar-gmail", r["error"])
 
+
+
+class ApolloKeyOrder(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.order = os.path.join(self.tmp.name, "apollo_accounts.json")
+        with open(self.order, "w") as f:
+            json.dump(["personal", "backup"], f)
+        self.p = [mock.patch.object(outreach, "APOLLO_ACCOUNTS", self.order),
+                  mock.patch.object(outreach, "keychain", lambda s, a=None: (a, f"key-{a}") if s == outreach.SEARCH_KEY and a else (None, None))]
+        for p in self.p:
+            p.start()
+
+    def tearDown(self):
+        for p in self.p:
+            p.stop()
+        self.tmp.cleanup()
+
+    def opener(self, fail_key, code, msg, seen):
+        def open_(req, timeout=None):
+            key = req.get_header("X-api-key")
+            seen.append(key)
+            if key == fail_key:
+                raise urllib.error.HTTPError(req.full_url, code, "err", {}, io.BytesIO(msg.encode()))
+            return FakeResponse(json.dumps({"people": [{"id": key}]}).encode())
+        return open_
+
+    def test_next_key_is_used_only_when_credits_run_out(self):
+        seen = []
+        r = outreach.apollo("mixed_people/api_search", {}, opener=self.opener("key-personal", 422, '{"error":"You have insufficient credits!"}', seen))
+        self.assertEqual(seen, ["key-personal", "key-backup"])
+        self.assertEqual(r["people"][0]["id"], "key-backup")
+
+    def test_other_errors_do_not_switch_accounts(self):
+        seen = []
+        with self.assertRaisesRegex(RuntimeError, "401"):
+            outreach.apollo("mixed_people/api_search", {}, opener=self.opener("key-personal", 401, "bad key", seen))
+        self.assertEqual(seen, ["key-personal"])
+
+    def test_list_sync_never_uses_the_backup_key(self):
+        seen = []
+        with self.assertRaisesRegex(RuntimeError, "insufficient credits"):
+            outreach.apollo("labels", opener=self.opener("key-personal", 422, "insufficient credits", seen), method="GET", key_service=outreach.LISTS_KEY)
+        self.assertEqual(seen, ["key-personal"])
 
 if __name__ == "__main__":
     unittest.main()

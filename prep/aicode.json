@@ -1,0 +1,610 @@
+{
+  "id": "aicode",
+  "title": "AI-assisted coding and code comprehension round",
+  "format": {
+    "what": "You are dropped into an existing multi-file codebase, not a blank editor, and an AI assistant is available. You have to understand code you did not write, fix a bug, add a feature and often make it faster, while explaining your thinking. There are two flavours. Structured: a browser tool such as CoderPad with a built-in chat assistant and a fixed task that grows in stages (reported for Meta and LinkedIn). Open-ended: your own editor and your own AI tools on a shared screen, building something that grows with follow-up questions (reported for Shopify, Canva, Rippling). The interviewer grades how you work, not only whether the code runs.",
+    "length": "Usually 60 minutes. Reported Meta split: about 5 minutes of setup talk, a short bug-fix stage, then about 30 to 40 minutes for the feature and the optimisation stages. Some open-ended rounds at other companies are reported as longer, up to 90 minutes.",
+    "scored_on": [
+      "Problem solving: you understand the task and the existing code, and you pick the approach and the data structure yourself.",
+      "Control of the AI: you direct it with small, clear asks. It carries out your plan. It does not make your decisions.",
+      "Verification: you read every generated line, run the code often, run the tests, and add tests for edge cases.",
+      "Code quality: the final code is clean, fits the style of the existing codebase, and you can explain every line of it.",
+      "Communication: you say what you are about to do before you prompt, and you tell the interviewer what came back and what you changed.",
+      "Debugging: when the AI is wrong or a test fails, you form a hypothesis and find the root cause instead of re-prompting blindly."
+    ],
+    "changed_2026": [
+      "Meta: an AI-enabled coding round is being piloted on CoderPad since October 2025. The pilot itself is confirmed by a CoderPad blog post that quotes Meta engineers and Meta's recruiting team. The details are reported by prep sites and candidates, not published by Meta: 60 minutes, it replaces one of the two onsite coding rounds, the other coding round stays without AI, three stages on one problem (fix a bug, build a feature, optimise for bigger data), the chat assistant can see the files but cannot edit them, and the four graded areas are problem solving, code quality, verification and communication.",
+      "Google: a pilot was confirmed by a Google spokesperson to Business Insider in May 2026. Candidates for junior and mid-level software roles on select US teams may use an approved assistant (Gemini) in the code comprehension round, starting in the second half of 2026. The grading (AI fluency: prompting, checking output, debugging) comes from an internal document seen by Business Insider, not from a public Google statement. Length and task details are guesses by prep sites.",
+      "Canva: confirmed by Canva's own engineering blog (June 2025). Candidates for backend, frontend and machine learning roles are expected to use AI tools such as Copilot, Cursor or Claude. A new AI-Assisted Coding interview replaced the old computer science fundamentals screen for backend and frontend. Problems are bigger and vaguer on purpose so one prompt cannot solve them.",
+      "Shopify, LinkedIn, Rippling, Uber: reported by prep sites and candidate posts, not confirmed by the companies. Shopify: your own IDE and AI tools on a shared screen, one open problem that grows. LinkedIn: CoderPad with an AI chat panel, well-known problems with follow-ups on concurrency and scale. Rippling: a multi-part practical problem with AI allowed in many but not all rounds. Uber: HackerRank with a ready-made repository and a provided assistant.",
+      "Not everyone allows it. Cursor (Anysphere): the CEO said on record in June 2025 that first technical screens allow no AI except autocomplete, followed by a two-day on-site project; this may have changed since. Anthropic: its own candidate guidance page says no AI help in live interviews unless they tell you otherwise. Amazon: reported by Business Insider in 2025 to forbid AI tools in interviews. Always ask the recruiter which rounds allow AI."
+    ]
+  },
+  "framework": [
+    {
+      "step": "Listen and read the task",
+      "minutes": 4,
+      "detail": "Read the task statement fully before touching anything. Repeat it back in one or two sentences: 'So the checkout total is wrong for some carts, and after that you want a discount feature. Is that right?' Ask two or three questions: what counts as done, are there existing tests, may I add tests, are there limits on input size. Ask what the AI may be used for in each stage, because some interviewers want the first stage done without it. Do not open the AI chat yet."
+    },
+    {
+      "step": "Map the codebase",
+      "minutes": 6,
+      "detail": "List the files. Find the entry point (main, the request handler, or the function the tests call). Follow one input from entry to output and say each hop out loud. Note the main data shapes: what a record looks like, where state is stored. Look for helper functions that already exist so you do not rebuild them. You may ask the AI one narrow question such as 'what does class X do and who calls it', but then open the file and check the answer yourself. Say: 'I am spending a few minutes reading before I change anything.'"
+    },
+    {
+      "step": "Run the tests and reproduce",
+      "minutes": 4,
+      "detail": "Run the existing tests or the main script before any change. Read the failing output: which test, which input, expected versus actual. Read the test code, because tests are the specification. If there are no tests, run the program with one small input and write down what it prints. Now you have a known starting state to compare against."
+    },
+    {
+      "step": "Form a hypothesis and a plan before prompting",
+      "minutes": 4,
+      "detail": "Say your guess out loud before asking the AI: 'The total is off by one item, so I suspect the loop boundary in the function that sums the cart.' For the feature, state the approach, the data structure and the complexity in plain words, and the two or three small steps you will take. Get a nod from the interviewer. This is the moment that shows the thinking is yours."
+    },
+    {
+      "step": "Fix the bug in small steps",
+      "minutes": 8,
+      "detail": "Read the suspect function line by line. Small fixes, one-liners and renames: type them yourself, it is faster than prompting. If stuck after about two minutes, give the AI the failing input, the expected and actual output, and your hypothesis, and ask it to confirm or reject it. After the fix: run the failing test, then the full suite. Add one test that would have caught the bug. Explain the root cause in one sentence."
+    },
+    {
+      "step": "Build the feature with scoped prompts",
+      "minutes": 16,
+      "detail": "Work one function or one file at a time. Each prompt names the real class and function names, the inputs and outputs, the constraints, and asks for short code with few comments. Example: 'In pricing.py add a function apply_discount(cart, code) that returns a new total. Use the existing Money class. No new dependencies. Keep it under 25 lines.' Before you paste: say what you asked for. After it answers: read it top to bottom out loud, check it uses existing helpers, check edge cases, then paste and run. Never stack two unverified generations on top of each other."
+    },
+    {
+      "step": "Handle a wrong AI answer",
+      "minutes": 3,
+      "detail": "Expect at least one bad answer. Signs: it ignores your constraints, invents a function that does not exist, adds a needless base class, swallows an exception, or edits a test to make it pass. Say so out loud: 'This ignores the existing cache helper and it would change the test, so I am not taking it.' Re-prompt once with more context or a smaller ask. If the second try also misses, write it yourself. Do not spend more than about two minutes fighting one generation."
+    },
+    {
+      "step": "Optimise for bigger input",
+      "minutes": 8,
+      "detail": "If a later stage gives larger data, first measure: run it and see which case is slow or fails. Name the bottleneck and its complexity, for example 'this is a nested loop over all users, so it is quadratic'. Decide the new algorithm yourself, then let the AI help write it. Rerun every earlier test after the change, because speed-ups often break correctness."
+    },
+    {
+      "step": "Final check and wrap-up",
+      "minutes": 7,
+      "detail": "Run the full test suite one last time. Reread your whole diff as if reviewing a colleague's pull request: leftover debug prints, dead code, names, error handling, an edge case you skipped. Then summarise in under a minute: what the bug was, what you built, how you verified it, the complexity, and what you would do next with more time (more tests, input validation, concurrency). Be honest about anything unfinished. Reports say that not finishing every stage does not by itself mean a rejection."
+    }
+  ],
+  "cheats": [
+    {
+      "title": "First 10 minutes in an unfamiliar codebase",
+      "body": "1. Read the task statement and any README. Restate the task.\n2. List all files. Note sizes: the biggest file usually holds the core logic.\n3. Find the entry point: main, the route handler, or what the tests import.\n4. Trace one input from entry to output. Say each hop out loud.\n5. Write down the 2 or 3 core data shapes (what is in a record, a board, a job).\n6. Find where state lives and who changes it.\n7. Scan for existing helpers and utilities so you reuse them.\n8. Open the tests. They show intended behaviour and how to call the code.\n9. Run the tests or the main script before changing anything.\n10. Only now form a hypothesis.\nRule of thumb from prep guides: 5 to 10 minutes of reading is expected and is not seen as slow. If you feel rushed, say: 'I want to understand this before I change it.'"
+    },
+    {
+      "title": "Prompts that work",
+      "body": "Small, scoped, with real names from the code. Examples to adapt:\n1. Codebase: 'List the files in this project and give one line on what each is responsible for.'\n2. Codebase: 'Trace what happens when process_order is called with a valid order. Name each function in the order it runs.'\n3. Codebase: 'Which functions read or write the inventory dictionary? List file and function only.'\n4. Codebase: 'Explain what the regular expression on line 40 of parser.py matches, with two examples that match and two that do not.'\n5. Bug hunting: 'Test test_refund_partial fails: expected 15.00, got 14.99. My guess is float rounding in compute_refund. Confirm or reject this guess and point to the line. Do not rewrite the function.'\n6. Bug hunting: 'Here is the stack trace. Name the three most likely causes, most likely first, and what I should print to tell them apart.'\n7. Tests: 'Write pytest tests for merge_intervals covering: empty list, one interval, touching intervals, fully nested intervals, unsorted input. Do not change the implementation.'\n8. Tests: 'What edge cases are not covered by the tests in test_cache.py? List them, do not write code yet.'\n9. Feature: 'Add a method expire_older_than(seconds) to the Cache class. Use the existing _timestamps dict. No new imports. Under 20 lines. Few comments.'\n10. Review: 'Review this diff as a strict reviewer. List correctness bugs first, then missed edge cases. No style comments.'\nBad prompt: pasting the whole task and typing 'solve this'."
+    },
+    {
+      "title": "When NOT to use the AI",
+      "body": "Do it yourself when:\n- The change is one line, a rename, or a small condition. Typing is faster than prompting.\n- You are choosing the approach, the algorithm or the data structure. That decision is what is being graded. You may ask for options, but you choose and say why.\n- The interviewer asked for a stage without AI (reported for the first bug-fix stage with some Meta interviewers).\n- You are reading the code for the first time. Read first, ask after.\n- The AI already missed twice on the same ask. Write it by hand.\n- You could not explain the result if asked 'what does this code do?'.\nGood uses: boilerplate, test scaffolding, syntax you forgot, explaining an odd idiom, a second opinion on your hypothesis, a strict review of your diff.\nNote: the assistant in the interview tool may be weaker or slower than the tool you use at work. Do not plan around it being smart."
+    },
+    {
+      "title": "Verification checklist for every AI output",
+      "body": "Before pasting:\n- Did it answer what I asked, and only that?\n- Does it use the functions and classes that already exist here, or did it invent names?\n- Read every line. Could I explain each one?\n- Edge cases: empty input, one element, duplicates, boundary values, invalid input, very large input.\n- Shortcuts to reject: a changed or deleted test, a hard-coded expected value, a bare except that hides errors, a new dependency, a needless base class.\nAfter pasting:\n- Run it right away. Then run the full test suite, not only the new test.\n- Add at least one test of my own for the riskiest edge.\n- For AI-written tests: check the expected values by hand. A test with a wrong expected value proves nothing.\n- Check tests pass for the right reason: break the code on purpose once and see the test go red."
+    },
+    {
+      "title": "What to say out loud",
+      "body": "Before reading: 'I will take a few minutes to map the files before I change anything.'\nWhile reading: 'This is the entry point. It calls the validator, then the store. State lives in this dictionary.'\nBefore prompting: 'I know the approach: a heap keyed by time. I will ask the assistant to write the push and pop helpers only.'\nWhen output arrives: 'Let me read this. It loops once, good. It does not handle the empty list, so I will add that.'\nWhen rejecting: 'I am not taking this. It ignores the existing helper and adds a class we do not need.'\nWhen testing: 'Running the suite. One failure, in the boundary case. My guess is the less-than should be less-than-or-equal.'\nWhen stuck: 'I have two guesses. I will print the value here to split them.'\nAt the end: 'The bug was X. I built Y. I verified with these tests. Complexity is Z. With more time I would add A.'\nRule: never be silent for more than about 30 seconds while the chat panel is working."
+    },
+    {
+      "title": "Debugging loop",
+      "body": "1. Reproduce: get one small input that fails every time.\n2. Read the failure: expected versus actual, and the last line of the stack trace that is in your code.\n3. Hypothesis: say one specific guess out loud.\n4. Test the guess cheaply: a print, an assert, or a tiny test. Not a rewrite.\n5. If right: make the smallest fix. If wrong: say so and form the next guess.\n6. Run the failing test, then the whole suite.\n7. Add a test that locks in the fix.\n8. State the root cause in one sentence.\nUsual suspects in interview codebases, as reported: off-by-one in a loop or slice, a wrong comparison operator, a type mix-up such as string versus int, a mutated shared default or shared list, a missing return, wrong key in a dictionary, state not reset between calls.\nUse the AI at step 3 or 4 as a second opinion with your guess included. Do not paste the error and ask it to fix everything."
+    },
+    {
+      "title": "Which companies allow AI and which forbid it (as found, December 2026)",
+      "body": "Always confirm with the recruiter. Policies differ by round and change often.\nALLOW OR REQUIRE, CONFIRMED BY THE COMPANY OR ITS VENDOR:\n- Canva: AI expected in technical interviews. Source: Canva engineering blog, June 2025.\n- Meta: AI-enabled coding pilot on CoderPad. Source: CoderPad blog with Meta quotes, October 2025. Round details come from prep sites.\n- Google: pilot with Gemini in the code comprehension round, junior and mid-level, select US teams, from the second half of 2026. Source: Google spokesperson via Business Insider, May 2026.\n- Assembled (startup): AI allowed in some rounds, others test fundamentals without it. Source: its own blog, April 2025.\nALLOW, REPORTED ONLY (prep sites and candidate posts, not confirmed by the company):\n- Shopify: own IDE and AI tools, screen shared.\n- LinkedIn: CoderPad with AI chat panel.\n- Rippling: AI allowed in many coding rounds, not all.\n- Uber: HackerRank with a set repository and a provided assistant.\nFORBID OR RESTRICT:\n- Cursor (Anysphere): no AI except autocomplete in first technical screens, then a two-day on-site project. Source: CEO quoted by Business Insider, June 2025. Some prep sites claim otherwise; unverified.\n- Anthropic: no AI in live interviews unless told otherwise. Source: Anthropic candidate guidance page.\n- Amazon: AI tools forbidden in interviews. Source: ITPro reporting on Business Insider, 2025.\nNOT FOUND: nothing reliable on Stripe. One public tracker page contradicted confirmed facts, so it was not used."
+    },
+    {
+      "title": "Time budget for a 60-minute round",
+      "body": "0 to 4: listen, restate, ask what done means and where AI is allowed.\n4 to 10: map the files, trace one input.\n10 to 14: run tests, reproduce the failure.\n14 to 18: hypothesis and plan, said out loud.\n18 to 26: bug fix, test, root cause in one sentence.\n26 to 42: feature in small verified steps.\n42 to 53: optimisation or follow-up.\n53 to 60: full suite, reread the diff, summary.\nIf behind: keep verification, cut scope. A smaller feature that is tested beats a larger one that is not. Say what you are cutting and why.\nReported for Meta: the later stages weigh more than the bug fix, so do not let stage one eat 20 minutes."
+    }
+  ],
+  "units": [
+    {
+      "id": "aicode-01",
+      "title": "Map a small repo and explain it out loud",
+      "minutes": 30,
+      "learn": "Skill: getting oriented fast in code you did not write.\nThe interviewer watches whether you read before you change things, and whether you can describe the structure in plain words.\nMethod: list files, find the entry point, trace one call, name the core data shapes, find where state lives.\nUse the AI only for narrow questions, and check its answer in the file.\nRepo for this drill: schedule, a small job-scheduling library whose core logic sits in one module. https://github.com/dbader/schedule\nRecord yourself on your phone. Listening back is the feedback.",
+      "code": "",
+      "tasks": [
+        {
+          "id": "aicode-01-a",
+          "text": "Clone the schedule repo. Set a 10-minute timer. Without any AI, find: the entry point a user calls, the main classes, where pending jobs are stored, and what happens when run_pending is called. Write 6 bullet notes.",
+          "url": "https://github.com/dbader/schedule",
+          "level": "easy",
+          "hint": "Start from the usage example in the README and follow the first call into the source.",
+          "answer": "Strong performance:\n- Notes done inside 10 minutes.\n- You can name the scheduler object, the job object, and how they relate.\n- You can say where the list of jobs lives and who adds to it.\n- You can say how the next run time is decided and where it is stored.\n- You found the test file and know how to run it.\n- You did not read every line; you followed one path."
+        },
+        {
+          "id": "aicode-01-b",
+          "text": "Record a 5-minute spoken walk-through: 'what happens from the moment I register a job that runs every 10 minutes until it actually runs'. No notes on screen except the code.",
+          "url": "",
+          "level": "easy",
+          "hint": "Speak in hops: this calls that, which stores this, which is later read by that.",
+          "answer": "Strong performance:\n- No silence longer than a few seconds.\n- Every claim is backed by a line you point to.\n- You name data shapes, not only function names.\n- You say what you are unsure about instead of bluffing.\n- A listener who has not seen the repo could draw the flow from your words."
+        },
+        {
+          "id": "aicode-01-c",
+          "text": "Now ask your AI assistant to explain the same flow. Compare its answer with yours and find at least one thing it got wrong, vague or left out.",
+          "url": "",
+          "level": "easy",
+          "hint": "Check each of its claims against the file. Assistants often describe what code is meant to do, not what it does.",
+          "answer": "Strong performance:\n- You checked the AI's claims line by line, not by feel.\n- You found at least one gap or imprecise claim, or can show that every claim holds.\n- You can say which parts of your own walk-through the AI improved.\n- Lesson learned: the AI summary is a map to verify, not a fact."
+        }
+      ]
+    },
+    {
+      "id": "aicode-02",
+      "title": "Tests as the specification: run, read, break",
+      "minutes": 30,
+      "learn": "Skill: using the test suite to learn a codebase and to prove your work.\nInterviewers look for candidates who run the tests in the first minutes and keep running them after each change.\nTests tell you how functions are meant to be called and what the edge cases are.\nA passing test only counts if it can fail. Check by breaking the code once.\nRepo: TinyDB, a small document database in pure Python with a clear test suite. https://github.com/msiemens/tinydb",
+      "code": "# run all tests, stop at first failure, short output\n# python -m pytest -x -q\n# run one test by name\n# python -m pytest -q -k \"test_insert\"\n\ndef test_template():\n    # arrange\n    data = [3, 1, 2]\n    # act\n    result = sorted(data)\n    # assert\n    assert result == [1, 2, 3]\n",
+      "tasks": [
+        {
+          "id": "aicode-02-a",
+          "text": "Clone TinyDB, create a virtual environment, install it in editable mode with pytest, and get the full suite to run. Time yourself from clone to first green run.",
+          "url": "https://github.com/msiemens/tinydb",
+          "level": "easy",
+          "hint": "Check the README and the project config file for the test command and the test dependencies.",
+          "answer": "Strong performance:\n- Green run in under 10 minutes.\n- You know how to run one file and one test by name.\n- You noticed how many tests there are and roughly what areas they cover.\n- If something failed to install, you read the error yourself before asking the AI."
+        },
+        {
+          "id": "aicode-02-b",
+          "text": "Pick the test file for queries. From the tests alone, write down 5 behaviours of the query feature without opening the implementation. Then open the implementation and check.",
+          "url": "",
+          "level": "easy",
+          "hint": "Each test name and each assert is one sentence of specification.",
+          "answer": "Strong performance:\n- 5 correct behaviours stated in plain words.\n- You spotted at least one edge case the tests care about (for example a missing field).\n- You can point to where each behaviour is implemented.\n- You can name one behaviour that is not tested."
+        },
+        {
+          "id": "aicode-02-c",
+          "text": "Mutation check by hand: change one comparison or one return value in the implementation, run the tests, and see which tests fail. Do this 3 times, then undo with git.",
+          "url": "",
+          "level": "medium",
+          "hint": "Use git diff to confirm you are back to a clean state after each change.",
+          "answer": "Strong performance:\n- For each change you predicted which tests would fail before running.\n- At least 2 of 3 predictions were right.\n- If a change made no test fail, you wrote the missing test.\n- The repo is clean at the end (git status shows nothing)."
+        }
+      ]
+    },
+    {
+      "id": "aicode-03",
+      "title": "Seeded bug hunt in a single file",
+      "minutes": 35,
+      "learn": "Skill: finding a bug someone else put there, with a hypothesis first.\nThis mirrors the reported first stage of the Meta round: a small, non-algorithmic bug such as an off-by-one, a wrong condition or a type mix-up.\nThe interviewer judges the loop: reproduce, guess, test the guess, smallest fix, rerun, explain the root cause.\nHow to seed a bug: in a fresh AI session, ask the assistant to introduce one subtle behavioural bug in a file you have not read, without telling you where, and to save the answer in a sealed note or a stash you do not open.\nRepo: cachetools, small cache classes (LRU, TTL and others). https://github.com/tkem/cachetools",
+      "code": "",
+      "tasks": [
+        {
+          "id": "aicode-03-a",
+          "text": "Seed: prompt your assistant with something like: 'In the main cachetools source file, introduce exactly one subtle logic bug that changes behaviour in an edge case. Do not add comments. Do not tell me what or where. Write a one-line description to a file named ANSWER.txt outside the repo.' Do not look at the diff.",
+          "url": "https://github.com/tkem/cachetools",
+          "level": "easy",
+          "hint": "Commit the clean state first so you can compare at the end.",
+          "answer": "Strong setup:\n- Clean commit exists before seeding.\n- You have not seen the diff or the answer file.\n- The bug is behavioural, not a syntax error.\n- If the existing tests do not catch it, ask in a fresh session for a slightly less subtle one, or keep it and treat it as the harder variant."
+        },
+        {
+          "id": "aicode-03-b",
+          "text": "Hunt with a 20-minute timer. Run the tests. Use the failing output to form a spoken hypothesis before reading the code. Find the line, fix it by hand, rerun everything. In this task the AI may only answer questions about what a piece of code does.",
+          "url": "",
+          "level": "medium",
+          "hint": "Read the failing test first: it tells you which class and which edge case.",
+          "answer": "Strong performance:\n- Found inside 20 minutes.\n- You said a specific guess before opening the source file.\n- The fix is the smallest possible change and matches the answer file.\n- Full suite green after the fix.\n- Root cause stated in one sentence, for example 'eviction used less-than where it needed less-than-or-equal, so the cache held one item too many'."
+        },
+        {
+          "id": "aicode-03-c",
+          "text": "Variation: seed a new bug that the existing tests do not catch (tell the assistant to make sure the suite still passes). Find it by writing your own edge-case tests.",
+          "url": "",
+          "level": "hard",
+          "hint": "List the edge cases per class: empty, size one, exactly at capacity, expiry exactly at the boundary, repeated keys.",
+          "answer": "Strong performance:\n- You wrote a list of edge cases before writing tests.\n- One of your tests goes red and points at the bug.\n- You did not use git diff to cheat.\n- You kept the new test after fixing.\n- If not found in 25 minutes: read the answer, then name which edge case you failed to list."
+        }
+      ]
+    },
+    {
+      "id": "aicode-04",
+      "title": "Write tests for code you did not write",
+      "minutes": 35,
+      "learn": "Skill: test generation with the AI, with you owning the expected values.\nInterviewers want to see you add tests beyond the ones provided, and check that AI-written tests are correct.\nCommon AI test defects: wrong expected value, tests that only repeat the implementation, missing edge cases, tests that pass trivially.\nMethod: you list the cases first, the AI writes the scaffolding, you verify each expected value by hand.\nRepo: humanize, small pure functions that turn numbers and times into readable text. https://github.com/python-humanize/humanize",
+      "code": "import pytest\n\n\ndef clamp(value, low, high):\n    return max(low, min(high, value))\n\n\n@pytest.mark.parametrize(\n    \"value, low, high, expected\",\n    [\n        (5, 0, 10, 5),    # happy path\n        (-1, 0, 10, 0),   # below range\n        (11, 0, 10, 10),  # above range\n        (0, 0, 10, 0),    # lower boundary\n        (10, 0, 10, 10),  # upper boundary\n        (3, 3, 3, 3),     # degenerate range\n    ],\n)\ndef test_clamp(value, low, high, expected):\n    assert clamp(value, low, high) == expected\n",
+      "tasks": [
+        {
+          "id": "aicode-04-a",
+          "text": "Pick one function in humanize that formats numbers or file sizes. Without looking at the existing tests, write down 8 test cases with expected outputs by reading the code and the docstring. Then ask the AI to turn your list into a parametrized pytest test.",
+          "url": "https://github.com/python-humanize/humanize",
+          "level": "easy",
+          "hint": "Categories: normal value, zero, negative, boundary between two units, very large, wrong type.",
+          "answer": "Strong performance:\n- All 8 cases chosen by you, with a category for each.\n- You ran the tests; any failure is investigated: is the code wrong or was your expectation wrong?\n- You compared with the repo's own tests and noted which cases you missed.\n- The AI wrote only scaffolding."
+        },
+        {
+          "id": "aicode-04-b",
+          "text": "Reverse it: ask the AI to write 10 tests for a different function with no guidance. Review them as a strict reviewer and write down every defect.",
+          "url": "",
+          "level": "medium",
+          "hint": "For each test ask: could this test ever fail? Is the expected value computed by hand or copied from the code?",
+          "answer": "Strong performance:\n- You checked every expected value yourself.\n- You flagged duplicates and tests that cannot fail.\n- You named at least 2 missing edge cases.\n- You broke the function on purpose once and counted how many of the 10 tests noticed."
+        }
+      ]
+    },
+    {
+      "id": "aicode-05",
+      "title": "Review an AI-written diff and list its defects",
+      "minutes": 35,
+      "learn": "Skill: critical reading of generated code. This is the core of the verification score.\nReports from Canva, Shopify and Meta rounds all say the same thing: candidates who accept output without review get marked down, even when the code works.\nSome structured rounds are reported to include reviewing a pull request with AI help and deciding whether to approve.\nWhat to look for: correctness, edge cases, ignoring existing helpers, over-engineering, hidden error swallowing, changed tests, new dependencies, naming and style that do not match the repo.\nRepo: tenacity, a retry library with clear building blocks (stop, wait, retry conditions). https://github.com/jd/tenacity",
+      "code": "",
+      "tasks": [
+        {
+          "id": "aicode-05-a",
+          "text": "Ask the assistant in one big vague prompt to add a new wait strategy to tenacity (for example: wait that doubles each time but never exceeds a cap and adds a small random offset), with tests. Do not guide it. Save the result as a diff and do not run it yet.",
+          "url": "https://github.com/jd/tenacity",
+          "level": "easy",
+          "hint": "The vague prompt is on purpose: you want realistic, imperfect output to review.",
+          "answer": "Strong setup:\n- A diff file of 50 to 200 lines exists.\n- You have not run the tests yet.\n- You have looked at how the existing wait strategies are written, so you have a standard to compare against."
+        },
+        {
+          "id": "aicode-05-b",
+          "text": "Review the diff for 15 minutes on paper. Write a numbered list of defects, each with severity (wrong, risky, or style) and the line. Then run the tests and try 3 edge inputs to confirm or reject each point.",
+          "url": "",
+          "level": "medium",
+          "hint": "Compare against a neighbouring strategy in the same file: does the new one follow the same base class, naming and argument style?",
+          "answer": "Strong performance:\n- At least 5 concrete findings, ordered by severity, each tied to a line.\n- At least one finding about behaviour at a boundary (cap reached, zero, first attempt).\n- At least one about fit with the codebase (duplicate helper, different style, missing export or docs).\n- You checked whether the tests assert real values or only that nothing crashes.\n- You said clearly: approve, approve with changes, or reject, and why."
+        },
+        {
+          "id": "aicode-05-c",
+          "text": "Say the review out loud in 3 minutes as if to the interviewer, then fix the top two defects with scoped prompts.",
+          "url": "",
+          "level": "medium",
+          "hint": "Lead with the most serious correctness issue, not with style.",
+          "answer": "Strong performance:\n- Spoken review is structured: verdict first, then the two biggest issues, then the rest.\n- Each fix prompt names the function and the exact change wanted.\n- Tests rerun after each fix.\n- You can explain every line that remains."
+        }
+      ]
+    },
+    {
+      "id": "aicode-06",
+      "title": "Add a small feature with tests, in scoped prompts",
+      "minutes": 40,
+      "learn": "Skill: driving the AI through a feature in small verified steps.\nThis is the reported second stage at Meta and the main body of most AI-allowed rounds.\nThe interviewer judges: did you plan first, are prompts small and specific, does the new code reuse what exists, did you run tests after each step.\nPrompt recipe: file and function name, inputs and outputs, constraints, what to reuse, size limit.\nOrder: write or agree the tests first, then the implementation, then edge cases.\nRepo: TinyDB again, since you already know it. https://github.com/msiemens/tinydb",
+      "code": "",
+      "tasks": [
+        {
+          "id": "aicode-06-a",
+          "text": "Feature: add a method to a TinyDB table that returns the number of documents matching a query, grouped by the value of a given field (a small count-by). Spend 5 minutes on a spoken plan without AI: where it goes, signature, which existing methods it reuses, 5 test cases.",
+          "url": "https://github.com/msiemens/tinydb",
+          "level": "medium",
+          "hint": "Look at how the existing count and search methods are written and copy their style.",
+          "answer": "Strong performance:\n- Plan names the file, the class and the method signature.\n- You identified an existing method to build on.\n- 5 test cases listed: normal, empty table, field missing in some documents, all same value, query matching nothing.\n- You decided what to do when the field is missing and can justify it."
+        },
+        {
+          "id": "aicode-06-b",
+          "text": "Build it in at most 4 prompts, each one scoped. Tests first, then implementation. Read each output out loud before pasting. Run the suite after every paste. Timer: 25 minutes.",
+          "url": "",
+          "level": "medium",
+          "hint": "If an output is almost right, re-prompt once with the missing constraint, or fix by hand.",
+          "answer": "Strong performance:\n- Done in 25 minutes with the whole suite green.\n- No prompt was a paste of the whole task.\n- The new code looks like its neighbours (naming, docstring style, type hints if the repo uses them).\n- You rejected or corrected at least one piece of AI output and can say why.\n- You can explain each line without looking at the chat."
+        },
+        {
+          "id": "aicode-06-c",
+          "text": "Variation on another day: add a 'run at most N times, then cancel itself' option to a job in the schedule repo, with tests.",
+          "url": "https://github.com/dbader/schedule",
+          "level": "medium",
+          "hint": "Find how a job currently cancels itself and hook into that instead of adding new state everywhere.",
+          "answer": "Strong performance:\n- You found the existing cancel mechanism before prompting.\n- Tests cover N equals 1, N larger than 1, and that the job is really removed.\n- Existing tests still pass.\n- Change is small: a few lines in the job class, not a rewrite."
+        }
+      ]
+    },
+    {
+      "id": "aicode-07",
+      "title": "Refactor a function without changing behaviour",
+      "minutes": 35,
+      "learn": "Skill: improving code safely, with tests as the safety net.\nInterviewers at open-ended rounds (reported for Shopify) expect you to clean up generated or existing code even when it already works.\nRule: lock behaviour with tests first, then change structure in small steps, run tests after each step.\nThe AI is useful here, but it often changes behaviour quietly: different error type, different handling of None, reordered side effects.\nRepo: Bottle, a web framework that lives in one large file, with plenty of long functions. https://github.com/bottlepy/bottle",
+      "code": "",
+      "tasks": [
+        {
+          "id": "aicode-07-a",
+          "text": "Pick one function in Bottle's main file that is longer than about 40 lines. Before touching it, write characterisation tests: 5 to 8 tests that pin down what it does today, including odd inputs.",
+          "url": "https://github.com/bottlepy/bottle",
+          "level": "medium",
+          "hint": "You are recording current behaviour, not judging it. If the output looks strange, pin it anyway.",
+          "answer": "Strong performance:\n- Tests pass on the untouched code.\n- They cover the main branches of the function.\n- At least one test covers an error path.\n- You ran the repo's own tests too, to know the baseline."
+        },
+        {
+          "id": "aicode-07-b",
+          "text": "Ask the AI to refactor the function for readability with the instruction 'behaviour must stay identical'. Read the diff line by line and list every place where behaviour might differ. Then run your tests and the repo's tests.",
+          "url": "",
+          "level": "medium",
+          "hint": "Look hard at: exceptions raised, default values, order of operations, early returns.",
+          "answer": "Strong performance:\n- You found suspected behaviour changes by reading, before running.\n- Tests confirmed or cleared each suspicion.\n- If tests all pass but you still doubt a line, you add a test for it.\n- The final version is shorter or clearer and you can say what improved in one sentence.\n- You rejected changes that were only cosmetic noise."
+        }
+      ]
+    },
+    {
+      "id": "aicode-08",
+      "title": "Code comprehension: trace a request through a framework",
+      "minutes": 40,
+      "learn": "Skill: reading a larger codebase and answering questions about it, with the AI as a guide you verify.\nThis is the closest drill to the Google pilot as described in press reports: a code comprehension round where you read, debug and improve existing code with an approved assistant. Exact task details are not public.\nThe interviewer judges accuracy and honesty: do you check the assistant's claims, and do you know what you do not know.\nTechnique: ask narrow questions, demand file and function names in the answer, open each named place and confirm.\nRepo: Flask. https://github.com/pallets/flask",
+      "code": "",
+      "tasks": [
+        {
+          "id": "aicode-08-a",
+          "text": "Question to answer in 20 minutes, with AI allowed: 'When a browser sends GET /hello to a Flask app, which functions run, in order, until the view function returns, and where is the response object created?' Produce an ordered list of at most 10 hops with file and function names.",
+          "url": "https://github.com/pallets/flask",
+          "level": "medium",
+          "hint": "Start at the method that makes the app object callable by a server, and follow it inward.",
+          "answer": "Strong performance:\n- Every hop on your list was opened and confirmed in the source, not copied from the chat.\n- You can say which parts belong to Flask and which are delegated to its routing and request library.\n- You marked at least one hop where the AI was vague or wrong, or can show all were right.\n- You can answer a follow-up: where would an exception in the view be caught?"
+        },
+        {
+          "id": "aicode-08-b",
+          "text": "Prove it: write a tiny Flask app with one route, put a breakpoint or a stack print inside the view, and compare the real call stack with your list.",
+          "url": "",
+          "level": "medium",
+          "hint": "The traceback module can print the current stack from inside the view function.",
+          "answer": "Strong performance:\n- The real stack matches your list in order.\n- Any mismatch is explained (a hop you skipped, a wrapper you did not know).\n- You corrected your list.\n- Takeaway stated: running code beats reading summaries."
+        },
+        {
+          "id": "aicode-08-c",
+          "text": "Second question on another day, 15 minutes: 'Where and how does Flask decide which view function matches a URL, and what happens when none matches?' Give a 3-minute spoken answer.",
+          "url": "",
+          "level": "hard",
+          "hint": "Find where the URL rules are stored when a route decorator runs.",
+          "answer": "Strong performance:\n- You explain both sides: registration time and request time.\n- You name where the rules are stored.\n- You show where the not-found error is raised and where it becomes a response.\n- Under 3 minutes, no bluffing."
+        }
+      ]
+    },
+    {
+      "id": "aicode-09",
+      "title": "Multi-file bug hunt with a weak or absent assistant",
+      "minutes": 40,
+      "learn": "Skill: debugging across files when the AI is not much help.\nReports from Meta and Uber rounds say the provided assistant can be weaker or slower than everyday tools, and some interviewers ask for the bug stage without AI.\nSo practise with limits: no agent mode, no automatic edits, chat only, and at most 3 questions.\nThe interviewer judges your own reasoning: reading stack traces, bisecting with prints, narrowing the search.\nRepo: Click, a command-line library with several interacting modules. https://github.com/pallets/click",
+      "code": "",
+      "tasks": [
+        {
+          "id": "aicode-09-a",
+          "text": "Seed: in a separate session, have the assistant introduce 2 independent subtle bugs in 2 different source files of Click, such that at least one existing test fails for each. Sealed answer file outside the repo. Then close that session.",
+          "url": "https://github.com/pallets/click",
+          "level": "medium",
+          "hint": "Commit the clean state first. Do not look at git diff until the end.",
+          "answer": "Strong setup:\n- Two bugs, two files, tests red.\n- You do not know where.\n- Timer ready for 30 minutes."
+        },
+        {
+          "id": "aicode-09-b",
+          "text": "Find and fix both in 30 minutes, speaking out loud, with at most 3 chat questions in total and no AI edits. Group the failing tests first to see whether they point to one cause or two.",
+          "url": "",
+          "level": "hard",
+          "hint": "Run one failing test at a time with full traceback and start from the deepest frame inside the library.",
+          "answer": "Strong performance:\n- Both found and fixed, suite green, within 30 minutes. One of two is still a decent result.\n- You grouped failures before diving in.\n- Each bug had a spoken hypothesis and a cheap check before the fix.\n- Your 3 questions were narrow (what does this helper return for an empty value), not 'find the bug'.\n- Fixes match the sealed answers and are minimal."
+        },
+        {
+          "id": "aicode-09-c",
+          "text": "Write a 5-line retro: where did you lose time, which signal did you ignore, what would you do first next time.",
+          "url": "",
+          "level": "easy",
+          "hint": "Be specific: 'I read the wrong file for 6 minutes because I did not read the traceback bottom-up.'",
+          "answer": "Strong performance:\n- One concrete time sink named.\n- One habit to change next time.\n- Notes kept in one file across drills so patterns show up."
+        }
+      ]
+    },
+    {
+      "id": "aicode-10",
+      "title": "Optimise when the data gets bigger",
+      "minutes": 40,
+      "learn": "Skill: the reported third stage of the Meta round. Larger test data shows that a correct solution is too slow, and you may have to switch algorithm.\nThe interviewer judges whether you measure first, name the bottleneck and its complexity, choose the better approach yourself, and keep correctness.\nThe AI will happily produce a faster version that is subtly wrong. Always rerun the old tests.\nProblem types reported by candidates for this style: maze solving, friend recommendation, picking words to maximise unique characters, finding card combinations with a target sum.\nSince the interview codebases are not public, generate a practice one with your assistant.",
+      "code": "import time\n\n\ndef timed(fn, *args):\n    start = time.perf_counter()\n    result = fn(*args)\n    elapsed = time.perf_counter() - start\n    print(f\"{fn.__name__}: {elapsed:.3f}s\")\n    return result\n\n\ndef has_pair_slow(nums, target):\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] + nums[j] == target:\n                return True\n    return False\n\n\ndef has_pair_fast(nums, target):\n    seen = set()\n    for n in nums:\n        if target - n in seen:\n            return True\n        seen.add(n)\n    return False\n\n\nif __name__ == \"__main__\":\n    data = list(range(5000))\n    assert timed(has_pair_slow, data, -1) == timed(has_pair_fast, data, -1)\n",
+      "tasks": [
+        {
+          "id": "aicode-10-a",
+          "text": "Setup prompt: 'Create a small Python project of 4 to 5 files for a friend recommender: load a social graph from a file, suggest friends-of-friends ranked by number of mutual friends. Write it correctly but naively, so it is slow on large graphs. Add pytest tests and three data files: small, medium and large, where large takes over 30 seconds. Do not tell me where the slowness is.'",
+          "url": "",
+          "level": "medium",
+          "hint": "Run the tests on the small file first to confirm it is correct before you care about speed.",
+          "answer": "Strong setup:\n- Tests pass on small data.\n- Large data is clearly too slow.\n- You have not read the implementation closely yet."
+        },
+        {
+          "id": "aicode-10-b",
+          "text": "25 minutes: measure, find the bottleneck, state its complexity out loud, choose the fix yourself, then implement with scoped prompts. All old tests must stay green and the large file must run in a few seconds.",
+          "url": "",
+          "level": "hard",
+          "hint": "Look for repeated scans of a list where a set or dictionary lookup would do, and for work repeated inside a loop.",
+          "answer": "Strong performance:\n- You timed before changing anything and after.\n- You named the slow function and its complexity in terms of users and edges.\n- The new approach was your decision; the AI only typed.\n- Old tests green; you added one test comparing old and new results on medium data.\n- You can state the new complexity and the memory trade-off."
+        },
+        {
+          "id": "aicode-10-c",
+          "text": "Variation: same exercise with a maze solver where the large mazes need a different search strategy, or with a 'find three cards that sum to 15' task.",
+          "url": "",
+          "level": "hard",
+          "hint": "Ask what property of the big data set breaks the naive approach: size, depth, or number of duplicates.",
+          "answer": "Strong performance:\n- You explain why the data, not just its size, calls for the new approach.\n- Correctness is rechecked on all tiers.\n- You finished inside the time or can say exactly what remained."
+        }
+      ]
+    },
+    {
+      "id": "aicode-11",
+      "title": "Three-stage mock in the reported Meta style",
+      "minutes": 45,
+      "learn": "Skill: the whole round under time pressure: bug, then feature, then optimisation, on one codebase.\nUse chat only: the assistant may read files but you paste and type all code, as reported for the CoderPad setup.\nFollow the time budget card. Speak the whole time and record it.\nGrade yourself on the four reported areas: problem solving, code quality, verification, communication.\nBecause you have 30 to 45 minutes, run a compressed version: 5 map, 8 bug, 17 feature, 10 optimise, 5 wrap-up.\nIf the recruiter gives you the official practice environment, do that as well; candidates report it is harder than the real thing.",
+      "code": "",
+      "tasks": [
+        {
+          "id": "aicode-11-a",
+          "text": "Setup in a separate session: 'Create a Python project of 5 to 6 files for a maze solver: parse a maze from text, find a path, print it. Include tests. Hide one non-algorithmic bug (off-by-one, wrong condition or type mix-up) so that some tests fail. Also write a sealed file STAGES.txt outside the project with: stage 1 the bug, stage 2 a new feature request (for example one-way gates or keys and doors), stage 3 large mazes that make the naive search too slow.' Do not read the code or the sealed file.",
+          "url": "",
+          "level": "medium",
+          "hint": "Ask for the stage 2 and 3 task statements as separate files so you can open them one at a time.",
+          "answer": "Strong setup:\n- Project runs, some tests fail.\n- Stage statements are in separate files, unopened.\n- Recording started, timer started."
+        },
+        {
+          "id": "aicode-11-b",
+          "text": "Run the mock for 45 minutes. Open the stage 2 statement only after stage 1 tests are green, and stage 3 only after stage 2 is tested.",
+          "url": "",
+          "level": "hard",
+          "hint": "If stage 1 passes 10 minutes, ask for a hint from the sealed file and move on. The later stages matter more.",
+          "answer": "Strong performance:\n- Stage 1 done in about 8 minutes with root cause stated.\n- Stage 2 planned out loud before the first prompt; built in small verified steps.\n- Stage 3 at least diagnosed with the right new approach named, even if not finished.\n- Tests run after every paste.\n- No silence longer than about 30 seconds in the recording."
+        },
+        {
+          "id": "aicode-11-c",
+          "text": "Score the recording from 1 to 4 on each of: problem solving, code quality, verification, communication. Write one sentence of evidence per score and one thing to fix next time.",
+          "url": "",
+          "level": "medium",
+          "hint": "Count: number of prompts, number of test runs, longest silence, number of AI outputs you changed or rejected.",
+          "answer": "Strong performance:\n- Test runs are at least as many as prompts.\n- At least one AI output was corrected or rejected with a reason.\n- Scores are backed by moments in the recording, not by feeling.\n- Repeat this unit with a new project every week or two: friend recommender, spell checker, task scheduler, card game."
+        }
+      ]
+    },
+    {
+      "id": "aicode-12",
+      "title": "Open-ended build that grows, in your own editor",
+      "minutes": 45,
+      "learn": "Skill: the open-ended flavour reported for Shopify, Canva and Rippling: your own editor and AI tools, screen shared, a problem that starts simple and grows with follow-ups.\nHere full agent tools may be allowed, so the risk flips: the AI can write hundreds of lines fast and you lose control.\nThe interviewer judges design that survives follow-ups, your review and clean-up of generated code, testing strategy, and whether you can explain any line on demand. A reported habit of some interviewers: stopping after a generation and asking what the code does.\nMethod: clarify, plan the design out loud, agree test cases, generate in pieces, review each piece, commit after each working step so you can roll back.\nProblems reported by candidates for this style: LRU cache, a tail command, robot navigation, a food delivery system in several parts.",
+      "code": "",
+      "tasks": [
+        {
+          "id": "aicode-12-a",
+          "text": "Start from an empty git repo. Task: build a tail command in Python that prints the last N lines of a file. First 5 minutes: clarifying questions written down and answered by yourself, design in 4 bullets, 5 test cases. Then build with your normal AI tool and commit when tests pass.",
+          "url": "",
+          "level": "medium",
+          "hint": "Decide early how you read the file: whole file in memory, or from the end in blocks. Say why.",
+          "answer": "Strong performance:\n- You asked about file size, N larger than the file, empty file, missing file, encoding.\n- The design choice for reading was yours and stated before generation.\n- Tests exist and pass; first commit made.\n- You read the generated code and removed anything unneeded."
+        },
+        {
+          "id": "aicode-12-b",
+          "text": "Follow-ups, 10 minutes each, one at a time: (1) the file is 20 GB, do not load it all; (2) add a follow mode that keeps printing new lines as they are appended; (3) support several files with a header per file.",
+          "url": "",
+          "level": "hard",
+          "hint": "Before each follow-up, say whether your current design absorbs it or needs a change, and where.",
+          "answer": "Strong performance:\n- Each follow-up needed a local change, not a rewrite. If a rewrite was needed, you can name the early design choice that caused it.\n- A commit after each follow-up, tests green each time.\n- New tests for each follow-up.\n- You can open any function and explain it in 20 seconds."
+        },
+        {
+          "id": "aicode-12-c",
+          "text": "Explain-on-demand drill: have a friend, or a random line picker, point at 5 places in the final code. Explain each in under 20 seconds without reading the chat history.",
+          "url": "",
+          "level": "medium",
+          "hint": "If you cannot explain a block, that block was not reviewed. Rewrite it by hand.",
+          "answer": "Strong performance:\n- 5 of 5 explained correctly.\n- For any miss, you rewrote the block yourself and retested.\n- Next variation on another day: LRU cache that grows into a cache with expiry and then thread safety."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Pasting the whole task into the AI in the first minute. It shows no plan and hands the decisions to the tool. Reported as the most common weak signal at Meta, Shopify and Canva style rounds.",
+    "Accepting generated code without reading it. The interviewer often spots the bug you pasted in. Canva's own blog and Assembled's blog both name this as the main gap between weak and strong candidates.",
+    "Going silent while the chat is working, or explaining only afterwards. Without narration it looks like the AI did the work.",
+    "Not running the tests, or running them only at the end. Errors pile up and there is no time left to untangle them.",
+    "Not being able to explain a line when asked what the code does. If you cannot explain it, you do not own it.",
+    "Skipping the reading phase and changing code you do not understand, then rebuilding a helper that already existed or breaking the existing design.",
+    "Letting the AI choose the architecture: needless base classes, extra abstractions, new dependencies. Then a follow-up forces a rewrite.",
+    "Leaning on the AI so hard that it looks like you cannot code without it. One candidate report from Rippling describes exactly this feedback even though the approach was right.",
+    "Fighting one bad generation for many minutes with the same prompt. Re-prompt once with more context, then write it yourself.",
+    "Trusting AI-written tests, or letting the AI change or weaken a failing test, swallow an exception or hard-code a result so that things go green.",
+    "Spending too long on the first stage and never reaching the stages that reportedly count more, or the reverse: racing ahead without finishing verification.",
+    "Assuming AI is allowed everywhere. The other Meta coding round, Cursor's first screens, Anthropic's live interviews and Amazon's interviews are reported or stated to be without AI. Using it there can end the process."
+  ],
+  "sources": [
+    {
+      "title": "CoderPad blog: AI in the interview is not cheating, it is the job, according to Meta (October 2025, vendor post with Meta quotes)",
+      "url": "https://coderpad.io/blog/hiring-developers/ai-in-the-interview-is-not-cheating-it-is-the-job-according-to-meta/"
+    },
+    {
+      "title": "Hello Interview: Meta AI-enabled coding interview breakdown (prep site, based on candidate reports)",
+      "url": "https://hellointerview.com/blog/meta-ai-enabled-coding"
+    },
+    {
+      "title": "Hello Interview: AI coding guide, introduction (what is graded, failure modes)",
+      "url": "https://www.hellointerview.com/learn/ai-coding/overview/introduction"
+    },
+    {
+      "title": "Hello Interview: interview formats by company (structured versus open-ended)",
+      "url": "https://www.hellointerview.com/learn/ai-coding/overview/interview-formats"
+    },
+    {
+      "title": "Hello Interview: codebase orientation",
+      "url": "https://www.hellointerview.com/learn/ai-coding/fundamentals/codebase-orientation"
+    },
+    {
+      "title": "Hello Interview: driving the AI",
+      "url": "https://www.hellointerview.com/learn/ai-coding/fundamentals/driving-the-ai"
+    },
+    {
+      "title": "Hello Interview: verification and testing",
+      "url": "https://www.hellointerview.com/learn/ai-coding/fundamentals/verification-and-testing"
+    },
+    {
+      "title": "Hello Interview: Shopify AI-enabled coding interview (prep site, candidate reports)",
+      "url": "https://www.hellointerview.com/blog/shopify-ai-enabled-coding"
+    },
+    {
+      "title": "Hello Interview: LinkedIn AI-enabled coding interview (prep site, candidate reports)",
+      "url": "https://www.hellointerview.com/blog/linkedin-ai-enabled-coding"
+    },
+    {
+      "title": "interviewing.io: how to use AI in Meta's AI-assisted coding interview (written by a former Meta engineer, not official)",
+      "url": "https://interviewing.io/blog/how-to-use-ai-in-meta-s-ai-assisted-coding-interview-with-real-prompts-and-examples"
+    },
+    {
+      "title": "Yahoo Finance / Moneywise: Google will let candidates use AI in interviews (May 2026, cites Business Insider and a Google spokesperson)",
+      "url": "https://finance.yahoo.com/sectors/technology/articles/asking-kid-math-test-without-151500986.html"
+    },
+    {
+      "title": "Entrepreneur: Google is testing a new rule that could transform job interviews",
+      "url": "https://www.entrepreneur.com/business-news/google-is-testing-a-new-rule-transform-job-interviews"
+    },
+    {
+      "title": "Canva engineering blog: Yes, you can use AI in our interviews (June 2025, company source)",
+      "url": "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews"
+    },
+    {
+      "title": "Assembled blog: how we learned to stop worrying and love the AI in coding interviews (April 2025, company source)",
+      "url": "https://www.assembled.com/blog/how-we-learned-to-stop-worrying-and-love-the-ai-in-coding-interviews"
+    },
+    {
+      "title": "Business Insider via AOL: inside Cursor's hiring strategy, no AI in first screens and a 2-day project (June 2025)",
+      "url": "https://www.aol.com/inside-cursors-hiring-strategy-no-052015324.html"
+    },
+    {
+      "title": "Anthropic: candidate AI guidance (company source)",
+      "url": "https://www.anthropic.com/candidate-ai-guidance"
+    },
+    {
+      "title": "ITPro: Amazon bans AI tools during job interviews (reporting on Business Insider)",
+      "url": "https://www.itpro.com/business/careers-and-training/amazon-bans-ai-tools-during-job-interviews"
+    },
+    {
+      "title": "LeetCode Discuss: Rippling's AI-powered coding round (candidate post, could not be opened, seen in search results only)",
+      "url": "https://leetcode.com/discuss/post/8351482/ripplings-ai-powered-coding-round-what-i-sfms/"
+    },
+    {
+      "title": "The Pragmatic Engineer: how GenAI changes tech hiring (December 2024)",
+      "url": "https://newsletter.pragmaticengineer.com/p/how-genai-changes-tech-hiring"
+    },
+    {
+      "title": "Practice repo: schedule",
+      "url": "https://github.com/dbader/schedule"
+    },
+    {
+      "title": "Practice repo: TinyDB",
+      "url": "https://github.com/msiemens/tinydb"
+    },
+    {
+      "title": "Practice repo: cachetools",
+      "url": "https://github.com/tkem/cachetools"
+    },
+    {
+      "title": "Practice repo: humanize",
+      "url": "https://github.com/python-humanize/humanize"
+    },
+    {
+      "title": "Practice repo: tenacity",
+      "url": "https://github.com/jd/tenacity"
+    },
+    {
+      "title": "Practice repo: Bottle",
+      "url": "https://github.com/bottlepy/bottle"
+    },
+    {
+      "title": "Practice repo: Flask",
+      "url": "https://github.com/pallets/flask"
+    },
+    {
+      "title": "Practice repo: Click",
+      "url": "https://github.com/pallets/click"
+    }
+  ]
+}

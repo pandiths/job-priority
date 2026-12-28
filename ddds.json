@@ -1,0 +1,1407 @@
+{
+ "source": "https://www.dailydoseofds.com",
+ "built": "2026-11-05",
+ "target": "2026-11-30",
+ "plan": [
+  {
+   "label": "Phase 1 \u00b7 Week 1: LLM foundations and RAG",
+   "ids": [
+    "dd-llmops-1",
+    "dd-llmops-2",
+    "dd-llmops-3",
+    "dd-llmops-4",
+    "dd-biencoder",
+    "dd-augsbert",
+    "dd-rag-1",
+    "dd-rag-2",
+    "dd-rag-3",
+    "dd-rag-4",
+    "dd-rag-5",
+    "dd-rag-6",
+    "dd-rag-7",
+    "dd-rag-8",
+    "dd-rag-9"
+   ]
+  },
+  {
+   "label": "Phase 1 \u00b7 Week 2: Agents and MCP",
+   "ids": [
+    "dd-agents-1",
+    "dd-agents-2",
+    "dd-agents-10",
+    "dd-agents-11",
+    "dd-agents-12",
+    "dd-langgraph-1",
+    "dd-langgraph-2",
+    "dd-langgraph-3",
+    "dd-langgraph-4",
+    "dd-langgraph-5",
+    "dd-langgraph-6",
+    "dd-mcp-1",
+    "dd-mcp-2",
+    "dd-mcp-3",
+    "dd-mcp-4",
+    "dd-mcp-6",
+    "dd-mcp-9"
+   ]
+  },
+  {
+   "label": "Phase 1 \u00b7 Week 3: MLOps",
+   "ids": [
+    "dd-mlops-1",
+    "dd-mlops-2",
+    "dd-mlops-3",
+    "dd-mlops-4",
+    "dd-mlops-6",
+    "dd-mlops-11",
+    "dd-mlops-12",
+    "dd-mlops-13",
+    "dd-mlops-14",
+    "dd-mlops-15",
+    "dd-mlops-16",
+    "dd-mlops-17",
+    "dd-mlops-18"
+   ]
+  },
+  {
+   "label": "Phase 1 \u00b7 Week 4: LLMOps evals and fine-tuning",
+   "ids": [
+    "dd-llmops-9",
+    "dd-llmops-10",
+    "dd-llmops-11",
+    "dd-llmops-12",
+    "dd-llmops-13",
+    "dd-llmops-14",
+    "dd-llmops-5",
+    "dd-llmops-6",
+    "dd-llmops-7",
+    "dd-llmops-8",
+    "dd-lora",
+    "dd-rag-12"
+   ]
+  },
+  {
+   "label": "Phase 2: The rest of the core courses",
+   "ids": [
+    "dd-mlops-5",
+    "dd-mlops-7",
+    "dd-mlops-8",
+    "dd-mlops-9",
+    "dd-mlops-10",
+    "dd-agents-3",
+    "dd-agents-4",
+    "dd-agents-5",
+    "dd-agents-6",
+    "dd-agents-7",
+    "dd-agents-8",
+    "dd-agents-9",
+    "dd-agents-13",
+    "dd-agents-14",
+    "dd-mcp-5",
+    "dd-mcp-7",
+    "dd-mcp-8",
+    "dd-rag-13",
+    "dd-rag-14",
+    "dd-rag-15"
+   ]
+  },
+  {
+   "label": "Phase 3: Reinforcement learning",
+   "ids": [
+    "dd-rl-1",
+    "dd-rl-2",
+    "dd-rl-3",
+    "dd-rl-4",
+    "dd-rl-5",
+    "dd-rl-6",
+    "dd-rl-7",
+    "dd-rl-8",
+    "dd-rl-9",
+    "dd-rl-10",
+    "dd-rl-11",
+    "dd-rl-12",
+    "dd-rl-13"
+   ]
+  }
+ ],
+ "lessons": {
+  "dd-langgraph-6": {
+   "id": "dd-langgraph-6",
+   "course": "LangChain & LangGraph",
+   "part": 6,
+   "title": "Durable Agents with LangGraph and LangSmith",
+   "url": "https://www.dailydoseofds.com/ai-agents-with-langgraph-course-part-6-with-implementation/",
+   "date": "2026-10-13"
+  },
+  "dd-langgraph-4": {
+   "id": "dd-langgraph-4",
+   "course": "LangChain & LangGraph",
+   "part": 4,
+   "title": "Planning and Verification Loops with LangGraph and Jev",
+   "url": "https://www.dailydoseofds.com/ai-agents-with-langgraph-course-part-4-with-implementation/",
+   "date": "2026-10-03"
+  },
+  "dd-langgraph-5": {
+   "id": "dd-langgraph-5",
+   "course": "LangChain & LangGraph",
+   "part": 5,
+   "title": "Multi-agent orchestration with LangGraph",
+   "url": "https://www.dailydoseofds.com/ai-agents-with-langgraph-course-part-5-with-implementation/",
+   "date": "2026-10-10"
+  },
+  "dd-langgraph-1": {
+   "id": "dd-langgraph-1",
+   "course": "LangChain & LangGraph",
+   "part": 1,
+   "title": "First Steps Towards a Production-Ready Agent with LangChain",
+   "url": "https://www.dailydoseofds.com/ai-agents-with-langgraph-course-part-1-with-implementation/",
+   "date": "2026-09-12"
+  },
+  "dd-langgraph-3": {
+   "id": "dd-langgraph-3",
+   "course": "LangChain & LangGraph",
+   "part": 3,
+   "title": "Agent Harness with LangChain Middleware and Jev",
+   "url": "https://www.dailydoseofds.com/ai-agents-with-langgraph-course-part-3-with-implementation/",
+   "date": "2026-09-26"
+  },
+  "dd-langgraph-2": {
+   "id": "dd-langgraph-2",
+   "course": "LangChain & LangGraph",
+   "part": 2,
+   "title": "Middleware-Driven Context Engineering in LangChain",
+   "url": "https://www.dailydoseofds.com/ai-agents-with-langgraph-course-part-2-with-implementation/",
+   "date": "2026-09-19"
+  },
+  "dd-rag-15": {
+   "id": "dd-rag-15",
+   "course": "RAG",
+   "part": 15,
+   "title": "Preloading Knowledge Into a Model Instead of Retrieving It (Part C)",
+   "url": "https://www.dailydoseofds.com/building-rag-systems-course-part-15-with-implementation/",
+   "date": "2026-08-29"
+  },
+  "dd-rag-14": {
+   "id": "dd-rag-14",
+   "course": "RAG",
+   "part": 14,
+   "title": "Preloading Knowledge Into a Model Instead of Retrieving It (Part B)",
+   "url": "https://www.dailydoseofds.com/building-rag-systems-course-part-14-with-implementation/",
+   "date": "2026-08-15"
+  },
+  "dd-rag-13": {
+   "id": "dd-rag-13",
+   "course": "RAG",
+   "part": 13,
+   "title": "Preloading Knowledge Into a Model Instead of Retrieving It (Part A)",
+   "url": "https://www.dailydoseofds.com/building-rag-systems-course-part-13-with-implementation/",
+   "date": "2026-08-08"
+  },
+  "dd-rag-12": {
+   "id": "dd-rag-12",
+   "course": "RAG",
+   "part": 12,
+   "title": "Why RAG Latency Is a Prefill Problem, Not a Retrieval Problem",
+   "url": "https://www.dailydoseofds.com/building-rag-systems-course-part-12-with-implementation/",
+   "date": "2026-08-02"
+  },
+  "dd-rl-13": {
+   "id": "dd-rl-13",
+   "course": "Reinforcement Learning",
+   "part": 13,
+   "title": "How do AI teams use RL in production?",
+   "url": "https://www.dailydoseofds.com/rl-course-part-13/",
+   "date": "2026-07-18"
+  },
+  "dd-rag-5": {
+   "id": "dd-rag-5",
+   "course": "RAG",
+   "part": 5,
+   "title": "A Crash Course on Building RAG Systems \u2013 Part 5 (With Implementation)",
+   "url": "https://www.dailydoseofds.com/a-crash-course-on-building-rag-systems-part-5-with-implementation/",
+   "date": "2024-12-01"
+  },
+  "dd-rl-12": {
+   "id": "dd-rl-12",
+   "course": "Reinforcement Learning",
+   "part": 12,
+   "title": "Agentic RL: Environments, Trajectories, and the Training",
+   "url": "https://www.dailydoseofds.com/rl-course-part-12/",
+   "date": "2026-07-11"
+  },
+  "dd-rl-11": {
+   "id": "dd-rl-11",
+   "course": "Reinforcement Learning",
+   "part": 11,
+   "title": "The Reward Signal Problem for Agents",
+   "url": "https://www.dailydoseofds.com/rl-course-part-11/",
+   "date": "2026-07-06"
+  },
+  "dd-rl-10": {
+   "id": "dd-rl-10",
+   "course": "Reinforcement Learning",
+   "part": 10,
+   "title": "Verifiable Rewards and GRPO",
+   "url": "https://www.dailydoseofds.com/rl-course-part-10/",
+   "date": "2026-06-27"
+  },
+  "dd-rl-9": {
+   "id": "dd-rl-9",
+   "course": "Reinforcement Learning",
+   "part": 9,
+   "title": "RLHF: Aligning Language Models with Human Feedback",
+   "url": "https://www.dailydoseofds.com/rl-course-part-9/",
+   "date": "2026-06-20"
+  },
+  "dd-rl-8": {
+   "id": "dd-rl-8",
+   "course": "Reinforcement Learning",
+   "part": 8,
+   "title": "Proximal Policy Optimization",
+   "url": "https://www.dailydoseofds.com/rl-course-part-8/",
+   "date": "2026-06-13"
+  },
+  "dd-llmops-3": {
+   "id": "dd-llmops-3",
+   "course": "LLMOps",
+   "part": 3,
+   "title": "Building Blocks of LLMs: Attention, Architectural Designs and Training",
+   "url": "https://www.dailydoseofds.com/llmops-crash-course-part-3/",
+   "date": "2026-01-10"
+  },
+  "dd-rl-7": {
+   "id": "dd-rl-7",
+   "course": "Reinforcement Learning",
+   "part": 7,
+   "title": "Policy Gradients: REINFORCE and Actor-Critic",
+   "url": "https://www.dailydoseofds.com/rl-course-part-7/",
+   "date": "2026-06-06"
+  },
+  "dd-rl-6": {
+   "id": "dd-rl-6",
+   "course": "Reinforcement Learning",
+   "part": 6,
+   "title": "Introduction to Deep RL and DQN",
+   "url": "https://www.dailydoseofds.com/rl-course-part-6/",
+   "date": "2026-05-30"
+  },
+  "dd-rl-5": {
+   "id": "dd-rl-5",
+   "course": "Reinforcement Learning",
+   "part": 5,
+   "title": "Function Approximation",
+   "url": "https://www.dailydoseofds.com/rl-course-part-5/",
+   "date": "2026-05-24"
+  },
+  "dd-rl-4": {
+   "id": "dd-rl-4",
+   "course": "Reinforcement Learning",
+   "part": 4,
+   "title": "Model-Free Learning",
+   "url": "https://www.dailydoseofds.com/rl-course-part-4/",
+   "date": "2026-05-16"
+  },
+  "dd-rl-3": {
+   "id": "dd-rl-3",
+   "course": "Reinforcement Learning",
+   "part": 3,
+   "title": "Bellman Equations and Dynamic Programming",
+   "url": "https://www.dailydoseofds.com/rl-course-part-3/",
+   "date": "2026-05-09"
+  },
+  "dd-rl-1": {
+   "id": "dd-rl-1",
+   "course": "Reinforcement Learning",
+   "part": 1,
+   "title": "Foundations of Reinforcement Learning",
+   "url": "https://www.dailydoseofds.com/rl-course-part-1/",
+   "date": "2026-04-25"
+  },
+  "dd-rl-2": {
+   "id": "dd-rl-2",
+   "course": "Reinforcement Learning",
+   "part": 2,
+   "title": "Markov Decision Processes and Value Functions",
+   "url": "https://www.dailydoseofds.com/rl-course-part-2/",
+   "date": "2026-05-03"
+  },
+  "dd-rag-4": {
+   "id": "dd-rag-4",
+   "course": "RAG",
+   "part": 4,
+   "title": "A Crash Course on Building RAG Systems \u2013 Part 4 (With Implementation)",
+   "url": "https://www.dailydoseofds.com/a-crash-course-on-building-rag-systems-part-4-with-implementation/",
+   "date": "2024-11-24"
+  },
+  "dd-llmops-11": {
+   "id": "dd-llmops-11",
+   "course": "LLMOps",
+   "part": 11,
+   "title": "Evaluation: Multi-turn Conversations, Tool Use, Tracing, and Red Teaming",
+   "url": "https://www.dailydoseofds.com/llmops-crash-course-part-11/",
+   "date": "2026-03-07"
+  },
+  "dd-llmops-8": {
+   "id": "dd-llmops-8",
+   "course": "LLMOps",
+   "part": 8,
+   "title": "Context Engineering: Memory and Temporal Context",
+   "url": "https://www.dailydoseofds.com/llmops-crash-course-part-8/",
+   "date": "2026-02-14"
+  },
+  "dd-llmops-14": {
+   "id": "dd-llmops-14",
+   "course": "LLMOps",
+   "part": 14,
+   "title": "Concepts of LLM Serving",
+   "url": "https://www.dailydoseofds.com/llmops-crash-course-part-14/",
+   "date": "2026-03-29"
+  },
+  "dd-llmops-13": {
+   "id": "dd-llmops-13",
+   "course": "LLMOps",
+   "part": 13,
+   "title": "LLM Inference and Optimization: Fundamentals, Bottlenecks, and Techniques",
+   "url": "https://www.dailydoseofds.com/llmops-crash-course-part-13/",
+   "date": "2026-03-21"
+  },
+  "dd-llmops-12": {
+   "id": "dd-llmops-12",
+   "course": "LLMOps",
+   "part": 12,
+   "title": "LLM Fine-tuning: Techniques for Adapting Language Models",
+   "url": "https://www.dailydoseofds.com/llmops-crash-course-part-12/",
+   "date": "2026-03-15"
+  },
+  "dd-mlops-11": {
+   "id": "dd-mlops-11",
+   "course": "MLOps",
+   "part": 11,
+   "title": "Model Deployment: Serialization, Containerization and API for Inference",
+   "url": "https://www.dailydoseofds.com/mlops-crash-course-part-11/",
+   "date": "2025-10-04"
+  },
+  "dd-llmops-10": {
+   "id": "dd-llmops-10",
+   "course": "LLMOps",
+   "part": 10,
+   "title": "Evaluation: Model Benchmarks and LLM Application Assessment",
+   "url": "https://www.dailydoseofds.com/llmops-crash-course-part-10/",
+   "date": "2026-02-28"
+  },
+  "dd-llmops-9": {
+   "id": "dd-llmops-9",
+   "course": "LLMOps",
+   "part": 9,
+   "title": "Evaluation: Fundamentals",
+   "url": "https://www.dailydoseofds.com/llmops-crash-course-part-9/",
+   "date": "2026-02-21"
+  },
+  "dd-llmops-7": {
+   "id": "dd-llmops-7",
+   "course": "LLMOps",
+   "part": 7,
+   "title": "Context Engineering: An Introduction to the Information Environment for LLMs",
+   "url": "https://www.dailydoseofds.com/llmops-crash-course-part-7/",
+   "date": "2026-02-08"
+  },
+  "dd-mlops-6": {
+   "id": "dd-mlops-6",
+   "course": "MLOps",
+   "part": 6,
+   "title": "Data and Pipeline Engineering: Sampling, Data Leakage, and Feature Stores",
+   "url": "https://www.dailydoseofds.com/mlops-crash-course-part-6/",
+   "date": "2025-08-30"
+  },
+  "dd-llmops-6": {
+   "id": "dd-llmops-6",
+   "course": "LLMOps",
+   "part": 6,
+   "title": "Context Engineering: Prompt Management, Defense, and Control",
+   "url": "https://www.dailydoseofds.com/llmops-crash-course-part-6/",
+   "date": "2026-01-31"
+  },
+  "dd-llmops-5": {
+   "id": "dd-llmops-5",
+   "course": "LLMOps",
+   "part": 5,
+   "title": "Context Engineering: Foundations, Categories, and Techniques of Prompt Engineering",
+   "url": "https://www.dailydoseofds.com/llmops-crash-course-part-5/",
+   "date": "2026-01-24"
+  },
+  "dd-mlops-18": {
+   "id": "dd-mlops-18",
+   "course": "MLOps",
+   "part": 18,
+   "title": "CI/CD Workflows",
+   "url": "https://www.dailydoseofds.com/mlops-crash-course-part-18/",
+   "date": "2025-11-29"
+  },
+  "dd-mlops-17": {
+   "id": "dd-mlops-17",
+   "course": "MLOps",
+   "part": 17,
+   "title": "Monitoring and Observability: Practical Tooling with Evidently, Prometheus, and Grafana",
+   "url": "https://www.dailydoseofds.com/mlops-crash-course-part-17/",
+   "date": "2025-11-23"
+  },
+  "dd-mlops-16": {
+   "id": "dd-mlops-16",
+   "course": "MLOps",
+   "part": 16,
+   "title": "Monitoring and Observability: Core Fundamentals",
+   "url": "https://www.dailydoseofds.com/mlops-crash-course-part-16/",
+   "date": "2025-11-08"
+  },
+  "dd-mlops-12": {
+   "id": "dd-mlops-12",
+   "course": "MLOps",
+   "part": 12,
+   "title": "Model Deployment: Kubernetes",
+   "url": "https://www.dailydoseofds.com/mlops-crash-course-part-12/",
+   "date": "2025-10-11"
+  },
+  "dd-mlops-2": {
+   "id": "dd-mlops-2",
+   "course": "MLOps",
+   "part": 2,
+   "title": "The Machine Learning System Lifecycle",
+   "url": "https://www.dailydoseofds.com/mlops-crash-course-part-2/",
+   "date": "2025-08-02"
+  },
+  "dd-mlops-15": {
+   "id": "dd-mlops-15",
+   "course": "MLOps",
+   "part": 15,
+   "title": "Model Deployment: EKS Lifecycle and Model Serving",
+   "url": "https://www.dailydoseofds.com/mlops-crash-course-part-15/",
+   "date": "2025-11-01"
+  },
+  "dd-mlops-10": {
+   "id": "dd-mlops-10",
+   "course": "MLOps",
+   "part": 10,
+   "title": "Model Development and Optimization: Compression and Portability",
+   "url": "https://www.dailydoseofds.com/mlops-crash-course-part-10/",
+   "date": "2025-09-27"
+  },
+  "dd-mlops-9": {
+   "id": "dd-mlops-9",
+   "course": "MLOps",
+   "part": 9,
+   "title": "Model Development and Optimization: Fine-Tuning, Pruning, and Efficiency",
+   "url": "https://www.dailydoseofds.com/mlops-crash-course-part-9/",
+   "date": "2025-09-20"
+  },
+  "dd-mlops-4": {
+   "id": "dd-mlops-4",
+   "course": "MLOps",
+   "part": 4,
+   "title": "Reproducibility and Versioning in ML Systems: Weights and Biases for Reproducible ML",
+   "url": "https://www.dailydoseofds.com/mlops-crash-course-part-4/",
+   "date": "2025-08-16"
+  },
+  "dd-mlops-3": {
+   "id": "dd-mlops-3",
+   "course": "MLOps",
+   "part": 3,
+   "title": "Reproducibility and Versioning in ML Systems: Fundamentals of Repeatable and Traceable Setups",
+   "url": "https://www.dailydoseofds.com/mlops-crash-course-part-3/",
+   "date": "2025-08-09"
+  },
+  "dd-llmops-4": {
+   "id": "dd-llmops-4",
+   "course": "LLMOps",
+   "part": 4,
+   "title": "Building Blocks of LLMs: Decoding, Generation Parameters, and the LLM Application Lifecycle",
+   "url": "https://www.dailydoseofds.com/llmops-crash-course-part-4/",
+   "date": "2026-01-17"
+  },
+  "dd-llmops-2": {
+   "id": "dd-llmops-2",
+   "course": "LLMOps",
+   "part": 2,
+   "title": "Building Blocks of LLMs: Tokenization and Embeddings",
+   "url": "https://www.dailydoseofds.com/llmops-crash-course-part-2/",
+   "date": "2025-12-27"
+  },
+  "dd-mlops-7": {
+   "id": "dd-mlops-7",
+   "course": "MLOps",
+   "part": 7,
+   "title": "Data and Pipeline Engineering: Distributed Processing and Workflow Orchestration",
+   "url": "https://www.dailydoseofds.com/mlops-crash-course-part-7/",
+   "date": "2025-09-06"
+  },
+  "dd-mlops-5": {
+   "id": "dd-mlops-5",
+   "course": "MLOps",
+   "part": 5,
+   "title": "Data and Pipeline Engineering: Data Sources, Formats, and ETL Foundations",
+   "url": "https://www.dailydoseofds.com/mlops-crash-course-part-5/",
+   "date": "2025-08-23"
+  },
+  "dd-mcp-9": {
+   "id": "dd-mcp-9",
+   "course": "MCP",
+   "part": 9,
+   "title": "Building with MCP and LangGraph",
+   "url": "https://www.dailydoseofds.com/model-context-protocol-crash-course-part-9/",
+   "date": "2025-07-19"
+  },
+  "dd-mcp-8": {
+   "id": "dd-mcp-8",
+   "course": "MCP",
+   "part": 8,
+   "title": "Practical MCP Integration with 4 Popular Agentic Frameworks",
+   "url": "https://www.dailydoseofds.com/model-context-protocol-crash-course-part-8/",
+   "date": "2025-07-12"
+  },
+  "dd-mcp-7": {
+   "id": "dd-mcp-7",
+   "course": "MCP",
+   "part": 7,
+   "title": "Sandboxing in MCP",
+   "url": "https://www.dailydoseofds.com/model-context-protocol-crash-course-part-7/",
+   "date": "2025-07-05"
+  },
+  "dd-mcp-6": {
+   "id": "dd-mcp-6",
+   "course": "MCP",
+   "part": 6,
+   "title": "Testing and Security in MCP",
+   "url": "https://www.dailydoseofds.com/model-context-protocol-crash-course-part-6/",
+   "date": "2025-06-28"
+  },
+  "dd-mcp-5": {
+   "id": "dd-mcp-5",
+   "course": "MCP",
+   "part": 5,
+   "title": "Integrating Sampling into MCP Workflows",
+   "url": "https://www.dailydoseofds.com/model-context-protocol-crash-course-part-5/",
+   "date": "2025-06-21"
+  },
+  "dd-mcp-4": {
+   "id": "dd-mcp-4",
+   "course": "MCP",
+   "part": 4,
+   "title": "Building a Full-Fledged MCP Workflow using Tools, Resources, and Prompts",
+   "url": "https://www.dailydoseofds.com/model-context-protocol-crash-course-part-4/",
+   "date": "2025-06-14"
+  },
+  "dd-mcp-3": {
+   "id": "dd-mcp-3",
+   "course": "MCP",
+   "part": 3,
+   "title": "Building a Custom MCP Client",
+   "url": "https://www.dailydoseofds.com/model-context-protocol-crash-course-part-3/",
+   "date": "2025-06-07"
+  },
+  "dd-mcp-2": {
+   "id": "dd-mcp-2",
+   "course": "MCP",
+   "part": 2,
+   "title": "Primitives, Communication and Practical Usage",
+   "url": "https://www.dailydoseofds.com/model-context-protocol-crash-course-part-2/",
+   "date": "2025-05-31"
+  },
+  "dd-mcp-1": {
+   "id": "dd-mcp-1",
+   "course": "MCP",
+   "part": 1,
+   "title": "Background, Foundations and Architecture",
+   "url": "https://www.dailydoseofds.com/model-context-protocol-crash-course-part-1/",
+   "date": "2025-05-25"
+  },
+  "dd-lora": {
+   "id": "dd-lora",
+   "course": "Article",
+   "part": null,
+   "title": "Implementing LoRA From Scratch for Fine-tuning LLMs",
+   "url": "https://www.dailydoseofds.com/implementing-lora-from-scratch-for-fine-tuning-llms/",
+   "date": "2024-02-25"
+  },
+  "dd-biencoder": {
+   "id": "dd-biencoder",
+   "course": "Article",
+   "part": null,
+   "title": "Bi-encoders and Cross-encoders for Sentence Pair Similarity Scoring (Part 1)",
+   "url": "https://www.dailydoseofds.com/bi-encoders-and-cross-encoders-for-sentence-pair-similarity-scoring-part-1/",
+   "date": "2024-10-13"
+  },
+  "dd-augsbert": {
+   "id": "dd-augsbert",
+   "course": "Article",
+   "part": null,
+   "title": "AugSBERT: Bi-encoders + Cross-encoders for Sentence Pair Similarity Scoring \u2013 Part 2",
+   "url": "https://www.dailydoseofds.com/augsbert-bi-encoders-cross-encoders-for-sentence-pair-similarity-scoring-part-2/",
+   "date": "2024-10-20"
+  },
+  "dd-rag-1": {
+   "id": "dd-rag-1",
+   "course": "RAG",
+   "part": 1,
+   "title": "Foundations of RAG systems",
+   "url": "https://www.dailydoseofds.com/a-crash-course-on-building-rag-systems-part-1-with-implementations/",
+   "date": "2024-11-03"
+  },
+  "dd-rag-2": {
+   "id": "dd-rag-2",
+   "course": "RAG",
+   "part": 2,
+   "title": "A Crash Course on Building RAG Systems \u2013 Part 2 (With Implementation)",
+   "url": "https://www.dailydoseofds.com/a-crash-course-on-building-rag-systems-part-2-with-implementations/",
+   "date": "2024-11-09"
+  },
+  "dd-rag-9": {
+   "id": "dd-rag-9",
+   "course": "RAG",
+   "part": 9,
+   "title": "A Crash Course on Building RAG Systems \u2013 Part 9 (With Implementation)",
+   "url": "https://www.dailydoseofds.com/a-crash-course-on-building-rag-systems-part-9-with-implementation/",
+   "date": "2025-01-05"
+  },
+  "dd-agents-1": {
+   "id": "dd-agents-1",
+   "course": "AI Agents (CrewAI)",
+   "part": 1,
+   "title": "Agentic Systems 101: Fundamentals, Building Blocks, and How to Build Them (Part A)",
+   "url": "https://www.dailydoseofds.com/ai-agents-crash-course-part-1-with-implementation/",
+   "date": "2025-02-09"
+  },
+  "dd-agents-6": {
+   "id": "dd-agents-6",
+   "course": "AI Agents (CrewAI)",
+   "part": 6,
+   "title": "Advanced Techniques to Build Robust Agentic Systems (Part B)",
+   "url": "https://www.dailydoseofds.com/ai-agents-crash-course-part-6-with-implementation/",
+   "date": "2025-03-16"
+  },
+  "dd-agents-7": {
+   "id": "dd-agents-7",
+   "course": "AI Agents (CrewAI)",
+   "part": 7,
+   "title": "A Practical Deep Dive Into Knowledge for Agentic Systems",
+   "url": "https://www.dailydoseofds.com/ai-agents-crash-course-part-7-with-implementation/",
+   "date": "2025-03-22"
+  },
+  "dd-agents-10": {
+   "id": "dd-agents-10",
+   "course": "AI Agents (CrewAI)",
+   "part": 10,
+   "title": "Implementing ReAct Agentic Pattern From Scratch",
+   "url": "https://www.dailydoseofds.com/ai-agents-crash-course-part-10-with-implementation/",
+   "date": "2025-04-13"
+  },
+  "dd-agents-11": {
+   "id": "dd-agents-11",
+   "course": "AI Agents (CrewAI)",
+   "part": 11,
+   "title": "Implementing Planning Agentic Pattern From Scratch",
+   "url": "https://www.dailydoseofds.com/ai-agents-crash-course-part-11-with-implementation/",
+   "date": "2025-04-20"
+  },
+  "dd-agents-14": {
+   "id": "dd-agents-14",
+   "course": "AI Agents (CrewAI)",
+   "part": 14,
+   "title": "10 Practical Steps to Improve Agentic Systems (Part B)",
+   "url": "https://www.dailydoseofds.com/ai-agents-crash-course-part-14-with-implementation/",
+   "date": "2025-05-11"
+  },
+  "dd-mlops-1": {
+   "id": "dd-mlops-1",
+   "course": "MLOps",
+   "part": 1,
+   "title": "Background and Foundations for ML in Production",
+   "url": "https://www.dailydoseofds.com/mlops-crash-course-part-1/",
+   "date": "2025-07-26"
+  },
+  "dd-llmops-1": {
+   "id": "dd-llmops-1",
+   "course": "LLMOps",
+   "part": 1,
+   "title": "Foundations of AI Engineering and LLMs",
+   "url": "https://www.dailydoseofds.com/llmops-crash-course-part-1/",
+   "date": "2025-12-07"
+  },
+  "dd-mlops-8": {
+   "id": "dd-mlops-8",
+   "course": "MLOps",
+   "part": 8,
+   "title": "Model Development and Optimization: Fundamentals of Development and Hyperparameter Tuning",
+   "url": "https://www.dailydoseofds.com/mlops-crash-course-part-8/",
+   "date": "2025-09-13"
+  },
+  "dd-mlops-14": {
+   "id": "dd-mlops-14",
+   "course": "MLOps",
+   "part": 14,
+   "title": "Model Deployment: Introduction to AWS",
+   "url": "https://www.dailydoseofds.com/mlops-crash-course-part-14/",
+   "date": "2025-10-25"
+  },
+  "dd-mlops-13": {
+   "id": "dd-mlops-13",
+   "course": "MLOps",
+   "part": 13,
+   "title": "Model Deployment: Cloud Fundamentals",
+   "url": "https://www.dailydoseofds.com/mlops-crash-course-part-13/",
+   "date": "2025-10-18"
+  },
+  "dd-rag-8": {
+   "id": "dd-rag-8",
+   "course": "RAG",
+   "part": 8,
+   "title": "A Crash Course on Building RAG Systems \u2013 Part 8 (With Implementation)",
+   "url": "https://www.dailydoseofds.com/a-crash-course-on-building-rag-systems-part-8-with-implementation/",
+   "date": "2024-12-29"
+  },
+  "dd-rag-7": {
+   "id": "dd-rag-7",
+   "course": "RAG",
+   "part": 7,
+   "title": "A Crash Course on Building RAG Systems \u2013 Part 7 (With Implementation)",
+   "url": "https://www.dailydoseofds.com/a-crash-course-on-building-rag-systems-part-7-with-implementation/",
+   "date": "2024-12-21"
+  },
+  "dd-rag-6": {
+   "id": "dd-rag-6",
+   "course": "RAG",
+   "part": 6,
+   "title": "A Crash Course on Building RAG Systems \u2013 Part 6 (With Implementation)",
+   "url": "https://www.dailydoseofds.com/a-crash-course-on-building-rag-systems-part-6-with-implementation/",
+   "date": "2024-12-08"
+  },
+  "dd-agents-17": {
+   "id": "dd-agents-17",
+   "course": "AI Agents (CrewAI)",
+   "part": 17,
+   "title": "A Practical Deep Dive Into Memory Optimization for Agentic Systems (Part C)",
+   "url": "https://www.dailydoseofds.com/ai-agents-crash-course-part-17-with-implementation/",
+   "date": "2025-12-20"
+  },
+  "dd-agents-16": {
+   "id": "dd-agents-16",
+   "course": "AI Agents (CrewAI)",
+   "part": 16,
+   "title": "A Practical Deep Dive Into Memory Optimization for Agentic Systems (Part B)",
+   "url": "https://www.dailydoseofds.com/ai-agents-crash-course-part-16-with-implementation/",
+   "date": "2025-12-13"
+  },
+  "dd-agents-15": {
+   "id": "dd-agents-15",
+   "course": "AI Agents (CrewAI)",
+   "part": 15,
+   "title": "A Practical Deep Dive Into Memory Optimization for Agentic Systems (Part A)",
+   "url": "https://www.dailydoseofds.com/ai-agents-crash-course-part-15-with-implementation/",
+   "date": "2025-11-15"
+  },
+  "dd-agents-3": {
+   "id": "dd-agents-3",
+   "course": "AI Agents (CrewAI)",
+   "part": 3,
+   "title": "Building Flows in Agentic Systems (Part A)",
+   "url": "https://www.dailydoseofds.com/ai-agents-crash-course-part-3-with-implementation/",
+   "date": "2025-02-23"
+  },
+  "dd-agents-13": {
+   "id": "dd-agents-13",
+   "course": "AI Agents (CrewAI)",
+   "part": 13,
+   "title": "10 Practical Steps to Improve Agentic Systems (Part A)",
+   "url": "https://www.dailydoseofds.com/ai-agents-crash-course-part-13-with-implementation/",
+   "date": "2025-05-04"
+  },
+  "dd-agents-12": {
+   "id": "dd-agents-12",
+   "course": "AI Agents (CrewAI)",
+   "part": 12,
+   "title": "Implementing Multi-agent Agentic Pattern From Scratch",
+   "url": "https://www.dailydoseofds.com/ai-agents-crash-course-part-12-with-implementation/",
+   "date": "2025-04-26"
+  },
+  "dd-agents-9": {
+   "id": "dd-agents-9",
+   "course": "AI Agents (CrewAI)",
+   "part": 9,
+   "title": "A Practical Deep Dive Into Memory for Agentic Systems (Part B)",
+   "url": "https://www.dailydoseofds.com/ai-agents-crash-course-part-9-with-implementation/",
+   "date": "2025-04-06"
+  },
+  "dd-agents-5": {
+   "id": "dd-agents-5",
+   "course": "AI Agents (CrewAI)",
+   "part": 5,
+   "title": "Advanced Techniques to Build Robust Agentic Systems (Part A)",
+   "url": "https://www.dailydoseofds.com/ai-agents-crash-course-part-5-with-implementation/",
+   "date": "2025-03-09"
+  },
+  "dd-agents-4": {
+   "id": "dd-agents-4",
+   "course": "AI Agents (CrewAI)",
+   "part": 4,
+   "title": "Building Flows in Agentic Systems (Part B)",
+   "url": "https://www.dailydoseofds.com/ai-agents-crash-course-part-4-with-implementation/",
+   "date": "2025-03-02"
+  },
+  "dd-agents-2": {
+   "id": "dd-agents-2",
+   "course": "AI Agents (CrewAI)",
+   "part": 2,
+   "title": "Agentic Systems 101: Fundamentals, Building Blocks, and How to Build Them (Part B)",
+   "url": "https://www.dailydoseofds.com/ai-agents-crash-course-part-2-with-implementation/",
+   "date": "2025-02-16"
+  },
+  "dd-agents-8": {
+   "id": "dd-agents-8",
+   "course": "AI Agents (CrewAI)",
+   "part": 8,
+   "title": "A Practical Deep Dive Into Memory for Agentic Systems (Part A)",
+   "url": "https://www.dailydoseofds.com/ai-agents-crash-course-part-8-with-implementation/",
+   "date": "2025-03-30"
+  },
+  "dd-rag-3": {
+   "id": "dd-rag-3",
+   "course": "RAG",
+   "part": 3,
+   "title": "A Crash Course on Building RAG Systems \u2013 Part 3 (With Implementation)",
+   "url": "https://www.dailydoseofds.com/a-crash-course-on-building-rag-systems-part-3-with-implementation/",
+   "date": "2024-11-17"
+  }
+ },
+ "breadth": [
+  {
+   "classical": true,
+   "id": "dd-a-why-is-relu-a-non-linear-activation-function",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/why-is-relu-a-non-linear-activation-function/",
+   "title": "Why is ReLU a Non-Linear Activation Function?",
+   "date": "2023-07-28"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-where-did-the-assumptions-of-linear-regression-originate-from",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/where-did-the-assumptions-of-linear-regression-originate-from/",
+   "title": "Where Did The Assumptions of Linear Regression Originate From?",
+   "date": "2023-08-01"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-the-origin-of-regularization",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/the-origin-of-regularization/",
+   "title": "The Probabilistic Origin of Regularization",
+   "date": "2023-08-04"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-why-do-we-use-sigmoid-in-logistic-regression",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/why-do-we-use-sigmoid-in-logistic-regression/",
+   "title": "Why Do We Use Sigmoid in Logistic Regression?",
+   "date": "2023-08-08"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-why-do-we-use-log-loss-to-train-logistic-regression",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/why-do-we-use-log-loss-to-train-logistic-regression/",
+   "title": "Why Do We Use log-loss To Train Logistic Regression?",
+   "date": "2023-08-09"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-why-sklearns-logistic-regression-has-no-learning-rate-hyperparameter",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/why-sklearns-logistic-regression-has-no-learning-rate-hyperparameter/",
+   "title": "Why Sklearn\u2019s Logistic Regression Has no Learning Rate Hyperparameter?",
+   "date": "2023-08-12"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-generalized-linear-models-glms-the-supercharged-linear-regression",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/generalized-linear-models-glms-the-supercharged-linear-regression/",
+   "title": "Generalized Linear Models (GLMs): The Supercharged Linear Regression",
+   "date": "2023-08-23"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-why-r-squared-is-a-flawed-regression-metric",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/why-r-squared-is-a-flawed-regression-metric/",
+   "title": "Why R-squared is a Flawed Regression Metric?",
+   "date": "2023-08-24"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-you-are-probably-building-inconsistent-classification-models-without-e",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/you-are-probably-building-inconsistent-classification-models-without-even-realizing/",
+   "title": "You Are Probably Building Inconsistent Classification Models Without Even Realizing",
+   "date": "2023-08-25"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-formulating-the-principal-component-analysis-algorithm-from-scratch",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/formulating-the-principal-component-analysis-algorithm-from-scratch/",
+   "title": "Formulating the Principal Component Analysis (PCA) Algorithm From Scratch",
+   "date": "2023-08-26"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-formulating-and-implementing-xgboost-from-scratch",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/formulating-and-implementing-xgboost-from-scratch/",
+   "title": "Formulating and Implementing XGBoost From Scratch",
+   "date": "2023-08-28"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-bayesian-optimization-for-hyperparameter-tuning",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/bayesian-optimization-for-hyperparameter-tuning/",
+   "title": "Bayesian Optimization for Hyperparameter Tuning",
+   "date": "2023-09-01"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-gaussian-mixture-models-gmm",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/gaussian-mixture-models-gmm/",
+   "title": "Gaussian Mixture Models (GMMs)",
+   "date": "2023-09-18"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-why-bagging-is-so-ridiculously-effective-at-variance-reduction",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/why-bagging-is-so-ridiculously-effective-at-variance-reduction/",
+   "title": "Why Bagging is So Ridiculously Effective At Variance Reduction?",
+   "date": "2023-10-11"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-a-mathematical-deep-dive-into-the-curse-of-dimensionality",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/a-mathematical-deep-dive-into-the-curse-of-dimensionality/",
+   "title": "A Mathematical Deep Dive Into the Curse of Dimensionality",
+   "date": "2023-10-13"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-a-detailed-and-beginner-friendly-introduction-to-pytorch-lightning-the",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/a-detailed-and-beginner-friendly-introduction-to-pytorch-lightning-the-supercharged-pytorch/",
+   "title": "A Detailed and Beginner-Friendly Introduction to PyTorch Lightning: The Supercharged PyTorch",
+   "date": "2024-03-12"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-15-ways-to-optimize-neural-network-training-with-implementation",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/15-ways-to-optimize-neural-network-training-with-implementation/",
+   "title": "15 Ways to Optimize Neural Network Training (With Implementation)",
+   "date": "2024-03-13"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-implementing-kans-from-scratch-using-pytorch",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/implementing-kans-from-scratch-using-pytorch/",
+   "title": "Implementing KANs From Scratch Using PyTorch",
+   "date": "2024-05-31"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-conformal-predictions-build-confidence-in-your-ml-models-predictions",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/conformal-predictions-build-confidence-in-your-ml-models-predictions/",
+   "title": "Conformal Predictions: Build Confidence in Your ML Model's Predictions",
+   "date": "2024-07-21"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-a-crash-course-of-model-calibration-classification-models",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/a-crash-course-of-model-calibration-classification-models/",
+   "title": "Model Calibration (Part 1)",
+   "date": "2024-07-28"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-a-crash-course-of-model-calibration-part-2",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/a-crash-course-of-model-calibration-part-2/",
+   "title": "Model Calibration (Part 2)",
+   "date": "2024-08-04"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-a-crash-course-on-model-interpretability-part-1",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/a-crash-course-on-model-interpretability-part-1/",
+   "title": "Model Interpretability (Part 1)",
+   "date": "2024-09-22"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-a-crash-course-on-model-interpretability-part-2",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/a-crash-course-on-model-interpretability-part-2/",
+   "title": "Model Interpretability (Part 2)",
+   "date": "2024-09-28"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-a-crash-course-on-model-interpretability-part-3",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/a-crash-course-on-model-interpretability-part-3/",
+   "title": "Model Interpretability (Part 3)",
+   "date": "2024-10-05"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-a-crash-course-on-causality-part-1",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/a-crash-course-on-causality-part-1/",
+   "title": "Causality (Part 1)",
+   "date": "2024-11-01"
+  },
+  {
+   "classical": true,
+   "id": "dd-a-a-crash-course-on-causality-part-2",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/a-crash-course-on-causality-part-2/",
+   "title": "Causality (Part 2)",
+   "date": "2024-11-11"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-sklearn-models-are-not-deployment-friendly-supercharge-them-with-gpus-",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/sklearn-models-are-not-deployment-friendly-supercharge-them-with-gpus-first/",
+   "title": "Sklearn Models are Not Deployment Friendly! Supercharge Them With Tensor Computations.",
+   "date": "2023-10-02"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-you-cannot-build-large-data-projects-until-you-learn-data-version-cont",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/you-cannot-build-large-data-projects-until-you-learn-data-version-control/",
+   "title": "You Cannot Build Large Data Projects Until You Learn Data Version Control!",
+   "date": "2023-10-23"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-how-to-streamline-machine-learning-workflow-with-dvc",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/how-to-streamline-machine-learning-workflow-with-dvc/",
+   "title": "How to Streamline Your Machine Learning Workflow With DVC",
+   "date": "2023-11-01"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-how-to-immensely-optimize-your-machine-learning-development-and-operat",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/how-to-immensely-optimize-your-machine-learning-development-and-operations-with-mlflow/",
+   "title": "Optimize Your ML Development and Operations with MLflow",
+   "date": "2024-01-24"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-pytorch-models-are-not-deployment-friendly-supercharge-them-with-torch",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/pytorch-models-are-not-deployment-friendly-supercharge-them-with-torchscript/",
+   "title": "PyTorch Models Are Not Deployment-Friendly! Supercharge Them With TorchScript.",
+   "date": "2024-01-30"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-model-compression-a-critical-step-towards-efficient-machine-learning",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/model-compression-a-critical-step-towards-efficient-machine-learning/",
+   "title": "Model Compression: A Critical Step Towards Efficient Machine Learning",
+   "date": "2024-02-03"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-implementing-lora-from-scratch-for-fine-tuning-llms",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/implementing-lora-from-scratch-for-fine-tuning-llms/",
+   "title": "Implementing LoRA From Scratch for Fine-tuning LLMs",
+   "date": "2024-02-25"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-p-mixed-precision-training",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/p/mixed-precision-training/",
+   "title": "Mixed Precision Training",
+   "date": "2024-02-25"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-augmenting-llms-fine-tuning-or-rag",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/augmenting-llms-fine-tuning-or-rag/",
+   "title": "Augmenting LLMs: Fine-Tuning or RAG?",
+   "date": "2024-03-05"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-8-fatal-yet-non-obvious-pitfalls-and-cautionary-measures-in-data-scien",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/8-fatal-yet-non-obvious-pitfalls-and-cautionary-measures-in-data-science/",
+   "title": "8 Fatal (Yet Non-obvious) Pitfalls and Cautionary Measures in Data Science",
+   "date": "2024-04-22"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-p-shuffle-feature-importance",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/p/shuffle-feature-importance/",
+   "title": "Shuffle Feature Importance",
+   "date": "2024-06-10"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-11-powerful-techniques-to-supercharge-your-ml-models",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/11-powerful-techniques-to-supercharge-your-ml-models/",
+   "title": "11 Powerful Techniques To Supercharge Your ML Models",
+   "date": "2024-06-30"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-a-beginner-friendly-guide-to-multi-gpu-model-training",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/a-beginner-friendly-guide-to-multi-gpu-model-training/",
+   "title": "A Beginner-friendly Guide to Multi-GPU Model Training",
+   "date": "2024-07-04"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-how-to-structure-your-code-for-machine-learning-development",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/how-to-structure-your-code-for-machine-learning-development/",
+   "title": "How to Structure Your Code for Machine Learning Development",
+   "date": "2024-07-08"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-quantization-optimize-ml-models-to-run-them-on-tiny-hardware",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/quantization-optimize-ml-models-to-run-them-on-tiny-hardware/",
+   "title": "Quantization: Optimize ML Models to Run Them on Tiny Hardware",
+   "date": "2024-07-14"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-p-all-reduce-and-ring-reduce-for-model-synchronization-in-multi-gpu-tr",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/p/all-reduce-and-ring-reduce-for-model-synchronization-in-multi-gpu-training/",
+   "title": "All-Reduce and Ring-Reduce for Model Synchronization in Multi-GPU Training",
+   "date": "2024-07-25"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-how-to-scale-model-training",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/how-to-scale-model-training/",
+   "title": "A Practical Guide to Scaling ML Model Training",
+   "date": "2024-07-26"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-p-knowledge-distillation-with-teacher-assistant-for-model-compression",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/p/knowledge-distillation-with-teacher-assistant-for-model-compression/",
+   "title": "Knowledge Distillation with Teacher Assistant for Model Compression",
+   "date": "2024-08-29"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-p-contrastive-learning-using-siamese-networks",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/p/contrastive-learning-using-siamese-networks/",
+   "title": "Contrastive Learning Using Siamese Networks",
+   "date": "2024-09-27"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-p-implementing-a-siamese-network",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/p/implementing-a-siamese-network/",
+   "title": "Implementing a Siamese Network",
+   "date": "2024-09-28"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-5-must-know-ways-to-test-ml-models-in-production-implementation-includ",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/5-must-know-ways-to-test-ml-models-in-production-implementation-included/",
+   "title": "5 Must-Know Ways to Test ML Models in Production (Implementation Included)",
+   "date": "2024-10-04"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-bi-encoders-and-cross-encoders-for-sentence-pair-similarity-scoring-pa",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/bi-encoders-and-cross-encoders-for-sentence-pair-similarity-scoring-part-1/",
+   "title": "Bi-encoders and Cross-encoders for Sentence Pair Similarity Scoring (Part 1)",
+   "date": "2024-10-13"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-augsbert-bi-encoders-cross-encoders-for-sentence-pair-similarity-scori",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/augsbert-bi-encoders-cross-encoders-for-sentence-pair-similarity-scoring-part-2/",
+   "title": "AugSBERT: Bi-encoders + Cross-encoders for Sentence Pair Similarity Scoring \u2013 Part 2",
+   "date": "2024-10-20"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-p-kernelpca-vs-pca",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/p/kernelpca-vs-pca/",
+   "title": "KernelPCA vs. PCA",
+   "date": "2024-11-04"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-p-techniques-to-extend-context-length-of-llms",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/p/techniques-to-extend-context-length-of-llms/",
+   "title": "Techniques to Extend Context Length of LLMs",
+   "date": "2024-11-05"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-p-from-pytorch-to-lightning-fabric",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/p/from-pytorch-to-lightning-fabric/",
+   "title": "From PyTorch to Lightning Fabric",
+   "date": "2024-11-06"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-p-prompting-vs-rag-vs-fine-tuning",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/p/prompting-vs-rag-vs-fine-tuning/",
+   "title": "Prompting vs. RAG vs. Fine-tuning",
+   "date": "2024-11-08"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-p-categorization-of-clustering-algorithms",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/p/categorization-of-clustering-algorithms/",
+   "title": "Categorization of Clustering Algorithms",
+   "date": "2024-11-13"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-p-accuracy-can-be-deceptive",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/p/accuracy-can-be-deceptive/",
+   "title": "Accuracy Can Be Deceptive",
+   "date": "2024-11-13"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-p-a-hands-on-demo-on-autoencoders",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/p/a-hands-on-demo-on-autoencoders/",
+   "title": "A Hands-on Demo on Autoencoders",
+   "date": "2024-11-18"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-p-discriminative-vs-generative-models",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/p/discriminative-vs-generative-models/",
+   "title": "Discriminative vs. Generative Models",
+   "date": "2025-04-21"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-a-beginner-friendly-and-comprehensive-deep-dive-on-vector-databases",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/a-beginner-friendly-and-comprehensive-deep-dive-on-vector-databases/",
+   "title": "A Beginner-friendly and Comprehensive Deep Dive on Vector Databases",
+   "date": "2025-07-04"
+  },
+  {
+   "classical": false,
+   "id": "dd-a-p-building-a-context-engineering-workflow",
+   "course": "ML breadth",
+   "part": null,
+   "url": "https://www.dailydoseofds.com/p/building-a-context-engineering-workflow/",
+   "title": "\u200bBuilding a Context Engineering Workflow\u200b",
+   "date": "2025-09-13"
+  }
+ ],
+ "not_on_site": []
+}

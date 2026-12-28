@@ -68,6 +68,21 @@ security add-generic-password -a YOUR_EMAIL -s jobsearch-apply -w
 
 The app's own Fill button needs the job-search Chrome running with `--remote-debugging-port=9333`. The general filler works even when that window is hidden; the Greenhouse, Ashby, Lever and Workday fillers need the window on screen, and the app says so when it isn't.
 
+## Make it yours
+
+Everything personal lives outside the repo, so a new user only has to add their own files:
+
+1. Clone, then `npm install`.
+2. Copy `profile.example.md` to `../gen/profile.md` and fill in your details (name, contact, education, work authorization, standard answers). The first name there becomes the prefix of every resume and cover-letter file (`Jane_Q_Resume_<job>.pdf`); set `JR_NAME` to override it.
+3. Copy `profile.example.json` to `data/profile.json`: companies to skip, terms your resume must never claim, terms you may add.
+4. Write `data/fact_bank.md`: the true facts about your work that the resume tailoring may use. Nothing outside it is ever claimed.
+5. Put your master resume at `../resume_A_v2.html` (or set `JR_MASTER_HTML` and `JR_MASTER_PDF`).
+6. Optional keys in the macOS Keychain: `apollo-api-key` (recruiter search) and `job-radar-gmail` (sending outreach from your job-search Gmail; set `OUTREACH_EMAIL` to that address). Without them the app still scans, ranks, tailors and fills.
+7. Interview prep: the content under `prep/` (stories, DSA, ML, system design, company loops) is one person's. Replace the JSON files with your own in the format in `prep/SCHEMA.md`, then run `python3 tools/build_prep.py` to rebuild the page.
+8. `python3 radar.py scan`, then `python3 radar.py serve` and open http://localhost:8765. `tools/service.sh install` runs the server at login and the scan every morning.
+
+Workday forms and the one-click Greenhouse, Ashby and Lever shell fillers are in the private parent folder (see below), not in this repo; the general filler and the Chrome extension in `apply/` and `extension/` handle those boards too, one page at a time.
+
 ## Private files (not in this repo)
 
 Set `JOBSEARCH_HOME` if these aren't in the parent folder:

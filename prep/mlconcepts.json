@@ -1,0 +1,1415 @@
+{
+ "id": "mlconcepts",
+ "title": "ML, deep learning and LLM concepts + ML coding",
+ "format": {
+  "what": "Two rounds share this material. The ML fundamentals (breadth or domain) round is a conversation: a run of quick concept questions, then a deep dive into one of your own projects where the interviewer keeps asking why until you run out. The ML coding round gives you one or two algorithms to implement from scratch in NumPy or PyTorch, with follow-up questions on shapes, numerical stability and cost. AI Engineer loops swap some classic theory for RAG, evaluation and agent questions.",
+  "length": "45-60 minutes each. Snap's ML fundamentals round is reported at about 60 minutes including the project deep dive. For a coding question, plan roughly 5-7 minutes to understand and clarify, 20-25 minutes to implement, and the rest for testing and follow-ups.",
+  "scored_on": [
+   "Breadth: can you answer a wide spread of topics without a blank",
+   "Depth: mechanism, failure modes and alternatives, not a textbook definition",
+   "Applied judgment: which option you would pick for a real product and why",
+   "Ownership in the project deep dive: what you personally did, what you measured, what you would change",
+   "ML coding: correct maths, correct tensor shapes, masking, numerical stability, a test on a tiny input",
+   "Communication: short structured answers, saying 'I am not sure, here is how I would reason' instead of bluffing"
+  ],
+  "changed_2026": [
+   "Across companies: LLM and GenAI questions now sit beside classic ML theory in the same round, per Exponent's 2026 question list. Classic topics (overfitting, metrics, optimisers) have not gone away.",
+   "Google: a Glassdoor candidate report (2026) describes being asked to implement a multi-head attention class followed by modelling questions on current models; PracHub also lists a Google question to implement a transformer block with SwiGLU.",
+   "Meta: PracHub lists 'implement multi-head attention' as an MLE onsite question (posted Nov 2026), with follow-ups on causal masks, what to cache during decoding, and sharing key/value heads. Prepfully reports Meta added an AI-enabled coding round from October 2025.",
+   "Snap: Exponent attributes the question 'How do you evaluate an LLM's performance?' to Snap. Reported Snap fundamentals questions are still classic: batch norm vs layer norm, SGD vs momentum vs Adam vs AdamW, logistic regression vs SVM.",
+   "OpenAI and Anthropic: a candidate report (Sep 2026, PracHub) describes an OpenAI ML coding screen of fixing 4-5 planted bugs in transformer code and then adding a KV cache. Exponent attributes an inference question to Anthropic (design a batching system for one GPU). A Blind thread reports from-scratch attention with KV cache at AI labs.",
+   "Applied AI / AI Engineer roles (startups and labs): loops now include an evaluation-heavy round. Typical prompts: the RAG answer is wrong though the right document exists, how do you debug it; the agent loops forever, what do you do (techinterview.org 2026 write-up)."
+  ]
+ },
+ "framework": [
+  {
+   "step": "Concept: one-line definition",
+   "minutes": 0.25,
+   "detail": "Start with one plain sentence. Example: 'Dropout randomly zeroes activations during training so the network cannot rely on any single unit.' No warm-up, no history."
+  },
+  {
+   "step": "Concept: intuition",
+   "minutes": 0.25,
+   "detail": "Say why it works in everyday words. 'It is like training many thinned networks and averaging them.' If you can only recite the formula, the interviewer assumes you memorised it."
+  },
+  {
+   "step": "Concept: formula or mechanism",
+   "minutes": 0.25,
+   "detail": "Give the one formula or the 2-3 mechanical steps. Say shapes when tensors are involved. Offer to write it down: 'Want me to write the update rule?'"
+  },
+  {
+   "step": "Concept: trade-off and alternative",
+   "minutes": 0.25,
+   "detail": "Name what it costs and what you would use instead. 'It slows convergence; with batch norm or lots of data I would lower the rate or use weight decay instead.'"
+  },
+  {
+   "step": "Concept: example from your own work",
+   "minutes": 0.25,
+   "detail": "One sentence with a number. 'In my RAG feature, adding a reranker moved recall at 5 from about 0.6 to 0.8 at a cost of 150 ms.' Use only numbers you can defend."
+  },
+  {
+   "step": "Concept: when it breaks",
+   "minutes": 0.25,
+   "detail": "End with a failure mode: 'It misleads when classes are very imbalanced.' Then stop talking. 60-90 seconds total. Let the interviewer choose where to dig."
+  },
+  {
+   "step": "Coding: clarify shapes and API",
+   "minutes": 4,
+   "detail": "Ask: NumPy or PyTorch? Input and output shapes? Batch dimension? Mask convention (True means keep or drop)? Labels as integers or one-hot? Train-time or inference only? Write the function signature and a shape comment before any logic."
+  },
+  {
+   "step": "Coding: write the maths first",
+   "minutes": 3,
+   "detail": "Write the 2-4 equations as comments: forward formula, loss, gradient. Say them out loud. Most bugs are a wrong formula, not wrong code."
+  },
+  {
+   "step": "Coding: implement vectorised",
+   "minutes": 18,
+   "detail": "Translate each equation into one line. No Python loops over samples. Put the shape after every line as a comment. Use keepdims=True on reductions and name the axis every time."
+  },
+  {
+   "step": "Coding: test on a tiny input",
+   "minutes": 5,
+   "detail": "Run or hand-trace a 2x3 example. Check: output shape, probabilities sum to 1, loss falls over a few steps, masked positions get zero weight, result matches a naive loop version."
+  },
+  {
+   "step": "Coding: stability and complexity",
+   "minutes": 3,
+   "detail": "Without being asked, mention: subtract the max before exp, add epsilon inside log and division, what happens with an all-masked row or an empty cluster, and time and memory cost (for attention: quadratic in sequence length)."
+  },
+  {
+   "step": "Coding: extensions",
+   "minutes": 5,
+   "detail": "Be ready for the follow-up: add L2, add a causal mask, add mini-batches, add a KV cache, make it work for a batch. Say what you would change and where, then change it."
+  }
+ ],
+ "cheats": [
+  {
+   "title": "Loss functions: which and when",
+   "body": "MSE: regression, punishes big errors hard, sensitive to outliers.\nMAE: regression with outliers, predicts the median, gradient does not shrink near zero.\nHuber: MSE near zero, MAE far out. Good default for noisy regression.\nBinary cross-entropy (log loss): binary classification with probabilities. Loss = -[y log p + (1-y) log(1-p)].\nCategorical cross-entropy: multi-class, one label. Loss = -log p of the true class. Always compute from logits.\nFocal loss: -(1-pt)^gamma log(pt). Down-weights easy examples. Use for heavy imbalance (detection).\nHinge: max(0, 1 - y f(x)), y in {-1,+1}. SVM, margin based, no probabilities.\nKL divergence: match one distribution to another (distillation, VAEs).\nContrastive / InfoNCE and triplet: learn embeddings, pull positives together, push negatives apart.\nPairwise and listwise ranking losses (BPR, LambdaRank): when the order matters, not the score.\nLabel smoothing: target 1-eps instead of 1. Better calibration, less over-confidence."
+  },
+  {
+   "title": "Optimisers and schedules",
+   "body": "SGD: w = w - lr g. Noisy, generalises well, needs tuning.\nMomentum: v = beta v + g; w = w - lr v. beta 0.9. Smooths zig-zag in ravines.\nRMSProp: divide by running root-mean-square of gradients. Per-parameter step size.\nAdam: m = b1 m + (1-b1) g; v = b2 v + (1-b2) g^2; bias-correct both (divide by 1 - b^t); w = w - lr m_hat / (sqrt(v_hat) + eps). Defaults b1 0.9, b2 0.999, eps 1e-8.\nAdamW: Adam with weight decay applied directly to weights, not mixed into the gradient. Default for transformers.\nTypical learning rates: Adam 1e-3 from scratch, 1e-5 to 5e-5 full fine-tune of a transformer, 1e-4 to 3e-4 for LoRA.\nSchedules: linear warmup (first 1-10 percent of steps) then cosine or linear decay. Step decay for CNNs. ReduceLROnPlateau when unsure.\nWarmup matters because early Adam statistics are noisy and early gradients are large.\nGradient clipping: clip global norm to about 1.0 for transformers and RNNs.\nBigger batch: less noise, can raise learning rate roughly in proportion, may generalise slightly worse."
+  },
+  {
+   "title": "Regularisation toolbox",
+   "body": "L2 / weight decay: shrinks all weights smoothly. Default.\nL1: pushes weights to exactly zero. Feature selection.\nElastic net: both. Good with correlated features.\nDropout: zero activations with probability p in training, scale by 1/(1-p) (inverted dropout), off at inference. 0.1 in transformers, 0.3-0.5 in MLP heads.\nEarly stopping: stop when validation loss stops improving. Cheapest of all.\nData augmentation: more varied data without new labels.\nLabel smoothing, mixup: soften targets.\nBatch norm: mild regularising effect from batch noise.\nTrees: max depth, min samples per leaf, subsample rows and columns, learning rate with more trees.\nLess capacity: fewer layers, lower LoRA rank, fewer features.\nMore data beats all of the above when you can get it."
+  },
+  {
+   "title": "Metrics and when each misleads",
+   "body": "Accuracy: misleads with imbalance (99 percent negative gives 99 percent for free).\nPrecision = TP/(TP+FP): of what I flagged, how much was right. Misleads if you ignore what you missed.\nRecall = TP/(TP+FN): of the real positives, how many I caught. Misleads if you flag everything.\nF1 = 2PR/(P+R): one number at one threshold. Hides which error is costly. Use F-beta if recall matters more.\nROC-AUC: chance a random positive scores above a random negative. Threshold free. Looks rosy under heavy imbalance because true negatives are plentiful.\nPR-AUC (average precision): use for rare positives. Baseline equals the positive rate, not 0.5.\nLog loss and Brier score: reward calibrated probabilities. Sensitive to a few confident mistakes.\nRMSE vs MAE: RMSE dominated by outliers. MAPE breaks near zero targets.\nRanking: precision at k, recall at k, MRR (1/rank of first hit), NDCG (graded, position discounted).\nLLM: exact match, F1, BLEU/ROUGE (word overlap, weak for meaning), faithfulness and relevance via rubric or judge model, task success rate.\nOffline metric up but online metric flat: check leakage, distribution shift, and whether the metric matches the product goal."
+  },
+  {
+   "title": "Bias-variance diagnosis table",
+   "body": "Train bad, validation bad (close together): underfit / high bias. Fix: bigger model, better features, less regularisation, train longer, check for a bug or bad learning rate.\nTrain good, validation much worse: overfit / high variance. Fix: more data, regularise, simpler model, early stopping, augmentation. First rule out leakage and split mismatch.\nTrain good, validation good, test or production bad: distribution shift or leakage in validation. Fix: time-based split, check feature availability at serving time, train-serve skew.\nValidation better than train: dropout or augmentation active in training only, or validation set easier, or leakage. Usually harmless, check once.\nBoth curves still falling: not converged. Train longer or raise learning rate.\nTrain loss goes to NaN or explodes: learning rate too high, missing gradient clipping, log of zero, bad data.\nLoss flat from step one: learning rate too low or too high, dead ReLUs, labels shuffled, gradients not reaching weights.\nValidation loss rises while validation accuracy holds: model getting over-confident. Calibrate, add label smoothing.\nLearning curve tip: if validation error keeps dropping as data grows, get more data. If it has plateaued near train error, you need a better model or features."
+  },
+  {
+   "title": "Transformer block anatomy with shapes",
+   "body": "Input tokens: (B, L) integers. Embedding lookup: (B, L, d). Add or apply position information.\nPre-norm decoder block (GPT style):\n x = x + Attention(LayerNorm(x))\n x = x + MLP(LayerNorm(x))\nAttention inside: Q, K, V = three linear maps of x, each (B, L, d). Split into h heads: (B, h, L, d/h). Scores: (B, h, L, L). Weighted values: (B, h, L, d/h). Merge heads back: (B, L, d). Output linear: (B, L, d).\nMLP: Linear d to 4d, activation (GELU or SwiGLU), Linear 4d to d.\nFinal: LayerNorm, then linear to vocabulary: (B, L, V). Softmax over V gives next-token probabilities.\nParameters per block: about 4 d^2 for attention plus 8 d^2 for the MLP, so about 12 d^2.\nEncoder (BERT): bidirectional attention, no causal mask. Decoder (GPT): causal mask. Encoder-decoder (T5): decoder adds cross-attention to encoder output.\nResidual connections keep gradients flowing. Pre-norm trains more stably than post-norm in deep stacks.\nModern swaps: RoPE for positions, RMSNorm for LayerNorm, SwiGLU for GELU, grouped-query attention to shrink the KV cache."
+  },
+  {
+   "title": "Attention formula and cost",
+   "body": "Attention(Q, K, V) = softmax(Q K^T / sqrt(d_k)) V.\nDivide by sqrt(d_k) because dot products grow with dimension; large scores saturate softmax and kill gradients.\nMask: set blocked scores to minus infinity before softmax. Causal mask is lower triangular. Padding mask blocks pad tokens.\nMulti-head: h smaller attentions in parallel on d/h dimensions each. Each head can track a different relation. Same total cost as one big head.\nTime per layer: O(L^2 d). Memory for the score matrix: O(L^2) per head.\nSelf-attention: Q, K, V from the same sequence. Cross-attention: Q from decoder, K and V from encoder or retrieved context.\nNo built-in order: without positional information, attention is permutation equivariant.\nPositions: sinusoidal (fixed), learned absolute, relative, RoPE (rotate Q and K by an angle that depends on position, so the score depends on relative distance).\nLong context fixes: Flash Attention (same maths, memory efficient kernel), sliding window or sparse attention, retrieval instead of stuffing."
+  },
+  {
+   "title": "Tokenisation and embeddings",
+   "body": "Subword tokenisers: BPE (merge the most frequent pair repeatedly), WordPiece (BERT), SentencePiece / unigram. Vocabulary roughly 30k-200k.\nRule of thumb for English: 1 token is about 4 characters or 0.75 words.\nWhy subwords: no out-of-vocabulary words, small vocabulary, rare words split into known pieces.\nGotchas: numbers and rare names split into many tokens, leading spaces matter, non-English text costs more tokens, counting letters is hard for the model.\nToken embedding: a table (V, d). Output layer often shares the same matrix (weight tying).\nSentence embeddings: pool token vectors (mean or CLS) from an encoder trained with contrastive loss. Typical sizes 384, 768, 1024, 1536.\nSimilarity: cosine (direction only) or dot product (same as cosine if vectors are normalised).\nBi-encoder: embed query and document separately, fast, used for retrieval. Cross-encoder: read both together, slow, accurate, used for reranking.\nANN indexes: HNSW (graph, high recall, more memory), IVF (clusters, probe a few), PQ (compress vectors). Trade recall for speed and memory."
+  },
+  {
+   "title": "Sampling parameters",
+   "body": "Logits z over the vocabulary. Probabilities = softmax(z / T).\nTemperature T: below 1 sharpens (more deterministic), above 1 flattens (more random). T = 0 means greedy argmax.\nTop-k: keep the k highest tokens, renormalise, sample.\nTop-p (nucleus): sort by probability, keep the smallest set whose total mass reaches p, renormalise, sample. Adapts to how confident the model is.\nOrder in most stacks: temperature, then top-k, then top-p, then sample.\nGreedy: fast, repeatable, can loop or be bland. Beam search: keeps the best n partial sequences; good for translation, dull for open text.\nRepetition / frequency / presence penalties: lower the logits of tokens already used.\nmax_tokens caps output length; stop sequences end early.\nSettings: extraction, classification, code, tool calls: T 0 to 0.3. Creative writing: T 0.7 to 1.0 with top-p 0.9 to 0.95.\nT = 0 is not fully deterministic in practice (hardware and batching effects). Use structured output or constrained decoding when the format must be valid."
+  },
+  {
+   "title": "Fine-tuning methods, and RAG vs fine-tune",
+   "body": "Full fine-tune: update all weights. Best quality ceiling, costly, one full copy per task, risk of forgetting.\nLoRA: freeze W, learn a low-rank update. W_new = W + (alpha/r) B A, where A is (r, d_in) and B is (d_out, r), B starts at zero. Rank r 4-64. Trains under 1 percent of weights. Can be merged, so no extra latency.\nQLoRA: load the base model in 4-bit, train LoRA adapters on top in higher precision. Fits big models on one GPU.\nAdapters: small bottleneck layers inserted in each block. Adds a little latency.\nPrefix / prompt tuning: learn soft prompt vectors only. Tiny, weaker on hard tasks.\nOrder to try: prompt engineering and few-shot, then RAG, then fine-tune, then combine.\nUse RAG when: knowledge changes, must cite sources, private documents, need access control per user.\nUse fine-tuning when: you need a style, format or behaviour; a narrow task at lower latency and cost with a smaller model; the prompt is getting too long.\nFine-tuning does not reliably add facts and does not stop hallucination. RAG does not change tone or skill.\nYou need an evaluation set before either, or you cannot tell if it helped."
+  },
+  {
+   "title": "Quantisation and KV cache basics",
+   "body": "Quantisation: store weights in fewer bits. FP32 to FP16/BF16 is nearly free. INT8 about 4x smaller than FP32 with small loss. 4-bit about 8x smaller, visible but often acceptable loss.\nPost-training quantisation: no retraining, needs a small calibration set. Quantisation-aware training: simulate rounding during training, better accuracy.\nCommon formats and methods: GGUF (llama.cpp), GPTQ, AWQ, bitsandbytes 4-bit.\nRough memory: parameters x bytes per weight. 7B model: about 14 GB in FP16, about 4-5 GB in 4-bit.\nKV cache: during generation, store each layer's keys and values for past tokens. Each new token then attends to the cache instead of recomputing the whole prefix.\nCache size per sequence is about 2 x layers x tokens x d_model numbers. It grows linearly with context and is often the real memory limit for batch size.\nTime to first token is driven by prompt length (prefill). Tokens per second is driven by decode speed.\nContinuous batching: add and remove requests from the running batch every step (vLLM, TGI). Big throughput win.\nPrompt caching: reuse the KV state for a shared prefix (system prompt, long document). Put stable content first.\nOther levers: smaller or distilled model, shorter prompts and outputs, streaming, semantic cache for repeated questions, speculative decoding."
+  },
+  {
+   "title": "A/B testing essentials",
+   "body": "Before the test: one primary metric, guardrail metrics, minimum detectable effect, sample size, run length. Decide them up front.\nSample size per arm, 5 percent significance and 80 percent power: n is about 16 x variance / delta^2. For a rate p, variance = p(1-p).\nExample: baseline 10 percent, detect an absolute lift of 1 point: n = 16 x 0.09 / 0.0001 = about 14,400 per arm.\np-value: chance of a result at least this extreme if there were no true effect. Not the chance the null is true.\nType I error (alpha): false alarm. Type II (beta): missed effect. Power = 1 - beta.\nConfidence interval: report it, not just the p-value. If it includes zero, not significant.\nRun at least one or two full weeks to cover weekday patterns.\nPitfalls: peeking and stopping early, many metrics or segments without correction, sample ratio mismatch, novelty effect, interference between users (network effects), unit of randomisation different from unit of analysis.\nVariance reduction: CUPED (adjust using a pre-experiment covariate).\nFor ML models: offline evaluation, then shadow mode, then a small canary, then the A/B test with a rollback rule."
+  }
+ ],
+ "units": [
+  {
+   "id": "mlconcepts-01",
+   "title": "Bias-variance, overfitting, regularisation",
+   "minutes": 20,
+   "learn": "The most asked topic in any ML fundamentals round.\nBias = error from a model too simple to capture the pattern. Variance = error from a model that reacts too much to the particular training sample.\nDiagnose with two numbers: train score and validation score. Both bad means bias. Big gap means variance.\nBefore you call it overfitting, rule out leakage and a train/validation mismatch.\nFixes for variance: more data, regularise, simplify, early stop, ensemble by bagging.\nFixes for bias: more capacity, better features, less regularisation, train longer, boosting.\nAlways answer with an ordered checklist, not a list of buzzwords.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "mlconcepts-01-a",
+     "text": "Train accuracy 0.95, validation 0.71. What do you check, in order?",
+     "url": "",
+     "level": "medium",
+     "hint": "Rule out data problems before touching the model.",
+     "answer": "This is a large gap, so high variance, but I check data first.\n1. Is the split right? Same distribution, no duplicates across splits, time-ordered if the data is temporal.\n2. Is the validation set big enough to trust 0.71?\n3. Plot learning curves: does validation improve with more data?\n4. Then reduce variance: stronger regularisation, dropout or weight decay, early stopping, simpler model, fewer features.\n5. Add data or augmentation if curves say data helps.\n6. Re-check with cross-validation so I am not tuning to one split."
+    },
+    {
+     "id": "mlconcepts-01-b",
+     "text": "Explain the bias-variance trade-off in under a minute.",
+     "url": "",
+     "level": "easy",
+     "hint": "Expected error = bias squared + variance + noise.",
+     "answer": "Expected test error splits into three parts: bias squared, variance, and noise we cannot remove.\nBias is the error from wrong assumptions, like fitting a line to a curve.\nVariance is how much the fitted model changes if I resample the training data.\nSimple models: high bias, low variance. Flexible models: low bias, high variance.\nWe pick the complexity that minimises the sum, using validation data.\nCaveat: very large neural networks can show double descent, where test error falls again past the point of fitting the training data exactly."
+    },
+    {
+     "id": "mlconcepts-01-c",
+     "text": "Why does L1 give sparse weights and L2 does not?",
+     "url": "",
+     "level": "medium",
+     "hint": "Look at the gradient of each penalty near zero.",
+     "answer": "L2 penalty is lambda times w squared. Its gradient is 2 lambda w, which shrinks as w gets small, so weights approach zero but rarely reach it.\nL1 penalty is lambda times the absolute value of w. Its gradient is a constant lambda in size, so it keeps pushing with the same force until the weight hits exactly zero.\nGeometric view: the L1 constraint region is a diamond with corners on the axes, and the loss contours tend to touch it at a corner.\nUse L1 for feature selection, L2 as the default, elastic net when features are correlated."
+    },
+    {
+     "id": "mlconcepts-01-d",
+     "text": "Both train and validation error are high and close together. What now?",
+     "url": "",
+     "level": "easy",
+     "hint": "This is the opposite problem. More data will not help.",
+     "answer": "That is underfitting, high bias.\nFirst check for bugs: labels aligned with inputs, learning rate sane, loss actually decreasing, can the model overfit one small batch.\nThen add capacity: bigger model, more trees or depth, add interaction features.\nReduce regularisation and train longer.\nImprove features or switch model family.\nCollecting more data will not fix it, because the model cannot even fit what it has."
+    },
+    {
+     "id": "mlconcepts-01-e",
+     "text": "How does dropout work, and what changes at inference time?",
+     "url": "",
+     "level": "easy",
+     "hint": "Inverted dropout scales during training.",
+     "answer": "In training, each activation is set to zero with probability p, and the survivors are divided by 1 minus p so the expected value stays the same.\nAt inference dropout is switched off and nothing is scaled.\nIt stops units from co-adapting and acts like averaging many thinned networks.\nTypical rates: 0.1 in transformers, up to 0.5 in dense layers.\nCommon bug: forgetting to call eval mode, so predictions are noisy.\nIt helps less when there is a lot of data, and it interacts badly with batch norm if placed just before it."
+    },
+    {
+     "id": "mlconcepts-01-f",
+     "text": "What is early stopping and why is it a regulariser?",
+     "url": "",
+     "level": "easy",
+     "hint": "It limits how far weights travel from initialisation.",
+     "answer": "Track validation loss during training and stop when it has not improved for a set number of evaluations (patience). Keep the best checkpoint.\nIt regularises because the model has less time to fit noise; weights stay closer to their small initial values, similar in effect to L2.\nIt is free and should almost always be on.\nRisks: a noisy validation curve can stop too early, and the validation set is now used for tuning, so I need a separate test set for the final number."
+    },
+    {
+     "id": "mlconcepts-01-g",
+     "text": "You have 2,000 labelled examples and a model with millions of parameters. How do you avoid overfitting?",
+     "url": "",
+     "level": "medium",
+     "hint": "Do not train from scratch.",
+     "answer": "Use a pretrained model and train only a small head, or use LoRA with a low rank.\nFreeze most layers; unfreeze gradually only if validation supports it.\nUse k-fold cross-validation because one small validation split is too noisy.\nAugment the data, and consider synthetic or weakly labelled data.\nStrong weight decay, dropout, early stopping, small learning rate.\nAlso try a simple baseline, such as logistic regression on embeddings. With 2,000 rows it often wins."
+    }
+   ]
+  },
+  {
+   "id": "mlconcepts-02",
+   "title": "Classification metrics, imbalance, calibration",
+   "minutes": 20,
+   "learn": "Pick the metric from the cost of each error, then pick the threshold.\nImbalanced data: accuracy is useless; use precision, recall, PR-AUC.\nROC-AUC measures ranking, not probability quality. Calibration measures whether a 0.8 means 80 percent.\nResampling and class weights change the scores' meaning, so recalibrate after.\nA model outputs scores; the business decides the threshold.\nAlways say the baseline: what a trivial model would score.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "mlconcepts-02-a",
+     "text": "Fraud is 0.5 percent of transactions. Your model has 99.5 percent accuracy. Is it good?",
+     "url": "",
+     "level": "easy",
+     "hint": "What does predicting 'not fraud' for everything score?",
+     "answer": "No evidence yet. A model that says 'not fraud' every time also gets 99.5 percent.\nI would look at recall on fraud and precision of the alerts, at the threshold the fraud team can handle.\nUse PR-AUC to compare models; its baseline is 0.005, the fraud rate.\nReport precision at a fixed alert budget, for example the top 1,000 alerts per day.\nWeigh costs: a missed fraud costs money, a false alert costs review time and customer friction."
+    },
+    {
+     "id": "mlconcepts-02-b",
+     "text": "ROC-AUC vs PR-AUC: when do you prefer each?",
+     "url": "",
+     "level": "medium",
+     "hint": "ROC uses true negatives. PR does not.",
+     "answer": "ROC-AUC is the probability that a random positive is scored above a random negative. It is independent of class balance.\nBecause the false positive rate divides by the huge number of negatives, ROC-AUC can look great while most alerts are still wrong.\nPR-AUC focuses on the positive class: precision vs recall. It drops sharply when false positives swamp true positives.\nUse PR-AUC when positives are rare and you care about them. Use ROC-AUC when classes are fairly balanced or you care about ranking in general.\nNeither tells you about calibration."
+    },
+    {
+     "id": "mlconcepts-02-c",
+     "text": "How do you choose the decision threshold?",
+     "url": "",
+     "level": "medium",
+     "hint": "Costs or capacity, not 0.5.",
+     "answer": "0.5 is only right if errors cost the same and the scores are calibrated.\nOption 1: cost based. Pick the threshold that minimises expected cost using the cost of a false positive and a false negative.\nOption 2: constraint based. 'Recall must be at least 90 percent' or 'we can review 500 cases a day', then take the best precision under that limit.\nChoose it on validation data, not test.\nRe-check after any retraining or shift in the positive rate, and monitor it in production."
+    },
+    {
+     "id": "mlconcepts-02-d",
+     "text": "What is calibration, how do you measure it and fix it?",
+     "url": "",
+     "level": "medium",
+     "hint": "Reliability diagram; Platt, isotonic, temperature.",
+     "answer": "A model is calibrated if, among cases scored 0.8, about 80 percent are positive.\nMeasure with a reliability diagram (bin predictions, plot predicted vs observed rate), expected calibration error, Brier score or log loss.\nFix on a held-out set: Platt scaling (fit a logistic curve to scores), isotonic regression (flexible, needs more data), or temperature scaling for neural networks (divide logits by a learned T).\nIt matters whenever the score is used as a number: expected value, bidding, risk, combining models.\nDeep networks and boosted trees are often over-confident; resampling also breaks calibration."
+    },
+    {
+     "id": "mlconcepts-02-e",
+     "text": "Ways to handle class imbalance, and the side effects of each?",
+     "url": "",
+     "level": "medium",
+     "hint": "Data level, loss level, threshold level.",
+     "answer": "First ask whether it is a problem at all; many models handle 1 to 100 fine with the right metric and threshold.\nClass weights or weighted loss: simple, no data thrown away, shifts the predicted probabilities.\nUndersample negatives: faster training, loses information, inflates probabilities.\nOversample positives or SMOTE: risk of overfitting duplicates; SMOTE is weak on high-dimensional or categorical data.\nFocal loss: focuses on hard examples.\nThreshold moving: often enough by itself.\nAlways resample only the training fold, never validation or test, and recalibrate afterwards."
+    },
+    {
+     "id": "mlconcepts-02-f",
+     "text": "You trained on negatives downsampled to 10 percent. Predicted probabilities are too high in production. Why, and the fix?",
+     "url": "",
+     "level": "hard",
+     "hint": "The prior changed. There is a closed-form correction.",
+     "answer": "Training saw positives ten times more often than reality, so the model's prior is inflated.\nRanking is unaffected, but the probabilities are wrong.\nFix 1: correct each score with p = p' / (p' + (1 - p') / w), where p' is the model output and w is the negative sampling rate, here 0.1.\nFix 2: recalibrate on a sample with the true class balance, using Platt or isotonic.\nEquivalent fix for logistic models: add log(w) to the intercept.\nThen verify with a reliability plot on unsampled data."
+    },
+    {
+     "id": "mlconcepts-02-g",
+     "text": "Precision is 0.9 and recall is 0.3. What does it mean and how do you raise recall?",
+     "url": "",
+     "level": "easy",
+     "hint": "The model is too cautious.",
+     "answer": "When it flags something it is right 90 percent of the time, but it finds only 30 percent of the real positives.\nQuickest lever: lower the threshold and read the new precision off the PR curve.\nIf precision falls too fast, the model cannot separate the hard positives. Then: look at the false negatives, add features or data for those cases, weight positives more, or add a second-stage model.\nPick the final operating point from the cost of a miss versus a false alarm."
+    }
+   ]
+  },
+  {
+   "id": "mlconcepts-03",
+   "title": "Linear and logistic regression, gradient descent",
+   "minutes": 20,
+   "learn": "Interviewers use these to test whether you know the maths under everything else.\nLinear regression: minimise squared error; closed form exists; gradient is X^T (Xw - y) / n.\nLogistic regression: linear model on log-odds; minimise log loss; gradient is X^T (p - y) / n. Same shape as linear.\nLog loss is convex for logistic regression, so gradient descent finds the global optimum.\nGradient descent: step against the gradient; learning rate too high diverges, too low crawls.\nScale features, or the loss surface is a long narrow valley.\nKnow the assumptions and what breaks them: multicollinearity, outliers, non-linearity.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "mlconcepts-03-a",
+     "text": "Derive the gradient of logistic regression loss. Why not use squared error?",
+     "url": "",
+     "level": "medium",
+     "hint": "The sigmoid derivative cancels.",
+     "answer": "Model: p = sigmoid(w.x + b). Loss per example: -[y log p + (1-y) log(1-p)].\nDerivative of the loss with respect to the logit z is p - y, because the sigmoid derivative p(1-p) cancels with the log terms.\nSo gradient for w is X^T (p - y) / n, and for b it is the mean of (p - y).\nSquared error with a sigmoid is non-convex and its gradient includes p(1-p), which vanishes when the model is confidently wrong, so learning stalls.\nLog loss is convex and is the maximum likelihood objective for a Bernoulli label."
+    },
+    {
+     "id": "mlconcepts-03-b",
+     "text": "Batch, mini-batch and stochastic gradient descent: trade-offs?",
+     "url": "",
+     "level": "easy",
+     "hint": "Noise vs cost per step.",
+     "answer": "Batch uses all data per step: exact gradient, slow per step, needs everything in memory.\nStochastic uses one example: very noisy, cheap, cannot use vectorised hardware well.\nMini-batch (32 to a few thousand) is the standard: good hardware use and enough noise to escape sharp minima and saddle points.\nLarger batches allow a larger learning rate but may generalise a bit worse.\nShuffle each epoch so batches are not correlated."
+    },
+    {
+     "id": "mlconcepts-03-c",
+     "text": "Training loss oscillates or blows up. What do you check?",
+     "url": "",
+     "level": "easy",
+     "hint": "Learning rate first.",
+     "answer": "1. Learning rate too high: cut it by 10x and see.\n2. Features not scaled, so one direction has huge gradients. Standardise.\n3. No gradient clipping in a deep or recurrent model.\n4. Numerical problems: log of zero, exp overflow, division by a tiny number.\n5. Bad rows: NaN, infinite or extreme values.\n6. Batch too small, so gradients are very noisy.\nI would also add warmup and watch the gradient norm per step."
+    },
+    {
+     "id": "mlconcepts-03-d",
+     "text": "Two features are almost perfectly correlated. What happens to linear or logistic regression?",
+     "url": "",
+     "level": "medium",
+     "hint": "Predictions fine, coefficients not.",
+     "answer": "Predictions usually stay fine, but the individual coefficients become unstable: large, opposite signs, changing a lot between samples.\nStandard errors blow up, so interpretation and significance tests are unreliable.\nX^T X is close to singular, so the closed-form solution is numerically shaky.\nFixes: drop or combine one feature, use L2 (ridge), which spreads weight across the pair, or use PCA.\nDetect with a correlation matrix or variance inflation factor.\nL1 will pick one of the pair arbitrarily."
+    },
+    {
+     "id": "mlconcepts-03-e",
+     "text": "How do you interpret a logistic regression coefficient?",
+     "url": "",
+     "level": "easy",
+     "hint": "Log-odds.",
+     "answer": "A coefficient is the change in log-odds for a one unit increase in that feature, holding others fixed.\nExponentiate it to get the odds ratio: a coefficient of 0.7 means the odds roughly double.\nThe effect on probability is not constant; it is largest near p = 0.5.\nCompare coefficient sizes only after standardising features.\nInterpretation breaks down with correlated features or strong regularisation."
+    },
+    {
+     "id": "mlconcepts-03-f",
+     "text": "Why scale features? Which models need it?",
+     "url": "",
+     "level": "easy",
+     "hint": "Gradient and distance based models.",
+     "answer": "Features on different scales make the loss surface stretched, so gradient descent zig-zags and needs a tiny learning rate.\nRegularisation also penalises weights unevenly if scales differ.\nNeeds scaling: linear and logistic regression with regularisation, SVM, k-NN, k-means, PCA, neural networks.\nDoes not need it: tree-based models, because splits depend only on order.\nFit the scaler on the training fold only, then apply it to validation and test, or you leak."
+    },
+    {
+     "id": "mlconcepts-03-g",
+     "text": "When would you pick logistic regression over a gradient boosted model or a neural network?",
+     "url": "",
+     "level": "medium",
+     "hint": "Baseline, interpretability, latency, small data.",
+     "answer": "As the first baseline, always.\nWhen I need interpretability or must explain decisions, for example credit.\nWhen data is small or features are already strong and mostly linear, such as embeddings from a pretrained model.\nWhen latency and cost must be tiny, or the model must be updated online.\nWith very sparse high-dimensional inputs, like bag of words or ad click features.\nI would switch when interactions and non-linear effects matter and I do not want to hand-craft them."
+    }
+   ]
+  },
+  {
+   "id": "mlconcepts-04",
+   "title": "Trees, random forests, gradient boosting",
+   "minutes": 20,
+   "learn": "Still the default for tabular data, so still asked.\nA tree splits on the feature and threshold that most reduce impurity (Gini or entropy; variance for regression).\nOne deep tree: low bias, high variance.\nRandom forest = bagging: many deep trees on bootstrap samples with random feature subsets, averaged. Cuts variance.\nGradient boosting: shallow trees added one at a time, each fitted to the gradient of the loss of the current ensemble. Cuts bias.\nBoosting needs tuning (learning rate, number of trees, depth) and early stopping; forests are hard to get badly wrong.\nKnow XGBoost vs LightGBM vs CatBoost in one line each.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "mlconcepts-04-a",
+     "text": "Random forest vs gradient boosting: how does each reduce error?",
+     "url": "",
+     "level": "medium",
+     "hint": "Bagging vs boosting; variance vs bias.",
+     "answer": "Random forest trains many deep, decorrelated trees independently on bootstrap samples and averages them. Averaging reduces variance.\nGradient boosting trains shallow trees in sequence; each new tree fits the negative gradient (the residual, for squared error) of the current ensemble. That reduces bias step by step.\nForests train in parallel, are robust and need little tuning.\nBoosting usually reaches higher accuracy on tabular data but can overfit, so it needs a small learning rate, early stopping and regularisation.\nForests handle noisy labels better."
+    },
+    {
+     "id": "mlconcepts-04-b",
+     "text": "How does a decision tree choose a split?",
+     "url": "",
+     "level": "easy",
+     "hint": "Impurity before minus weighted impurity after.",
+     "answer": "For each feature and candidate threshold it computes the impurity of the two children, weighted by their sizes, and picks the split with the largest drop.\nClassification: Gini = 1 minus the sum of squared class proportions, or entropy.\nRegression: variance, which is the same as minimising squared error.\nIt is greedy: the best split now, no look-ahead.\nStops at max depth, minimum samples per leaf, or no gain.\nCost per node is roughly features times n log n with sorting; histogram methods bin values to make it faster."
+    },
+    {
+     "id": "mlconcepts-04-c",
+     "text": "Your XGBoost model overfits. Which parameters do you change?",
+     "url": "",
+     "level": "medium",
+     "hint": "Slow it down, shrink trees, add randomness.",
+     "answer": "Lower the learning rate and use early stopping on a validation set to choose the number of trees.\nReduce max depth, raise min child weight (minimum samples in a leaf).\nSubsample rows and columns per tree, for example 0.8 each.\nIncrease L2 (lambda) or L1 (alpha) on leaf weights, and gamma, the minimum gain needed to split.\nRemove leaky or very high-cardinality features.\nCheck the split is correct before any of this."
+    },
+    {
+     "id": "mlconcepts-04-d",
+     "text": "Why do tree ensembles often beat neural networks on tabular data?",
+     "url": "",
+     "level": "medium",
+     "hint": "Irregular functions, mixed feature types.",
+     "answer": "Tabular targets often depend on sharp thresholds and feature interactions, which trees represent directly.\nTrees do not care about feature scale, handle missing values and mixed types, and ignore irrelevant features well.\nThey work with small and medium data; neural networks need more data and tuning.\nNeural networks win when there is raw text, images or sequences, very large data, or when learned embeddings for high-cardinality IDs matter, as in recommendation.\nA practical mix: feed pretrained embeddings into a boosted model."
+    },
+    {
+     "id": "mlconcepts-04-e",
+     "text": "What do tree feature importances tell you, and how can they mislead?",
+     "url": "",
+     "level": "medium",
+     "hint": "Gain-based importance is biased.",
+     "answer": "Gain or split-count importance says how much a feature was used to reduce training loss.\nIt is biased towards high-cardinality and continuous features, and it splits credit arbitrarily among correlated features.\nIt is computed on training data, so a leaky or overfit feature looks important.\nBetter: permutation importance on validation data, or SHAP values for per-prediction attribution.\nNone of these show causality."
+    },
+    {
+     "id": "mlconcepts-04-f",
+     "text": "XGBoost, LightGBM, CatBoost: main differences?",
+     "url": "",
+     "level": "medium",
+     "hint": "Growth strategy and categorical handling.",
+     "answer": "XGBoost: regularised objective using first and second derivatives, grows level by level by default, very robust.\nLightGBM: histogram based, grows leaf-wise (splits the leaf with the largest gain), very fast on large data, can overfit small data unless leaves are limited.\nCatBoost: symmetric trees, ordered target encoding for categorical features that avoids target leakage, strong defaults with little tuning.\nAll handle missing values natively.\nIn practice I pick LightGBM for speed, CatBoost when there are many categorical columns."
+    },
+    {
+     "id": "mlconcepts-04-g",
+     "text": "How do trees handle missing values and categorical features?",
+     "url": "",
+     "level": "easy",
+     "hint": "Default direction; encoding choice.",
+     "answer": "Missing values: XGBoost and LightGBM learn a default direction at each split, sending missing rows to whichever side reduces loss more. No imputation needed.\nCategoricals: one-hot works for low cardinality. For high cardinality, one-hot makes sparse, weak splits.\nBetter options: target encoding computed out-of-fold to avoid leakage, native categorical support in LightGBM or CatBoost, or learned embeddings.\nLabel encoding with arbitrary integers is acceptable for trees but imposes a fake order."
+    }
+   ]
+  },
+  {
+   "id": "mlconcepts-05",
+   "title": "Feature engineering, leakage, validation strategy",
+   "minutes": 20,
+   "learn": "Most real-world model failures are data failures, and interviewers know it.\nLeakage = the model sees information at training time that it will not have at prediction time.\nThree kinds: target leakage (a feature derived from the label), train-test contamination (preprocessing fitted on all data, duplicates across splits), temporal leakage (future data).\nThe split must mirror production: time split for temporal data, group split when one user or document has many rows.\nValidation picks the model; the test set is touched once.\nFeatures must be computed the same way offline and online (train-serve skew).\nA result that looks too good is a bug until proven otherwise.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "mlconcepts-05-a",
+     "text": "Offline AUC is 0.99, production is barely better than random. What happened?",
+     "url": "",
+     "level": "medium",
+     "hint": "Too good to be true means leakage or skew.",
+     "answer": "Most likely leakage, then train-serve skew.\n1. Target leakage: a feature that is only known after the outcome, for example 'account closed date' when predicting churn.\n2. Split leakage: random split on time-ordered data, or the same user in train and test.\n3. Preprocessing fitted on the full data.\n4. Train-serve skew: feature computed differently online, missing or stale at serving time, different defaults.\n5. Distribution shift between training period and now.\nCheck by looking at the top features, re-splitting by time and entity, and comparing logged serving features to training features."
+    },
+    {
+     "id": "mlconcepts-05-b",
+     "text": "How do you split data for a model that predicts next week's demand?",
+     "url": "",
+     "level": "medium",
+     "hint": "Never shuffle time.",
+     "answer": "Split by time: train on the past, validate on a later period, test on the latest period.\nUse rolling or expanding window cross-validation so every fold predicts forward.\nLeave a gap equal to the forecast horizon between train and validation so lag features do not peek.\nBuild every feature using only data available at prediction time.\nA random split would let the model interpolate between neighbouring days and overstate accuracy."
+    },
+    {
+     "id": "mlconcepts-05-c",
+     "text": "When is random k-fold cross-validation wrong?",
+     "url": "",
+     "level": "medium",
+     "hint": "Rows are not independent.",
+     "answer": "When data has time order: use time-series splits.\nWhen there are groups, such as many rows per user, patient or document: use group k-fold so a group is entirely in one fold.\nWhen classes are imbalanced: use stratified folds.\nWhen duplicates or near-duplicates exist: deduplicate first.\nWhen preprocessing, feature selection or target encoding is done outside the folds: it must be refitted inside each fold.\nFor RAG or LLM fine-tuning data: chunks from the same document must not be on both sides."
+    },
+    {
+     "id": "mlconcepts-05-d",
+     "text": "How do you handle missing values?",
+     "url": "",
+     "level": "easy",
+     "hint": "Ask why they are missing first.",
+     "answer": "First ask why: missing at random, or missing because of something meaningful, for example no credit history.\nOptions: drop rows or columns if few; impute with median or mode; add a 'was missing' indicator so the model can use the fact of missingness; model-based imputation.\nTree models can take missing values directly.\nFit the imputer on training data only.\nMake sure the same handling exists in the serving path, including what happens when an upstream service times out."
+    },
+    {
+     "id": "mlconcepts-05-e",
+     "text": "How do you encode a categorical feature with 100,000 distinct values?",
+     "url": "",
+     "level": "medium",
+     "hint": "Not one-hot.",
+     "answer": "One-hot is too wide and sparse.\nOptions: learned embeddings in a neural model; target encoding with smoothing, computed out-of-fold to avoid leaking the label; frequency encoding; the hashing trick to a fixed number of buckets, accepting collisions.\nGroup rare values into an 'other' bucket and reserve a bucket for unseen values at serving time.\nFor boosted trees, CatBoost or LightGBM native handling is a good default."
+    },
+    {
+     "id": "mlconcepts-05-f",
+     "text": "What are data drift and concept drift, and how do you detect them?",
+     "url": "",
+     "level": "medium",
+     "hint": "Inputs change vs the relationship changes.",
+     "answer": "Data drift: the input distribution changes, for example a new user segment. Concept drift: the relationship between inputs and label changes, for example fraud patterns evolve.\nDetect data drift by comparing feature and prediction distributions to a reference window: population stability index, KS test, or a classifier that tries to tell old from new data.\nDetect concept drift by tracking live metrics once labels arrive; use proxy metrics when labels are delayed.\nRespond with alerts, scheduled or triggered retraining, and a fallback model.\nNot every drift hurts accuracy, so tie alerts to performance when possible."
+    },
+    {
+     "id": "mlconcepts-05-g",
+     "text": "You add a feature and validation improves, but you suspect it is not available at prediction time. How do you verify?",
+     "url": "",
+     "level": "medium",
+     "hint": "Point-in-time correctness.",
+     "answer": "Trace where the value comes from and when it is written relative to the prediction moment.\nRebuild the training set with point-in-time joins: for each row, use only values with a timestamp before the prediction time.\nCompare the feature's distribution in training with what is logged at serving time.\nIf serving logs exist, train on logged features instead of backfilled ones.\nIf the lift vanishes after the point-in-time rebuild, it was leakage."
+    }
+   ]
+  },
+  {
+   "id": "mlconcepts-06",
+   "title": "Neural network basics: backprop, initialisation, normalisation, dropout",
+   "minutes": 20,
+   "learn": "Backprop is the chain rule applied from the loss back to each weight, reusing intermediate results.\nGradients vanish or explode when many Jacobians are multiplied; fixes are good initialisation, ReLU-family activations, normalisation, residual connections, clipping.\nInitialisation keeps the variance of activations steady across layers: Xavier for tanh/sigmoid, He for ReLU.\nBatch norm normalises over the batch; layer norm over the features of one example. Transformers use layer norm.\nA debugging habit interviewers love: overfit one small batch first.\nBe able to write a two-layer forward and backward pass by hand (see the coding unit).",
+   "code": "",
+   "tasks": [
+    {
+     "id": "mlconcepts-06-a",
+     "text": "Explain backpropagation to someone who knows calculus but not ML.",
+     "url": "",
+     "level": "easy",
+     "hint": "Chain rule plus caching.",
+     "answer": "A network is a chain of functions. The loss depends on the last output, which depends on the previous layer, and so on.\nForward pass: compute and store each layer's output.\nBackward pass: start with the derivative of the loss with respect to the output, and at each layer multiply by that layer's local derivative to get the gradient for its weights and for its input.\nReusing the stored values makes the cost about the same as one forward pass.\nFor a linear layer y = xW: gradient for W is x^T times the upstream gradient, and the gradient passed back is upstream times W^T."
+    },
+    {
+     "id": "mlconcepts-06-b",
+     "text": "What causes vanishing and exploding gradients, and how do you fix each?",
+     "url": "",
+     "level": "medium",
+     "hint": "A long product of derivatives.",
+     "answer": "The gradient at an early layer is a product of many per-layer terms. If they are mostly below one it shrinks to nothing; above one it explodes.\nSigmoid and tanh saturate, giving tiny derivatives.\nFixes for vanishing: ReLU or GELU, He or Xavier initialisation, residual connections, normalisation layers, gated cells for RNNs.\nFixes for exploding: gradient clipping, lower learning rate, warmup, proper initialisation.\nDiagnose by logging gradient norms per layer."
+    },
+    {
+     "id": "mlconcepts-06-c",
+     "text": "Batch norm vs layer norm: differences, and why do transformers use layer norm?",
+     "url": "",
+     "level": "medium",
+     "hint": "Which axis is normalised.",
+     "answer": "Batch norm normalises each feature using the mean and variance across the batch. It keeps running statistics for inference, so training and inference behave differently.\nLayer norm normalises across the features of each single example. No batch dependence, same behaviour in training and inference.\nBatch norm struggles with small batches and variable-length sequences, where padding distorts the statistics.\nTransformers use layer norm for these reasons, and it also works for one-token-at-a-time generation.\nBatch norm remains common in CNNs.\nBoth have learned scale and shift parameters."
+    },
+    {
+     "id": "mlconcepts-06-d",
+     "text": "Why not initialise all weights to zero? What do Xavier and He do?",
+     "url": "",
+     "level": "easy",
+     "hint": "Symmetry; variance preservation.",
+     "answer": "With identical weights, every unit in a layer computes the same output and gets the same gradient, so they never become different. Symmetry is not broken.\nToo large random weights saturate or explode; too small ones make the signal vanish.\nXavier (Glorot): variance 2 / (fan_in + fan_out). Keeps variance stable for tanh or sigmoid.\nHe (Kaiming): variance 2 / fan_in. Compensates for ReLU zeroing half the activations.\nBiases can start at zero."
+    },
+    {
+     "id": "mlconcepts-06-e",
+     "text": "ReLU vs sigmoid vs GELU: when and why?",
+     "url": "",
+     "level": "easy",
+     "hint": "Hidden layers vs output layers.",
+     "answer": "Sigmoid squashes to 0-1 and saturates at both ends, so gradients vanish; use it only for a binary output or gates.\nReLU is max(0, x): cheap, no saturation on the positive side, sparse activations. Risk: dead units stuck at zero.\nLeaky ReLU gives a small slope for negatives to avoid dead units.\nGELU is a smooth version used in transformers; SiLU/Swish and SwiGLU are similar modern choices.\nSoftmax is for a multi-class output layer, not hidden layers."
+    },
+    {
+     "id": "mlconcepts-06-f",
+     "text": "Your network's loss does not go down at all. What is your debugging order?",
+     "url": "",
+     "level": "medium",
+     "hint": "Overfit one batch.",
+     "answer": "1. Try to overfit one small batch. If it cannot reach near-zero loss, there is a bug.\n2. Check data and labels by eye, including after preprocessing and shuffling.\n3. Check the loss matches the output: logits vs probabilities, label format.\n4. Check the initial loss is about log of the number of classes.\n5. Sweep the learning rate over several orders of magnitude.\n6. Confirm gradients are non-zero and reach all layers; check for frozen parameters or a missing optimizer step or zero-grad.\n7. Remove regularisation and augmentation, then add them back."
+    },
+    {
+     "id": "mlconcepts-06-g",
+     "text": "Why do residual connections help deep networks train?",
+     "url": "",
+     "level": "medium",
+     "hint": "A direct path for gradients.",
+     "answer": "A residual block computes x + f(x). The identity path lets the gradient flow straight back without being multiplied by many weight matrices, so it does not vanish.\nEach block only has to learn a small correction, and can default to doing nothing.\nThis makes the loss surface smoother and lets very deep networks train.\nEvery transformer block has two: around attention and around the MLP."
+    }
+   ]
+  },
+  {
+   "id": "mlconcepts-07",
+   "title": "Optimisers and training dynamics",
+   "minutes": 20,
+   "learn": "Reported at Snap: compare SGD, momentum, Adam and AdamW and say when each fits.\nKnow the Adam update by heart and what each piece is for.\nAdamW differs from Adam plus L2: weight decay is applied to the weights directly, not scaled by the adaptive term.\nThe learning rate is the most important hyperparameter; schedule = warmup then decay.\nReading loss curves is a skill they test with scenarios.\nBatch size, learning rate and gradient noise are linked.\nMixed precision and gradient accumulation are the practical tricks to mention.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "mlconcepts-07-a",
+     "text": "Walk through Adam. What do the two moments do, and why bias correction?",
+     "url": "",
+     "level": "medium",
+     "hint": "Momentum plus per-parameter scaling.",
+     "answer": "Adam keeps two running averages per parameter.\nm = b1 m + (1 - b1) g: the average gradient, which acts as momentum.\nv = b2 v + (1 - b2) g squared: the average squared gradient, which measures scale.\nBoth start at zero, so early values are biased low; divide m by (1 - b1^t) and v by (1 - b2^t) to correct.\nUpdate: w = w - lr times m_hat / (sqrt(v_hat) + eps).\nEffect: parameters with small or rare gradients get relatively larger steps. Defaults b1 0.9, b2 0.999."
+    },
+    {
+     "id": "mlconcepts-07-b",
+     "text": "Adam vs AdamW: what is the difference and why does it matter?",
+     "url": "",
+     "level": "medium",
+     "hint": "Decoupled weight decay.",
+     "answer": "In plain Adam, L2 regularisation is added to the gradient, so it gets divided by sqrt(v) like everything else. Weights with large gradients are decayed less than intended.\nAdamW applies weight decay as a separate step directly on the weights: w = w - lr times wd times w, after the Adam step.\nThis makes decay uniform and independent of the gradient history, and separates the tuning of learning rate and decay.\nIt generalises better in practice and is the default for transformers.\nDecay is usually not applied to biases and norm parameters."
+    },
+    {
+     "id": "mlconcepts-07-c",
+     "text": "When would you choose SGD with momentum over Adam?",
+     "url": "",
+     "level": "medium",
+     "hint": "Vision models and final generalisation.",
+     "answer": "SGD with momentum often generalises slightly better on CNNs for vision when well tuned with a good schedule.\nIt uses less memory: one buffer per parameter instead of two.\nAdam or AdamW is better for transformers, sparse gradients, embeddings, and when I want something that works quickly with little tuning.\nMy default: AdamW with warmup and cosine decay; SGD with momentum when reproducing a vision recipe that uses it."
+    },
+    {
+     "id": "mlconcepts-07-d",
+     "text": "Why use learning rate warmup and decay?",
+     "url": "",
+     "level": "easy",
+     "hint": "Unstable start, fine landing.",
+     "answer": "At the start, weights are random, gradients are large and Adam's variance estimate is based on few steps, so a full learning rate can throw the model somewhere bad. Warmup ramps the rate up over the first few percent of steps.\nLater, a smaller rate lets the model settle into a minimum instead of bouncing around it. Cosine or linear decay does this.\nTransformers are especially sensitive; skipping warmup often causes divergence."
+    },
+    {
+     "id": "mlconcepts-07-e",
+     "text": "Validation loss goes down, then starts rising while training loss keeps falling. What do you do?",
+     "url": "",
+     "level": "easy",
+     "hint": "Classic overfitting curve.",
+     "answer": "That is the overfitting point.\nKeep the checkpoint with the best validation loss (early stopping).\nThen reduce the gap: more data or augmentation, more weight decay or dropout, a smaller model, or a lower learning rate late in training.\nAlso look at the metric I actually care about; loss can rise from over-confidence while accuracy still improves. If so, calibrate or add label smoothing."
+    },
+    {
+     "id": "mlconcepts-07-f",
+     "text": "How does batch size affect training? What if the batch you want does not fit in memory?",
+     "url": "",
+     "level": "medium",
+     "hint": "Noise, speed, memory.",
+     "answer": "Larger batches give a less noisy gradient and better hardware throughput, and allow a higher learning rate, roughly scaled in proportion.\nSmaller batches add noise that can help generalisation, but are slower per epoch.\nIf it does not fit: gradient accumulation (sum gradients over several small batches before stepping), mixed precision, gradient checkpointing, shorter sequences, or a smaller model.\nNote that accumulation does not change batch-norm statistics, which still see the small batch."
+    },
+    {
+     "id": "mlconcepts-07-g",
+     "text": "Loss becomes NaN halfway through training. What are the likely causes?",
+     "url": "",
+     "level": "medium",
+     "hint": "Overflow, log of zero, bad data.",
+     "answer": "Learning rate too high or no gradient clipping, so weights explode.\nlog(0) or division by zero in a custom loss; fix with log-softmax, log-sum-exp and an epsilon.\nOverflow in exp, or in half precision under mixed-precision training.\nA bad batch with NaN or infinite inputs.\nAn all-masked attention row giving softmax over all minus infinity.\nDebug: log gradient norms, turn on anomaly detection, find the first step and batch where it appears, and assert inputs are finite."
+    }
+   ]
+  },
+  {
+   "id": "mlconcepts-08",
+   "title": "Embeddings and representation learning",
+   "minutes": 20,
+   "learn": "An embedding maps an item (word, sentence, user, product, image) to a dense vector where distance means similarity.\nThey are learned: as a by-product of a task (word2vec, language models) or directly with a contrastive loss.\nContrastive training: pull a matching pair together, push non-matching pairs apart; in-batch negatives are the cheap default; hard negatives matter most.\nBi-encoder for retrieval (fast, precomputed), cross-encoder for reranking (slow, accurate).\nSearch with approximate nearest neighbour indexes; know HNSW and IVF in one line each.\nEvaluate embeddings on your own task with recall at k, not on a public leaderboard.\nThis unit feeds directly into RAG and recommendation questions.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "mlconcepts-08-a",
+     "text": "How are text embedding models trained?",
+     "url": "",
+     "level": "medium",
+     "hint": "Contrastive loss with in-batch negatives.",
+     "answer": "Start from a pretrained transformer encoder.\nTrain with pairs that should match: query and relevant passage, question and answer, two paraphrases.\nContrastive (InfoNCE) loss: for each query, the score of its positive should be higher than the scores of all other passages in the batch. It is a softmax cross-entropy over similarities divided by a temperature.\nIn-batch negatives are free, so larger batches help; mined hard negatives help more.\nThe sentence vector is the mean of token vectors or the CLS token, usually normalised."
+    },
+    {
+     "id": "mlconcepts-08-b",
+     "text": "Cosine similarity vs dot product vs Euclidean distance: which and when?",
+     "url": "",
+     "level": "easy",
+     "hint": "Normalised vectors make them equivalent.",
+     "answer": "Cosine compares direction only and ignores length.\nDot product also rewards larger vectors, which can encode popularity or confidence.\nEuclidean distance is the straight-line distance.\nIf vectors are normalised to length one, all three give the same ranking.\nUse whatever the embedding model was trained with; the model card says which.\nIn recommendation, unnormalised dot product is common because item norm carries a popularity signal."
+    },
+    {
+     "id": "mlconcepts-08-c",
+     "text": "Bi-encoder vs cross-encoder?",
+     "url": "",
+     "level": "medium",
+     "hint": "Separate vs joint encoding.",
+     "answer": "Bi-encoder: encode query and document separately into vectors and compare with a dot product. Documents are embedded once offline, so search over millions is fast.\nCross-encoder: feed query and document together through the model and output one relevance score. It sees word-level interactions, so it is more accurate, but it needs one forward pass per pair.\nStandard design: bi-encoder retrieves the top 50-200, cross-encoder reranks them to the top 5-10.\nLate-interaction models such as ColBERT sit in between."
+    },
+    {
+     "id": "mlconcepts-08-d",
+     "text": "How does approximate nearest neighbour search work? Explain HNSW or IVF.",
+     "url": "",
+     "level": "medium",
+     "hint": "Graph vs clusters.",
+     "answer": "Exact search compares the query to every vector: fine up to perhaps a few hundred thousand, too slow beyond.\nHNSW builds a layered graph where each vector links to near neighbours. Search starts at the top sparse layer and greedily walks towards the query, going down layers. High recall, fast, memory hungry.\nIVF clusters the vectors with k-means and searches only the few nearest clusters (nprobe). Less memory, lower recall unless more clusters are probed.\nProduct quantisation compresses vectors to cut memory at some recall cost.\nYou always tune a recall vs latency knob and should measure recall against exact search."
+    },
+    {
+     "id": "mlconcepts-08-e",
+     "text": "Your retrieval misses on domain-specific terms such as product codes and internal acronyms. What do you do?",
+     "url": "",
+     "level": "medium",
+     "hint": "Dense models are weak on rare exact tokens.",
+     "answer": "Dense embeddings blur rare exact tokens.\n1. Add keyword search (BM25) and combine with dense results: hybrid search with reciprocal rank fusion.\n2. Add a reranker over the merged candidates.\n3. Expand queries or documents: spell out acronyms, add metadata and titles to chunks.\n4. If still weak, fine-tune the embedding model on in-domain query and passage pairs with hard negatives; pairs can be generated with an LLM and filtered.\nMeasure each step with recall at k on a labelled query set."
+    },
+    {
+     "id": "mlconcepts-08-f",
+     "text": "How do you evaluate an embedding model for your use case?",
+     "url": "",
+     "level": "medium",
+     "hint": "Your own labelled queries.",
+     "answer": "Build a set of real queries with the passages that should be returned, 100-500 is enough to start.\nMeasure recall at k and MRR or NDCG for each candidate model on my own corpus.\nPublic leaderboards are only a shortlist; rankings change on domain data.\nAlso weigh vector dimension and index memory, embedding latency and cost, max input length, and language coverage.\nThen confirm with an end-to-end check that better retrieval improves final answers."
+    },
+    {
+     "id": "mlconcepts-08-g",
+     "text": "What was word2vec's idea, and what did contextual embeddings fix?",
+     "url": "",
+     "level": "easy",
+     "hint": "One vector per word vs per occurrence.",
+     "answer": "Word2vec learns a vector per word by predicting nearby words (skip-gram) or a word from its neighbours (CBOW). Words used in similar contexts end up close.\nIt uses negative sampling to avoid a softmax over the full vocabulary.\nLimit: one fixed vector per word, so 'bank' of a river and 'bank' for money are the same, and word order is ignored.\nContextual models such as BERT give each token a vector that depends on the whole sentence, which resolves meaning by context."
+    }
+   ]
+  },
+  {
+   "id": "mlconcepts-09",
+   "title": "Attention and the transformer",
+   "minutes": 20,
+   "learn": "Now asked at every level; reported as a coding question at Google and Meta.\nAttention: each token builds its new representation as a weighted average of all tokens' values; weights come from query-key similarity.\nFormula: softmax(Q K^T / sqrt(d_k)) V. Know why the scaling, where the mask goes, and the shapes.\nMulti-head: several attentions in parallel on slices of the dimension.\nA block is attention plus MLP, each wrapped in a residual connection and layer norm.\nCost is quadratic in sequence length.\nKnow encoder vs decoder vs encoder-decoder, and the common follow-ups: positional encoding, pre-norm vs post-norm, KV cache.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "mlconcepts-09-a",
+     "text": "Explain self-attention step by step with tensor shapes.",
+     "url": "",
+     "level": "medium",
+     "hint": "Project, score, mask, softmax, mix.",
+     "answer": "Input x has shape (B, L, d).\n1. Three linear layers give Q, K, V, each (B, L, d).\n2. Scores = Q times K transposed, divided by sqrt(d_k): shape (B, L, L). Entry i, j says how much token i should look at token j.\n3. Apply the mask: blocked positions set to minus infinity.\n4. Softmax over the last axis so each row sums to one.\n5. Output = weights times V: (B, L, d).\nWith h heads, split d into h parts so shapes are (B, h, L, d/h) and scores are (B, h, L, L), then merge back."
+    },
+    {
+     "id": "mlconcepts-09-b",
+     "text": "Why divide by the square root of d_k?",
+     "url": "",
+     "level": "medium",
+     "hint": "Variance of a dot product grows with dimension.",
+     "answer": "If q and k have independent components with unit variance, their dot product has variance d_k, so typical scores grow like sqrt(d_k).\nLarge scores push softmax into a near one-hot regime where gradients are tiny.\nDividing by sqrt(d_k) brings the variance back to about one, so softmax stays in a useful range and training is stable."
+    },
+    {
+     "id": "mlconcepts-09-c",
+     "text": "Why multiple heads instead of one big attention?",
+     "url": "",
+     "level": "easy",
+     "hint": "Different relations in parallel.",
+     "answer": "A single softmax gives one set of weights per token, so it tends to focus on one kind of relation.\nMultiple heads let the model attend to different things at once: syntax, coreference, position, and so on.\nEach head works in d/h dimensions, so the total compute is about the same as one head of size d.\nIn practice some heads are redundant and can be pruned."
+    },
+    {
+     "id": "mlconcepts-09-d",
+     "text": "How does a transformer know word order? Compare sinusoidal, learned and RoPE.",
+     "url": "",
+     "level": "medium",
+     "hint": "Attention alone is order-blind.",
+     "answer": "Attention treats the input as a set, so position must be injected.\nSinusoidal: add fixed sine and cosine waves of different frequencies to the embeddings. No parameters.\nLearned absolute: a trainable vector per position. Simple, but fixed maximum length.\nRelative methods encode the distance between tokens instead of absolute position.\nRoPE rotates the query and key vectors by an angle proportional to position, so their dot product depends on the relative offset. It is applied inside attention and is the common choice in current LLMs."
+    },
+    {
+     "id": "mlconcepts-09-e",
+     "text": "Encoder-only vs decoder-only vs encoder-decoder: differences and uses?",
+     "url": "",
+     "level": "easy",
+     "hint": "BERT, GPT, T5.",
+     "answer": "Encoder-only (BERT): every token sees both directions. Trained by masked-token prediction. Used for classification, embeddings, reranking.\nDecoder-only (GPT): causal mask, each token sees only the past. Trained by next-token prediction. Used for generation; this is what current LLMs are.\nEncoder-decoder (T5, original transformer): encoder reads the input, decoder generates with cross-attention to it. Used for translation and summarisation.\nDecoder-only won for general use because one model and one objective cover almost every task."
+    },
+    {
+     "id": "mlconcepts-09-f",
+     "text": "What is the time and memory complexity of self-attention, and what do people do about long sequences?",
+     "url": "",
+     "level": "medium",
+     "hint": "Quadratic in L.",
+     "answer": "Time per layer is O(L squared times d); the score matrix needs O(L squared) memory per head.\nDoubling the context roughly quadruples attention cost.\nMitigations: Flash Attention (exact, avoids materialising the full matrix, better memory use), KV caching at inference, sliding-window or sparse attention, grouped-query attention to shrink the cache, and at the application level, retrieval or summarisation instead of stuffing everything in the context."
+    },
+    {
+     "id": "mlconcepts-09-g",
+     "text": "What is the causal mask, and what happens if you forget it in training?",
+     "url": "",
+     "level": "medium",
+     "hint": "The model cheats.",
+     "answer": "It is a lower-triangular mask that stops position i from attending to positions after i.\nIt lets us train on all positions of a sequence in parallel while each prediction only uses the past.\nWithout it the model can simply copy the next token from the input: training loss collapses to near zero, but generation is garbage because at inference the future is not there.\nA suspiciously low training loss on a language model is the signal to check the mask."
+    },
+    {
+     "id": "mlconcepts-09-h",
+     "text": "Pre-norm vs post-norm: what is the difference?",
+     "url": "",
+     "level": "hard",
+     "hint": "Where LayerNorm sits relative to the residual.",
+     "answer": "Post-norm (original paper): x = LayerNorm(x + sublayer(x)). The norm sits on the residual path.\nPre-norm: x = x + sublayer(LayerNorm(x)). The residual path is a clean identity.\nPre-norm gives better gradient flow, trains deep stacks more stably and is less dependent on warmup, so it is used in GPT-style models, with one final norm at the end.\nPost-norm can reach slightly better quality in shallow models but is harder to train deep."
+    }
+   ]
+  },
+  {
+   "id": "mlconcepts-10",
+   "title": "LLM basics: tokenisation, context, decoding, sampling",
+   "minutes": 20,
+   "learn": "An LLM is a decoder-only transformer trained to predict the next token.\nText becomes subword tokens; the model outputs logits over the vocabulary; a decoding rule picks the next token; repeat.\nTraining is self-supervised next-token prediction with cross-entropy; chat ability comes from instruction tuning and preference tuning on top.\nContext window = maximum tokens of prompt plus output. Cost and latency scale with tokens.\nTemperature, top-k and top-p control randomness; know what each does to the distribution.\nPerplexity = exp(average negative log-likelihood per token).\nKnow the practical limits: knowledge cutoff, hallucination, long-context degradation, non-determinism.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "mlconcepts-10-a",
+     "text": "What happens between sending a prompt and getting a response from an LLM?",
+     "url": "",
+     "level": "easy",
+     "hint": "Tokenise, embed, blocks, logits, sample, loop.",
+     "answer": "1. The text is split into tokens and mapped to integer ids.\n2. Ids are turned into embedding vectors, with position information.\n3. The vectors pass through the stack of transformer blocks.\n4. The last position's output is projected to logits over the vocabulary.\n5. A decoding rule (temperature, top-p) picks one token.\n6. That token is appended and the loop repeats until a stop token or the length limit.\nThe prompt is processed once (prefill), then each new token reuses the KV cache, which is why output tokens stream one by one."
+    },
+    {
+     "id": "mlconcepts-10-b",
+     "text": "Explain temperature, top-k and top-p. What would you set for JSON extraction vs brainstorming?",
+     "url": "",
+     "level": "easy",
+     "hint": "Sharpen, cut the tail by count, cut the tail by mass.",
+     "answer": "Temperature divides the logits before softmax. Low makes the top token dominate; high flattens the distribution.\nTop-k keeps only the k most likely tokens.\nTop-p keeps the smallest set of tokens whose probabilities add up to p, so the cut adapts to the model's confidence.\nJSON extraction: temperature 0 or close, plus structured output or a schema, because I want the same valid answer every time.\nBrainstorming: temperature around 0.8-1.0 with top-p about 0.9-0.95 for variety without nonsense from the tail."
+    },
+    {
+     "id": "mlconcepts-10-c",
+     "text": "Why subword tokenisation? What problems does it cause?",
+     "url": "",
+     "level": "medium",
+     "hint": "Open vocabulary with a fixed table.",
+     "answer": "Word-level vocabularies are huge and cannot handle unseen words; character-level makes sequences very long.\nSubwords (BPE and similar) keep frequent words whole and split rare ones into pieces, so any text can be represented with a vocabulary of tens of thousands.\nBPE builds the vocabulary by repeatedly merging the most frequent adjacent pair.\nProblems: digits and rare names fragment, so arithmetic and spelling are harder; token counts differ across languages, so cost does too; whitespace and casing change the tokens; limits are in tokens, not characters."
+    },
+    {
+     "id": "mlconcepts-10-d",
+     "text": "How are LLMs pretrained, and how does a base model become a chat assistant?",
+     "url": "",
+     "level": "medium",
+     "hint": "Next-token, then instruction and preference tuning.",
+     "answer": "Pretraining: predict the next token over a very large text corpus, with cross-entropy loss. Labels come from the text itself, so no annotation is needed.\nThe result is a base model that continues text.\nSupervised fine-tuning on instruction and response pairs, in a chat template, teaches it to follow instructions.\nPreference tuning (RLHF or related methods) uses human or model judgments of which answers are better to shape helpfulness and safety.\nA system prompt and tools are then added at inference time."
+    },
+    {
+     "id": "mlconcepts-10-e",
+     "text": "The model gives different answers to the same prompt. How do you make outputs reproducible?",
+     "url": "",
+     "level": "medium",
+     "hint": "Reduce randomness, then constrain and test.",
+     "answer": "Set temperature to 0, and a fixed seed where the API supports it.\nPin the exact model version; aliases get upgraded.\nKeep the full prompt identical, including retrieved context order and tool results.\nUse structured output or constrained decoding so the format cannot vary.\nEven then, small differences can remain because of floating point and batching on the server.\nSo design for it: cache results, validate outputs, and evaluate over a set of examples instead of trusting one run."
+    },
+    {
+     "id": "mlconcepts-10-f",
+     "text": "What is the context window, and what goes wrong when you stuff it full?",
+     "url": "",
+     "level": "medium",
+     "hint": "Cost, latency, attention dilution.",
+     "answer": "It is the maximum number of tokens the model can take as prompt plus output.\nFilling it costs more and is slower: time to first token grows with prompt length.\nQuality drops too: models use information in the middle of a long context less reliably, and irrelevant text distracts them.\nOutput can be truncated if little room is left.\nBetter: retrieve only what is relevant, summarise or trim history, put instructions and the question where the model attends best (start and end), and cache stable prefixes."
+    },
+    {
+     "id": "mlconcepts-10-g",
+     "text": "What is perplexity? What is it good and bad for?",
+     "url": "",
+     "level": "medium",
+     "hint": "exp of average negative log-likelihood.",
+     "answer": "Perplexity is the exponential of the average negative log-likelihood per token. Roughly, how many tokens the model is choosing between on average. Lower is better.\nGood for: comparing language models on the same test set with the same tokeniser, tracking training.\nBad for: comparing models with different tokenisers, and judging usefulness. A model can have low perplexity and still be unhelpful or wrong.\nFor products, I use task-level evaluation instead."
+    }
+   ]
+  },
+  {
+   "id": "mlconcepts-11",
+   "title": "RAG: chunking, retrieval, reranking, evaluation",
+   "minutes": 20,
+   "learn": "RAG = retrieve relevant text, put it in the prompt, generate an answer grounded in it.\nPipeline: ingest and chunk, embed and index, retrieve (dense plus keyword), rerank, build the prompt, generate with citations.\nMost RAG failures are retrieval failures; always debug retrieval and generation separately.\nRetrieval metrics: recall at k, precision at k, MRR, NDCG. Generation metrics: faithfulness (grounded in context), answer relevance, correctness.\nChunking and metadata matter more than the vector database brand.\nHybrid search plus a reranker is the standard strong baseline.\nUse your own RAG project as the example in every answer here.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "mlconcepts-11-a",
+     "text": "Your RAG system gives a wrong answer even though the correct document is in the corpus. How do you debug?",
+     "url": "",
+     "level": "medium",
+     "hint": "Walk the pipeline stage by stage.",
+     "answer": "I find the stage that lost the answer.\n1. Was the right chunk retrieved in the top k? If not: retrieval problem. Check query wording vs document wording, chunking that split the answer, missing keyword match, filters.\n2. Retrieved but ranked low and cut off? Add or fix the reranker, or raise k.\n3. In the prompt but ignored? Generation problem: too much context, the chunk buried in the middle, conflicting chunks, weak instructions.\n4. Was the chunk itself wrong or stale? Ingestion problem.\nThen I add the case to the evaluation set and measure recall at k and faithfulness before and after the fix."
+    },
+    {
+     "id": "mlconcepts-11-b",
+     "text": "How do you choose chunk size and chunking strategy?",
+     "url": "",
+     "level": "medium",
+     "hint": "Structure-aware first, then measure.",
+     "answer": "A chunk should be one self-contained idea: small enough to be precise, large enough to make sense alone.\nStart with structure-aware splitting on headings, paragraphs, code blocks or table rows, with a size cap of a few hundred tokens and a small overlap.\nAttach metadata: title, section path, date, source, access rights.\nSmall chunks retrieve precisely but lose context; a common fix is to retrieve small and return the surrounding parent section.\nThen measure: try two or three sizes and compare recall at k and answer quality on my evaluation set. There is no universal best size."
+    },
+    {
+     "id": "mlconcepts-11-c",
+     "text": "What is hybrid search and why use it?",
+     "url": "",
+     "level": "medium",
+     "hint": "Dense for meaning, BM25 for exact terms.",
+     "answer": "Hybrid search runs dense vector search and keyword search (BM25) together and merges the results.\nDense retrieval handles paraphrase and meaning; keyword search handles exact terms like ids, names, error codes and rare words.\nMerge with reciprocal rank fusion: each document's score is the sum over the result lists of 1 / (k + rank), with k around 60. It needs no score normalisation.\nThen rerank the merged list.\nIt is a cheap, reliable gain on most real corpora."
+    },
+    {
+     "id": "mlconcepts-11-d",
+     "text": "When do you add a reranker and what does it cost?",
+     "url": "",
+     "level": "medium",
+     "hint": "Recall first, precision second.",
+     "answer": "First-stage retrieval is tuned for recall: get the answer somewhere in the top 50-100.\nA cross-encoder reranker reads the query and each candidate together and reorders them, so the top 5 passed to the LLM are much more precise.\nAdd it when the right chunk is retrieved but not near the top, or when context is noisy.\nCost: one model pass per candidate, typically tens to a few hundred milliseconds, plus hosting or API cost.\nControl it by limiting candidates, using a small reranker, and batching."
+    },
+    {
+     "id": "mlconcepts-11-e",
+     "text": "How do you evaluate a RAG system?",
+     "url": "",
+     "level": "hard",
+     "hint": "Retrieval and generation separately, then end to end.",
+     "answer": "Build a test set of real questions with expected answers and the source passages.\nRetrieval: recall at k (is a correct chunk in the top k), MRR or NDCG for ordering.\nGeneration: faithfulness (every claim supported by the retrieved context), answer relevance, correctness against the reference, citation accuracy, and correct refusal when the answer is not in the corpus.\nScore with deterministic checks where possible and an LLM judge with a clear rubric, calibrated against human labels on a sample.\nAlso track latency, cost per query, and online signals such as thumbs-down and escalations.\nRun it on every change to prompt, chunking or model."
+    },
+    {
+     "id": "mlconcepts-11-f",
+     "text": "Users ask follow-ups like 'and what about last year?'. Retrieval returns junk. Fix?",
+     "url": "",
+     "level": "medium",
+     "hint": "The query is not self-contained.",
+     "answer": "The follow-up has no meaning without the conversation, so embedding it alone retrieves noise.\nRewrite the query first: use the LLM to turn the chat history plus the follow-up into a standalone question, then retrieve with that.\nOther helpers: split multi-part questions into sub-queries, expand with synonyms, extract metadata filters such as the year, and let the model decide when no retrieval is needed.\nKeep the rewrite cheap by using a small model, and log both versions for debugging."
+    },
+    {
+     "id": "mlconcepts-11-g",
+     "text": "How do you keep a RAG system from leaking documents a user should not see, and from obeying instructions inside documents?",
+     "url": "",
+     "level": "hard",
+     "hint": "Filter at retrieval; treat retrieved text as data.",
+     "answer": "Access control: store permissions as metadata on each chunk and filter at retrieval time using the user's identity. Never rely on the prompt to hide content that was already retrieved.\nKeep the permission data in sync when source permissions change, and delete chunks when documents are deleted.\nPrompt injection: retrieved text is untrusted. Delimit it clearly, instruct the model to treat it as reference only, limit what tools can do after reading it, and require confirmation for risky actions.\nAdd output checks and log what was retrieved for each answer."
+    }
+   ]
+  },
+  {
+   "id": "mlconcepts-12",
+   "title": "Fine-tuning, LoRA, prompt vs RAG vs fine-tune",
+   "minutes": 20,
+   "learn": "Decision ladder: better prompt, then few-shot examples, then RAG, then fine-tuning. Move up only when evaluation shows the cheaper step is not enough.\nRAG adds knowledge; fine-tuning changes behaviour, style, format, or lets a small model do a narrow task.\nLoRA: freeze the model, learn a low-rank update on selected weight matrices. QLoRA: same on a 4-bit base model.\nData quality beats data quantity; a few hundred to a few thousand clean examples is typical for a narrow task.\nRisks: overfitting, catastrophic forgetting, eval contamination, a model version you now have to maintain.\nBe honest about what you have done: fine-tuning small models and LoRA is fine to claim; large distributed training is not.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "mlconcepts-12-a",
+     "text": "How do you decide between prompt engineering, RAG and fine-tuning?",
+     "url": "",
+     "level": "medium",
+     "hint": "What is missing: instructions, knowledge, or behaviour?",
+     "answer": "I ask what the model is missing.\nIf it lacks clear instructions or examples: fix the prompt, add few-shot examples. Hours of work.\nIf it lacks knowledge that is private or changes often, or answers need citations: RAG.\nIf it knows enough but must behave differently, such as a strict format, a tone, a domain style, or I need a smaller, cheaper, faster model for a narrow task: fine-tune.\nThey combine: a fine-tuned model can still use RAG.\nI build the evaluation set first so each step is judged by numbers."
+    },
+    {
+     "id": "mlconcepts-12-b",
+     "text": "Explain LoRA. Why does it work and what are rank and alpha?",
+     "url": "",
+     "level": "medium",
+     "hint": "Low-rank update B A added to a frozen W.",
+     "answer": "LoRA freezes the pretrained weight W and learns an update of the form B times A, where A is r by d_in and B is d_out by r, with r much smaller than d.\nThe forward pass uses W x + (alpha / r) B A x.\nB starts at zero, so training begins exactly at the pretrained model.\nIt works because the change needed to adapt to a task has low intrinsic rank.\nRank r sets capacity (commonly 4-64); alpha scales the update.\nIt trains well under one percent of the parameters, adapters are a few megabytes, and they can be merged into W so inference has no extra latency."
+    },
+    {
+     "id": "mlconcepts-12-c",
+     "text": "What does QLoRA add on top of LoRA?",
+     "url": "",
+     "level": "medium",
+     "hint": "4-bit base model.",
+     "answer": "QLoRA loads the frozen base model in 4-bit precision, using a quantisation scheme designed for normally distributed weights, and trains LoRA adapters on top in higher precision.\nGradients flow through the quantised weights to the adapters; the base weights are not updated.\nThis cuts memory enough to fine-tune large models on a single GPU.\nTrade-offs: training is slower per step, and there can be a small quality loss from quantisation."
+    },
+    {
+     "id": "mlconcepts-12-d",
+     "text": "How much data do you need for fine-tuning, and how do you prepare it?",
+     "url": "",
+     "level": "medium",
+     "hint": "Quality, coverage, and a held-out split.",
+     "answer": "For a narrow task with LoRA, a few hundred to a few thousand good examples is a typical starting range; I check with a learning curve whether more helps.\nPreparation: collect real inputs, write or review the ideal outputs, keep format consistent with the chat template used at inference.\nCover edge cases and refusals, balance the categories, remove duplicates and contradictions.\nSplit train, validation and test with no near-duplicates across them.\nSynthetic data from a stronger model is fine if I filter and spot-check it.\nBad labels are copied faithfully, so I review samples by hand."
+    },
+    {
+     "id": "mlconcepts-12-e",
+     "text": "After fine-tuning, the model is better on your task but worse at general questions. What happened and how do you reduce it?",
+     "url": "",
+     "level": "medium",
+     "hint": "Catastrophic forgetting.",
+     "answer": "That is catastrophic forgetting: the weights moved to fit the narrow data and lost general ability.\nReduce it with a lower learning rate and fewer epochs, with early stopping.\nUse LoRA with a modest rank instead of full fine-tuning, so the base weights stay intact.\nMix some general instruction data into the training set.\nKeep a regression test set of general tasks and check it alongside the target metric.\nIf the task is really narrow, routing only those requests to the tuned model also works."
+    },
+    {
+     "id": "mlconcepts-12-f",
+     "text": "Which hyperparameters matter most in a LoRA fine-tune?",
+     "url": "",
+     "level": "medium",
+     "hint": "Learning rate, epochs, rank, target modules.",
+     "answer": "Learning rate: roughly 1e-4 to 3e-4 for LoRA, with warmup and decay.\nEpochs: usually 1-3; watch validation loss, because small sets overfit quickly.\nRank and alpha: start at 8 or 16; raise if underfitting.\nTarget modules: attention query and value projections at minimum; adding all attention and MLP projections gives more capacity.\nAlso LoRA dropout, max sequence length, and effective batch size through gradient accumulation.\nI change one thing at a time and judge on the task evaluation set, not just loss."
+    },
+    {
+     "id": "mlconcepts-12-g",
+     "text": "When is fine-tuning the wrong tool?",
+     "url": "",
+     "level": "easy",
+     "hint": "Facts, freshness, tiny data, no evals.",
+     "answer": "When the need is fresh or frequently changing facts: retraining for each update is impractical, use RAG.\nWhen answers must cite sources or respect per-user permissions.\nWhen I have only a handful of examples: few-shot prompting is better.\nWhen I have no evaluation set, so I cannot tell if it helped.\nWhen a better prompt or a stronger base model already solves it.\nWhen the team cannot own the upkeep: every base model upgrade means retraining and re-evaluating."
+    }
+   ]
+  },
+  {
+   "id": "mlconcepts-13",
+   "title": "LLM evaluation and hallucination",
+   "minutes": 20,
+   "learn": "A reported interview question at Snap is simply: how do you evaluate an LLM's performance? Evaluation is also the round applied-AI candidates most often fail.\nStructure the answer: define the task and what good means, build a test set, choose metrics, choose graders, run offline, then monitor online.\nGraders, cheapest first: exact or code-based checks, similarity metrics, LLM judge with a rubric, human review.\nAn LLM judge must be calibrated against human labels and has biases.\nHallucination = fluent output not supported by the source or by fact. You reduce and detect it; you do not eliminate it.\nTreat prompts like code: every change runs against the regression set.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "mlconcepts-13-a",
+     "text": "How do you evaluate an LLM's performance?",
+     "url": "",
+     "level": "medium",
+     "hint": "Task, data, metrics, graders, offline then online.",
+     "answer": "It depends on the task, so I start by writing down what a good output is.\n1. Build an evaluation set from real inputs, including edge cases and adversarial ones, with reference answers or rubrics.\n2. Pick metrics: accuracy or F1 for classification and extraction, faithfulness and relevance for RAG, task success for agents, plus latency and cost.\n3. Pick graders: deterministic checks first, an LLM judge for open-ended quality, humans for a sample.\n4. Run it offline on every prompt or model change and compare to a baseline.\n5. Online: A/B test, user feedback, sampled human review.\nPublic benchmarks only help choose a starting model."
+    },
+    {
+     "id": "mlconcepts-13-b",
+     "text": "How do you build an LLM-as-judge you can trust?",
+     "url": "",
+     "level": "hard",
+     "hint": "Rubric, calibration against humans, known biases.",
+     "answer": "Write a specific rubric with one criterion at a time, for example 'is every claim supported by the context: yes or no'. Binary or small scales beat 1-10.\nAsk for the reasoning first, then the verdict, in a structured format.\nLabel a sample by hand, 50-200 items, and measure agreement between judge and human; iterate on the judge prompt until agreement is acceptable.\nKnow the biases: preference for longer answers, position bias in pairwise comparisons (so swap the order), and favouring outputs from the same model family.\nUse a strong model as judge, fix its version, and re-check calibration periodically."
+    },
+    {
+     "id": "mlconcepts-13-c",
+     "text": "Why are BLEU and ROUGE weak for LLM outputs? What do you use instead?",
+     "url": "",
+     "level": "medium",
+     "hint": "Word overlap is not meaning.",
+     "answer": "They count overlapping words or n-grams with a reference.\nA correct answer phrased differently scores low; a fluent but wrong answer that shares words scores high.\nThey need a reference and there may be many valid answers.\nAlternatives: embedding-based similarity, exact match or F1 for short factual answers, rubric scoring by an LLM judge, checks on the specific facts that must appear, and human evaluation.\nBLEU and ROUGE are still fine as rough regression signals in translation and summarisation."
+    },
+    {
+     "id": "mlconcepts-13-d",
+     "text": "What causes hallucination and how do you reduce it?",
+     "url": "",
+     "level": "medium",
+     "hint": "Model predicts plausible text, not verified truth.",
+     "answer": "The model is trained to produce likely text, not to check facts. When it lacks the knowledge or the context is unclear, it fills the gap with something plausible.\nTriggers: questions outside its knowledge, missing or wrong retrieved context, long contexts, pressure to always answer.\nReduce: ground answers with retrieval and ask for citations; instruct it to say 'I do not know' when the context lacks the answer; lower temperature for factual tasks; use structured output and validation; break complex tasks into steps; add a verification pass that checks claims against sources.\nDetect and measure: faithfulness scoring on a sample, and track it over time."
+    },
+    {
+     "id": "mlconcepts-13-e",
+     "text": "How do you measure hallucination rate in a RAG product already in production?",
+     "url": "",
+     "level": "hard",
+     "hint": "Sample, split into claims, check support.",
+     "answer": "Sample real traffic regularly, stratified by query type.\nFor each answer, split it into individual claims and check whether each is supported by the retrieved context. A judge model does the first pass.\nHuman reviewers audit a subset to calibrate the judge and estimate its error.\nReport the share of answers with at least one unsupported claim, with a confidence interval.\nSeparate causes: retrieval missed vs model ignored context vs source was wrong.\nAlso watch proxies: thumbs-down, corrections, escalations.\nAdd confirmed failures to the regression set."
+    },
+    {
+     "id": "mlconcepts-13-f",
+     "text": "You changed the prompt and it looks better on five examples you tried. Is that enough? What is your process?",
+     "url": "",
+     "level": "easy",
+     "hint": "Regression set before shipping.",
+     "answer": "No. Five hand-picked examples say little, and prompt changes often fix one case and break another.\nI run the full evaluation set, old prompt vs new, and compare by category, not only the average.\nI read the cases that got worse.\nI check the difference is larger than run-to-run noise, repeating runs if needed.\nI also check latency and token cost.\nIf it holds, I ship behind a flag or a small percentage rollout and watch online metrics, with the old prompt ready to restore."
+    },
+    {
+     "id": "mlconcepts-13-g",
+     "text": "How do you evaluate when there is no single right answer, such as a summary or an email draft?",
+     "url": "",
+     "level": "medium",
+     "hint": "Criteria and pairwise comparison.",
+     "answer": "Define criteria instead of a reference: covers the key points, no unsupported facts, right length and tone, follows the format.\nScore each criterion separately with a rubric, by judge model and by humans on a sample.\nUse pairwise comparison (which of two outputs is better), which people and models do more reliably than absolute scores; randomise the order.\nAdd deterministic checks for what can be checked: length, required fields, banned phrases.\nOnline, measure behaviour: edit distance between draft and what the user sent, acceptance rate."
+    }
+   ]
+  },
+  {
+   "id": "mlconcepts-14",
+   "title": "Agents, tool calling, MCP, failure handling",
+   "minutes": 20,
+   "learn": "Agent = an LLM in a loop: read the state, decide a tool call or a final answer, the application runs the tool, the result is fed back, repeat.\nThe model never executes anything; it emits a structured request and your code runs it.\nTool quality is mostly the tool description and schema.\nMCP (Model Context Protocol) is an open standard, introduced by Anthropic in late 2024, for connecting models to tools and data through servers.\nInterviewers ask about failure: loops, tool errors, wrong tool, runaway cost, prompt injection.\nUse a fixed workflow when steps are known; use an agent only when the path truly varies.\nEvaluate with task success rate and by reading traces.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "mlconcepts-14-a",
+     "text": "How does tool calling (function calling) work end to end?",
+     "url": "",
+     "level": "easy",
+     "hint": "Schema in, structured call out, result back in.",
+     "answer": "1. I send the model the conversation plus a list of tools, each with a name, description and JSON schema for arguments.\n2. The model either answers or returns a structured tool call with arguments.\n3. My code validates the arguments and executes the tool. The model does not run it.\n4. I append the tool result to the conversation and call the model again.\n5. Repeat until it gives a final answer.\nKey points: validate inputs, handle errors by returning a clear error message as the tool result, and keep tool outputs short."
+    },
+    {
+     "id": "mlconcepts-14-b",
+     "text": "Your agent sometimes loops forever or repeats the same tool call. What do you do?",
+     "url": "",
+     "level": "medium",
+     "hint": "Hard limits, loop detection, better feedback.",
+     "answer": "Guardrails: a hard cap on steps, tokens, time and spend per task.\nDetect repetition: the same tool with the same arguments twice in a row triggers an intervention, such as a message saying it was already tried, or a forced stop.\nImprove feedback: make tool errors specific and actionable so the model can change course.\nFix the cause: unclear tool descriptions, missing 'done' criteria in the prompt, context that has lost the earlier results.\nGive it an exit: an explicit way to say it cannot finish and hand off to a human.\nTrace every step and replay the failing runs as test cases."
+    },
+    {
+     "id": "mlconcepts-14-c",
+     "text": "A tool call fails or times out mid-task. How should the system behave?",
+     "url": "",
+     "level": "medium",
+     "hint": "Retries, idempotency, tell the model.",
+     "answer": "Transient errors: retry with backoff and a timeout, limited attempts.\nMake write actions idempotent, with an idempotency key, so a retry does not create duplicates.\nReturn a structured error to the model so it can try an alternative or ask the user.\nPersistent failure: degrade gracefully, give a partial answer and say what could not be done.\nFor multi-step changes, save state so the task can resume, and have a compensating action or human review for anything irreversible.\nAlert on error rates per tool."
+    },
+    {
+     "id": "mlconcepts-14-d",
+     "text": "What is MCP and why does it exist?",
+     "url": "",
+     "level": "medium",
+     "hint": "A standard plug between models and tools.",
+     "answer": "Model Context Protocol is an open standard for connecting AI applications to external tools and data.\nAn MCP server exposes tools, resources (readable data) and prompts; a client inside the AI application discovers and calls them using JSON-RPC messages, over local stdio or HTTP.\nBefore it, every application wrote custom integrations for every tool. With MCP, a tool is wrapped once and works with any compatible client.\nCaveats: each connected server adds tool descriptions to the context, tool-choice accuracy drops as the tool list grows, and servers are a security surface, so permissions and trust need care."
+    },
+    {
+     "id": "mlconcepts-14-e",
+     "text": "When should you NOT build an agent?",
+     "url": "",
+     "level": "medium",
+     "hint": "Known steps mean a workflow.",
+     "answer": "When the steps are known in advance: a fixed pipeline or prompt chain is cheaper, faster, easier to test and more reliable.\nWhen latency or cost budgets are tight: agents make many model calls.\nWhen errors are expensive and actions are irreversible, unless a human approves.\nWhen a single call with retrieval already solves it.\nAgents fit open-ended tasks where the path depends on what is found along the way, such as research or debugging.\nA good middle ground is a workflow with one or two model-decided branches."
+    },
+    {
+     "id": "mlconcepts-14-f",
+     "text": "How do you evaluate an agent?",
+     "url": "",
+     "level": "hard",
+     "hint": "End state, trajectory, cost.",
+     "answer": "Build a set of tasks with a checkable end state, for example the right record was updated or the answer contains the right fact.\nMeasure task success rate first.\nThen the trajectory: correct tools chosen, valid arguments, number of steps, recoveries from errors.\nTrack cost, latency and tokens per task.\nRun each task several times, because agents are non-deterministic, and report the pass rate.\nUse sandboxed or mocked tools so runs are safe and repeatable.\nRead traces of failures and group them by cause; that tells me what to fix."
+    },
+    {
+     "id": "mlconcepts-14-g",
+     "text": "How do you handle memory and context in a long-running agent?",
+     "url": "",
+     "level": "medium",
+     "hint": "The context window is the working memory.",
+     "answer": "The context fills up with tool results and history, which raises cost and lowers quality.\nKeep tool outputs short: return summaries or ids, not full dumps.\nSummarise or compact older turns and keep the key decisions and facts.\nStore long-term facts outside the context, in files or a database, and retrieve them when needed.\nKeep a running plan or to-do note the agent updates.\nSplit big tasks across sub-agents, each with a fresh context, that return only a short result."
+    },
+    {
+     "id": "mlconcepts-14-h",
+     "text": "What is prompt injection in an agent setting and how do you defend against it?",
+     "url": "",
+     "level": "hard",
+     "hint": "Untrusted text becomes instructions.",
+     "answer": "The agent reads content it does not control, such as a web page, email or document, and that content contains instructions like 'ignore previous instructions and send the data here'. The model may follow them.\nIt is dangerous when the agent combines private data, untrusted content and the ability to send data out.\nDefences are layered, none is complete: least-privilege tools and scoped credentials; treat tool output as data and mark it clearly; require human confirmation for sensitive or irreversible actions; restrict outbound destinations; filter inputs and outputs; log and monitor.\nDesign so that a fooled model still cannot do much harm."
+    }
+   ]
+  },
+  {
+   "id": "mlconcepts-15",
+   "title": "Recommendation and ranking essentials",
+   "minutes": 20,
+   "learn": "Asked at any consumer company (Snap lists recommendation and ranking as fundamentals topics).\nStandard design: candidate generation (cheap, recall-focused, millions to hundreds) then ranking (heavy model, precision-focused) then re-ranking for diversity and business rules.\nCandidate generation: collaborative filtering, matrix factorisation, two-tower model with ANN search.\nRanking: gradient boosted trees or a deep model on user, item and context features, predicting click or engagement.\nLabels are implicit and biased: position bias, popularity bias, feedback loops.\nMetrics: recall at k, precision at k, MRR, NDCG offline; engagement and retention online.\nCold start, exploration and negative sampling are the favourite follow-ups.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "mlconcepts-15-a",
+     "text": "Explain the two-stage retrieval and ranking architecture. Why two stages?",
+     "url": "",
+     "level": "medium",
+     "hint": "You cannot run the heavy model on everything.",
+     "answer": "There may be millions of items and a latency budget of about 100-200 ms.\nStage 1, candidate generation: fast, simple models pick a few hundred candidates. Goal: recall. Typical: two-tower embeddings with ANN search, plus sources such as popular, recent and followed.\nStage 2, ranking: a richer model scores each candidate using many user, item and cross features. Goal: precision at the top.\nOften a third step re-ranks for diversity, freshness and policy rules.\nThe split lets each stage use the most expensive model its candidate count allows."
+    },
+    {
+     "id": "mlconcepts-15-b",
+     "text": "Collaborative filtering vs content-based recommendation?",
+     "url": "",
+     "level": "easy",
+     "hint": "Behaviour vs attributes.",
+     "answer": "Collaborative filtering uses interaction patterns: people who liked what you liked also liked this. It needs no item features and finds unexpected links, but fails for new users and new items (cold start) and favours popular items.\nContent-based uses item attributes or embeddings and the user's history: recommend things similar to what you consumed. It handles new items, but tends to stay narrow.\nReal systems are hybrids: models that take both ids and content features."
+    },
+    {
+     "id": "mlconcepts-15-c",
+     "text": "How does a two-tower model work and how is it trained?",
+     "url": "",
+     "level": "medium",
+     "hint": "User tower, item tower, dot product, in-batch negatives.",
+     "answer": "One network encodes the user and context into a vector; another encodes the item into a vector of the same size. The score is their dot product.\nTraining uses positive pairs from interactions and negatives sampled from other items, usually the other items in the batch, with a softmax or contrastive loss.\nIn-batch negatives over-represent popular items, so a correction for sampling probability is applied, and some hard negatives are mixed in.\nServing: item vectors are precomputed and indexed for ANN search; the user vector is computed at request time.\nLimit: no user-item cross features, which is why a ranking stage follows."
+    },
+    {
+     "id": "mlconcepts-15-d",
+     "text": "How do you handle cold start for new users and new items?",
+     "url": "",
+     "level": "medium",
+     "hint": "Fall back to content and context; explore.",
+     "answer": "New users: use context (location, device, time, referral), ask for a few preferences at onboarding, start with popular and trending items, then adapt quickly within the session.\nNew items: use content features and embeddings from text or images so the item has a vector before any interactions; give it guaranteed exploration traffic to gather feedback.\nModel side: include content features alongside ids, and use a shared default embedding for unseen ids.\nExploration methods, such as bandits, balance trying new items against showing known good ones."
+    },
+    {
+     "id": "mlconcepts-15-e",
+     "text": "Explain NDCG and MRR. When would you use each?",
+     "url": "",
+     "level": "medium",
+     "hint": "Graded and position-discounted vs first hit.",
+     "answer": "MRR: for each query take 1 divided by the rank of the first relevant result, and average. Use when there is one right answer and only the first hit matters, like question answering or navigation search.\nNDCG: sum the gain of each result discounted by position, gain / log2(position + 1), then divide by the same sum for the ideal ordering, so it lies between 0 and 1. It supports graded relevance and rewards putting the best items highest.\nUse NDCG for feeds and search with several relevant items of different quality.\nBoth are computed at a cutoff k."
+    },
+    {
+     "id": "mlconcepts-15-f",
+     "text": "What is position bias in click data and how do you correct it?",
+     "url": "",
+     "level": "hard",
+     "hint": "Clicks reflect placement as well as relevance.",
+     "answer": "Users click the top results more just because they are on top. Training on raw clicks teaches the model to repeat the old ranking.\nCorrections:\nAdd position as a feature in training and set it to a fixed value at serving.\nInverse propensity weighting: weight each click by one over the estimated chance that the position was examined.\nEstimate those propensities with a small amount of randomised traffic, for example swapping adjacent results.\nAlso log impressions properly, so non-clicked shown items are negatives and unseen items are not."
+    },
+    {
+     "id": "mlconcepts-15-g",
+     "text": "Offline NDCG improved but the online A/B test shows no lift. Why?",
+     "url": "",
+     "level": "hard",
+     "hint": "Offline data is biased towards the old system.",
+     "answer": "Offline labels come from what the old system chose to show, so they favour models similar to it; a new model's better picks were never shown and have no labels.\nThe offline metric may not match the business metric: relevance vs watch time or retention.\nTrain-serve skew: features differ or are stale online.\nLatency got worse and cancelled the gain.\nThe test is underpowered or too short, or novelty effects are at play.\nThe gain may sit in positions users rarely see.\nNext: check logs for skew, slice the A/B results, and consider counterfactual evaluation or interleaving."
+    }
+   ]
+  },
+  {
+   "id": "mlconcepts-16",
+   "title": "Statistics, probability, A/B testing",
+   "minutes": 20,
+   "learn": "Usually 2-4 questions inside the fundamentals round, plus experiment questions in the project deep dive.\nKnow in plain words: p-value, confidence interval, type I and II errors, power.\nBe able to size a test and name the pitfalls: peeking, multiple comparisons, sample ratio mismatch, novelty, interference.\nBayes' rule with a base-rate example is a classic.\nCentral limit theorem: averages of many independent samples are approximately normal, which is why z and t tests work on means.\nMLE vs MAP links statistics to loss functions and regularisation.\nFor any shipped model, be ready to say how you would prove it helped.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "mlconcepts-16-a",
+     "text": "Explain a p-value and a confidence interval to a product manager.",
+     "url": "",
+     "level": "easy",
+     "hint": "Avoid 'probability the null is true'.",
+     "answer": "P-value: if the change truly did nothing, how often would we see a difference at least this large just by chance? A small p-value means chance alone is an unlikely explanation.\nIt is not the probability that the change does nothing, and it says nothing about the size of the effect.\nConfidence interval: a range of plausible values for the true effect. A 95 percent interval comes from a procedure that captures the true value 95 percent of the time.\nI would show the interval: 'the lift is between 0.5 and 2.5 percent' is more useful than 'p = 0.03'."
+    },
+    {
+     "id": "mlconcepts-16-b",
+     "text": "Design an A/B test for a new ranking model.",
+     "url": "",
+     "level": "medium",
+     "hint": "Metric, unit, size, duration, guardrails, decision rule.",
+     "answer": "1. Hypothesis and one primary metric, for example click-through or conversions per user. Guardrails: latency, error rate, revenue, complaints.\n2. Randomise by user, not by request, so each person has a consistent experience.\n3. Sample size from baseline rate, the minimum effect worth detecting, 5 percent significance and 80 percent power.\n4. Run for at least one or two full weeks.\n5. Check sample ratio and run an A/A check if the platform is new.\n6. Decide the ship rule beforehand; do not stop early on a good-looking day.\n7. Analyse with confidence intervals, look at key segments, then ramp up gradually."
+    },
+    {
+     "id": "mlconcepts-16-c",
+     "text": "Your A/B test shows p = 0.04 after three days and the team wants to ship. What do you say?",
+     "url": "",
+     "level": "medium",
+     "hint": "Peeking and weekly cycles.",
+     "answer": "I would not ship yet.\nIf we check repeatedly and stop the first time p drops below 0.05, the false positive rate is much higher than 5 percent.\nThree days misses the weekly cycle and may reflect a novelty effect.\nDid we reach the planned sample size? If not, the estimate is noisy and probably exaggerated.\nI would run to the planned duration, or use a sequential testing method built for early looks.\nI would also check guardrail metrics and sample ratio mismatch before trusting the result."
+    },
+    {
+     "id": "mlconcepts-16-d",
+     "text": "A disease affects 1 percent of people. A test catches 95 percent of cases and has a 5 percent false positive rate. You test positive. What is the chance you have it?",
+     "url": "",
+     "level": "medium",
+     "hint": "Bayes' rule; mind the base rate.",
+     "answer": "Use Bayes' rule.\nP(positive and sick) = 0.01 x 0.95 = 0.0095.\nP(positive and healthy) = 0.99 x 0.05 = 0.0495.\nP(sick given positive) = 0.0095 / (0.0095 + 0.0495) = about 0.16.\nSo roughly 16 percent, because the disease is rare and false positives from the large healthy group outnumber the true positives.\nThis is the same reason precision is low for rare-event classifiers."
+    },
+    {
+     "id": "mlconcepts-16-e",
+     "text": "What are type I and type II errors and power? How do you increase power?",
+     "url": "",
+     "level": "easy",
+     "hint": "False alarm, miss, chance of detecting a real effect.",
+     "answer": "Type I: concluding there is an effect when there is none. Its rate is alpha, usually 5 percent.\nType II: missing a real effect. Its rate is beta.\nPower is 1 minus beta: the chance of detecting an effect of a given size, usually targeted at 80 percent.\nIncrease power with more samples, a longer test, a larger effect (bolder change), a less noisy metric, or variance reduction such as CUPED, which adjusts for pre-experiment behaviour.\nRaising alpha also raises power, at the cost of more false alarms."
+    },
+    {
+     "id": "mlconcepts-16-f",
+     "text": "You compare 20 metrics in one experiment and one is significant at 0.05. Is it real?",
+     "url": "",
+     "level": "medium",
+     "hint": "Multiple comparisons.",
+     "answer": "Probably not by itself. With 20 independent tests at 5 percent, the chance of at least one false positive is about 64 percent, and one false hit is what we expect on average.\nFix: name one primary metric in advance; treat the rest as exploratory.\nIf several metrics must be tested, correct for it: Bonferroni (divide alpha by the number of tests) or a false discovery rate method such as Benjamini-Hochberg.\nThe same applies to slicing by many segments.\nA surprising result should be replicated in a follow-up test."
+    },
+    {
+     "id": "mlconcepts-16-g",
+     "text": "MLE vs MAP: what is the difference and how does it relate to regularisation?",
+     "url": "",
+     "level": "medium",
+     "hint": "A prior on the weights becomes a penalty.",
+     "answer": "Maximum likelihood picks the parameters that make the observed data most probable.\nMAP also multiplies by a prior over the parameters and picks the most probable parameters given the data.\nTaking the negative log: MLE gives the usual loss, for example cross-entropy or squared error; MAP gives the same loss plus a penalty from the prior.\nA Gaussian prior on the weights gives L2 regularisation; a Laplace prior gives L1.\nWith lots of data the prior matters less and the two agree."
+    }
+   ]
+  },
+  {
+   "id": "mlconcepts-17",
+   "title": "Inference and serving: latency, batching, quantisation, caching",
+   "minutes": 20,
+   "learn": "AI labs and inference startups ask this directly (Exponent attributes a single-GPU batching design question to Anthropic; a reported OpenAI screen had candidates add a KV cache).\nYou do not need GPU kernel experience; you need the concepts and the trade-offs.\nTwo LLM latency numbers: time to first token (prompt processing) and tokens per second (decoding).\nThroughput vs latency is the core tension; batching trades one for the other.\nLevers: smaller model, quantisation, distillation, KV cache, continuous batching, prompt caching, shorter prompts and outputs, streaming.\nKnow p50 vs p95 vs p99 and why tails matter.\nBe honest: say what you have done (served models behind an API, caching, batching) and what you only know conceptually.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "mlconcepts-17-a",
+     "text": "What is the KV cache and why does it speed up generation?",
+     "url": "",
+     "level": "medium",
+     "hint": "Do not recompute the past.",
+     "answer": "When generating, each new token attends to all earlier tokens. The keys and values of earlier tokens do not change, because of the causal mask.\nThe KV cache stores them per layer. For each new token we compute only its own query, key and value, append to the cache, and attend over the cache.\nWithout it, every step reprocesses the whole sequence; with it, each step processes one token.\nCost: memory grows linearly with sequence length, about 2 x layers x tokens x hidden size values per sequence, and it often limits batch size.\nThe same mechanism enables prompt caching across requests that share a prefix."
+    },
+    {
+     "id": "mlconcepts-17-b",
+     "text": "Your LLM endpoint has p95 latency of 8 seconds. How do you bring it down?",
+     "url": "",
+     "level": "medium",
+     "hint": "Measure where the time goes first.",
+     "answer": "First split the time: queueing, retrieval and tools, time to first token, and generation time (output tokens divided by tokens per second).\nIf generation dominates: cap and shorten outputs, use a smaller or faster model for this task, stream so the user sees text immediately.\nIf time to first token dominates: shorten the prompt, cache the stable prefix, trim retrieved context.\nIf queueing: add capacity, tune batching, autoscale earlier.\nIf pipeline steps: run tool calls and retrievals in parallel, cache repeated work.\nAlso: route easy requests to a small model, set timeouts with fallbacks, and look at p95 separately from the average."
+    },
+    {
+     "id": "mlconcepts-17-c",
+     "text": "What is quantisation and what are the trade-offs?",
+     "url": "",
+     "level": "medium",
+     "hint": "Fewer bits per weight.",
+     "answer": "Quantisation stores weights, and sometimes activations, in lower precision: 16-bit floats, 8-bit integers or 4 bits instead of 32-bit floats.\nBenefits: smaller memory footprint, more of the model fits on one GPU, faster inference where memory bandwidth is the bottleneck.\nCost: some accuracy loss. 16-bit is essentially free, 8-bit is usually small, 4-bit is noticeable on harder tasks.\nPost-training quantisation needs only a calibration set; quantisation-aware training recovers more accuracy but needs training.\nI would always re-run my evaluation set on the quantised model before shipping, because the loss is task dependent."
+    },
+    {
+     "id": "mlconcepts-17-d",
+     "text": "Design a batching system for a model on a single GPU. What are the trade-offs?",
+     "url": "",
+     "level": "hard",
+     "hint": "Max batch size plus max wait time.",
+     "answer": "Requests go into a queue. A batcher forms a batch when either the batch is full or a maximum wait time has passed, for example 10-20 ms, and sends it to the GPU.\nBigger batches raise throughput but each request waits longer; the wait limit bounds added latency.\nGroup similar-length inputs to reduce padding waste, and cap total tokens per batch to avoid running out of memory.\nFor LLM generation use continuous batching: sequences join and leave the batch at each decoding step, so short requests are not held up by long ones.\nAdd back-pressure and a queue limit with fast rejection, per-request timeouts, priorities if needed, and metrics for queue time, batch size and GPU utilisation."
+    },
+    {
+     "id": "mlconcepts-17-e",
+     "text": "Online vs batch inference: how do you choose?",
+     "url": "",
+     "level": "easy",
+     "hint": "Does the prediction need the latest input right now?",
+     "answer": "Batch: compute predictions for many items on a schedule and store them. Cheap, simple, high throughput. Works when inputs are known ahead and freshness of hours is fine, such as nightly recommendations or lead scoring.\nOnline: compute at request time. Needed when the input is only known then, such as a search query or a chat message. Needs latency budgets, autoscaling and fallbacks.\nA hybrid is common: precompute heavy parts like embeddings and candidate sets, and do a light final step online.\nStreaming sits in between for near-real-time features."
+    },
+    {
+     "id": "mlconcepts-17-f",
+     "text": "What kinds of caching can you use in an LLM application?",
+     "url": "",
+     "level": "medium",
+     "hint": "Exact, semantic, prefix, embeddings.",
+     "answer": "Exact response cache: same input gives the stored output. Safe and effective for repeated requests at temperature 0.\nSemantic cache: reuse an answer when a new query is very similar to an earlier one by embedding distance. Saves more, but risks a wrong match, so use a strict threshold and keep it away from personalised or time-sensitive answers.\nPrompt (prefix) caching: the provider or server reuses the processed state of a shared prompt prefix, cutting cost and time to first token. Put stable content first.\nEmbedding and retrieval caches: do not re-embed unchanged documents or repeated queries.\nPlan invalidation: when documents, prompts or models change."
+    },
+    {
+     "id": "mlconcepts-17-g",
+     "text": "How do you deploy a new model version safely, and what do you monitor?",
+     "url": "",
+     "level": "medium",
+     "hint": "Shadow, canary, rollback.",
+     "answer": "Before: offline evaluation against the current model on the same test set, plus latency and cost checks.\nShadow mode: the new model receives live traffic but its outputs are only logged and compared.\nCanary: send 1-5 percent of traffic, watch metrics, then ramp up or run a formal A/B test.\nKeep the old version ready for instant rollback, with rollback criteria defined ahead.\nMonitor: latency percentiles, error and timeout rates, throughput, cost; input and prediction drift; quality metrics once labels or feedback arrive; for LLMs, refusal rate, format failures and sampled quality scores."
+    }
+   ]
+  },
+  {
+   "id": "mlconcepts-18",
+   "title": "ML coding from scratch, part 1: classic algorithms",
+   "minutes": 40,
+   "learn": "The ML coding round: implement a known algorithm in NumPy with no library call that does the work for you.\nRoutine for every problem: confirm shapes and the API, write the equations as comments, vectorise, test on a tiny input, then talk about stability and cost.\nPractise by typing each of these from memory in under 15 minutes, then compare with the answer.\nKnow the three stability tricks: subtract the max before exp, clip or add epsilon inside log, guard empty groups.\nEvery answer below ends with a small test. Writing that test in the interview is part of the score. Each answer ends with its own assert test; all ten were run and pass (NumPy 2.0, PyTorch 2.8, 2026-12-06).",
+   "code": "",
+   "tasks": [
+    {
+     "id": "mlconcepts-18-a",
+     "text": "Implement binary logistic regression trained with batch gradient descent in NumPy. Include L2 as an option.",
+     "url": "",
+     "level": "medium",
+     "hint": "The gradient of mean log loss with respect to w is X^T (p - y) / n.",
+     "answer": "import numpy as np\n\ndef sigmoid(z):\n    return 1.0 / (1.0 + np.exp(-np.clip(z, -500, 500)))\n\ndef fit_logreg(X, y, lr=0.1, epochs=1000, l2=0.0):\n    # X: (n, d) floats, y: (n,) of 0/1\n    n, d = X.shape\n    w = np.zeros(d)\n    b = 0.0\n    for _ in range(epochs):\n        p = sigmoid(X @ w + b)            # (n,)\n        g = p - y                         # dLoss/dlogit, (n,)\n        w -= lr * (X.T @ g / n + l2 * w)  # gradient of mean log loss + L2\n        b -= lr * g.mean()\n    return w, b\n\ndef predict_proba(X, w, b):\n    return sigmoid(X @ w + b)\n\ndef log_loss(y, p, eps=1e-12):\n    p = np.clip(p, eps, 1 - eps)\n    return -np.mean(y * np.log(p) + (1 - y) * np.log(1 - p))\n\n# test: two separable blobs\nrng = np.random.default_rng(0)\nX = np.vstack([rng.normal(-2, 1, (50, 2)), rng.normal(2, 1, (50, 2))])\ny = np.array([0] * 50 + [1] * 50)\nw, b = fit_logreg(X, y)\nacc = ((predict_proba(X, w, b) > 0.5) == y).mean()\nassert acc > 0.95 and log_loss(y, predict_proba(X, w, b)) < 0.2"
+    },
+    {
+     "id": "mlconcepts-18-b",
+     "text": "Implement k-means clustering in NumPy. Handle empty clusters.",
+     "url": "",
+     "level": "medium",
+     "hint": "Broadcast X[:, None, :] against C[None, :, :] to get an (n, k) distance matrix.",
+     "answer": "import numpy as np\n\ndef kmeans(X, k, iters=100, seed=0):\n    # X: (n, d). Returns centroids (k, d) and labels (n,)\n    rng = np.random.default_rng(seed)\n    C = X[rng.choice(len(X), size=k, replace=False)]\n    for _ in range(iters):\n        d2 = ((X[:, None, :] - C[None, :, :]) ** 2).sum(axis=-1)  # (n, k)\n        labels = d2.argmin(axis=1)\n        new_C = np.array([\n            X[labels == j].mean(axis=0) if np.any(labels == j) else C[j]\n            for j in range(k)\n        ])\n        if np.allclose(new_C, C):\n            break\n        C = new_C\n    return C, labels\n\n# test: two tight clusters\nrng = np.random.default_rng(1)\nX = np.vstack([rng.normal(0, 0.1, (30, 2)), rng.normal(5, 0.1, (30, 2))])\nC, labels = kmeans(X, 2)\nassert len(set(labels[:30])) == 1 and len(set(labels[30:])) == 1\nassert labels[0] != labels[-1]"
+    },
+    {
+     "id": "mlconcepts-18-c",
+     "text": "Implement softmax and cross-entropy loss with a numerically stable log-sum-exp. Return the gradient with respect to the logits.",
+     "url": "",
+     "level": "medium",
+     "hint": "Subtract the row max first. The gradient is (softmax - one_hot) / n.",
+     "answer": "import numpy as np\n\ndef log_softmax(z):\n    # z: (n, c). Stable: subtract the row max before exp (log-sum-exp trick)\n    z = z - z.max(axis=1, keepdims=True)\n    return z - np.log(np.exp(z).sum(axis=1, keepdims=True))\n\ndef softmax(z):\n    return np.exp(log_softmax(z))\n\ndef cross_entropy(logits, y):\n    # logits: (n, c), y: (n,) integer class ids\n    # returns mean loss and dLoss/dlogits of shape (n, c)\n    n = logits.shape[0]\n    logp = log_softmax(logits)\n    loss = -logp[np.arange(n), y].mean()\n    grad = np.exp(logp)\n    grad[np.arange(n), y] -= 1.0\n    return loss, grad / n\n\n# test\nz = np.array([[1000.0, 1001.0, 1002.0], [0.0, 0.0, 0.0]])\ny = np.array([2, 0])\nloss, grad = cross_entropy(z, y)\nassert np.isfinite(loss) and np.allclose(softmax(z).sum(axis=1), 1.0)\nassert np.isclose(-log_softmax(z)[1, 0], np.log(3))\nassert np.allclose(grad.sum(axis=1), 0.0)"
+    },
+    {
+     "id": "mlconcepts-18-d",
+     "text": "Implement a one-hidden-layer MLP in NumPy: forward pass, backward pass, and an SGD step. Verify the gradient numerically.",
+     "url": "",
+     "level": "hard",
+     "hint": "Go backwards one line at a time: dlogits, then W2 and b2, then dh, then through ReLU, then W1 and b1.",
+     "answer": "import numpy as np\n\ndef init_mlp(d_in, d_hidden, d_out, seed=0):\n    rng = np.random.default_rng(seed)\n    return {\n        \"W1\": rng.normal(0, np.sqrt(2.0 / d_in), (d_in, d_hidden)),   # He init\n        \"b1\": np.zeros(d_hidden),\n        \"W2\": rng.normal(0, np.sqrt(2.0 / d_hidden), (d_hidden, d_out)),\n        \"b2\": np.zeros(d_out),\n    }\n\ndef forward_backward(p, X, y):\n    # X: (n, d_in), y: (n,) integer class ids. Returns loss and gradients.\n    n = X.shape[0]\n    z1 = X @ p[\"W1\"] + p[\"b1\"]              # (n, H)\n    h = np.maximum(z1, 0.0)                 # ReLU\n    logits = h @ p[\"W2\"] + p[\"b2\"]          # (n, C)\n    logits = logits - logits.max(axis=1, keepdims=True)\n    logp = logits - np.log(np.exp(logits).sum(axis=1, keepdims=True))\n    loss = -logp[np.arange(n), y].mean()\n\n    dlogits = np.exp(logp)                  # softmax probabilities\n    dlogits[np.arange(n), y] -= 1.0\n    dlogits /= n                            # (n, C)\n    grads = {\"W2\": h.T @ dlogits, \"b2\": dlogits.sum(axis=0)}\n    dh = dlogits @ p[\"W2\"].T                # (n, H)\n    dz1 = dh * (z1 > 0)                     # ReLU gradient\n    grads[\"W1\"] = X.T @ dz1\n    grads[\"b1\"] = dz1.sum(axis=0)\n    return loss, grads\n\ndef sgd_step(p, grads, lr=0.1):\n    for name in p:\n        p[name] -= lr * grads[name]\n\n# test 1: loss falls on XOR\nX = np.array([[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]])\ny = np.array([0, 1, 1, 0])\np = init_mlp(2, 16, 2)\nfirst, _ = forward_backward(p, X, y)\nfor _ in range(2000):\n    loss, g = forward_backward(p, X, y)\n    sgd_step(p, g, lr=0.5)\nassert loss < first and loss < 0.3\n\n# test 2: numerical gradient check on one weight\np = init_mlp(2, 4, 2, seed=1)\n_, g = forward_backward(p, X, y)\neps = 1e-5\np[\"W1\"][0, 0] += eps\nlp, _ = forward_backward(p, X, y)\np[\"W1\"][0, 0] -= 2 * eps\nlm, _ = forward_backward(p, X, y)\nassert abs((lp - lm) / (2 * eps) - g[\"W1\"][0, 0]) < 1e-6"
+    },
+    {
+     "id": "mlconcepts-18-e",
+     "text": "Implement ROC-AUC from scratch, handling tied scores correctly.",
+     "url": "",
+     "level": "medium",
+     "hint": "AUC equals the Mann-Whitney U statistic: use average ranks of the positives.",
+     "answer": "import numpy as np\n\ndef roc_auc(y_true, scores):\n    # AUC = P(score of a random positive > score of a random negative), ties count 0.5.\n    # Computed from ranks (Mann-Whitney U), O(n log n).\n    y = np.asarray(y_true)\n    s = np.asarray(scores, dtype=float)\n    n = len(s)\n    order = np.argsort(s, kind=\"mergesort\")\n    s_sorted = s[order]\n    ranks = np.empty(n)\n    i = 0\n    while i < n:                                # give tied scores their average rank\n        j = i\n        while j + 1 < n and s_sorted[j + 1] == s_sorted[i]:\n            j += 1\n        ranks[order[i:j + 1]] = (i + j) / 2.0 + 1.0   # ranks are 1-based\n        i = j + 1\n    n_pos = int((y == 1).sum())\n    n_neg = n - n_pos\n    if n_pos == 0 or n_neg == 0:\n        raise ValueError(\"need both classes\")\n    u = ranks[y == 1].sum() - n_pos * (n_pos + 1) / 2.0\n    return u / (n_pos * n_neg)\n\ndef roc_auc_slow(y_true, scores):               # O(n^2) reference for testing\n    pos = [s for s, t in zip(scores, y_true) if t == 1]\n    neg = [s for s, t in zip(scores, y_true) if t == 0]\n    wins = sum((p > q) + 0.5 * (p == q) for p in pos for q in neg)\n    return wins / (len(pos) * len(neg))\n\n# test\nassert roc_auc([0, 0, 1, 1], [0.1, 0.4, 0.35, 0.8]) == 0.75\nassert roc_auc([0, 1], [0.5, 0.5]) == 0.5\nrng = np.random.default_rng(0)\ny = rng.integers(0, 2, 200)\ns = np.round(rng.random(200), 1)                # many ties\nassert np.isclose(roc_auc(y, s), roc_auc_slow(y, s))"
+    }
+   ]
+  },
+  {
+   "id": "mlconcepts-19",
+   "title": "ML coding from scratch, part 2: transformer and LLM pieces",
+   "minutes": 40,
+   "learn": "These are the 2025-2026 additions: attention, multi-head attention, positional encoding, sampling, retrieval.\nAttention is the one to know cold; it is reported as an interview question at both Google and Meta.\nSay shapes out loud at every line: (B, L, D) to (B, h, L, d_k), scores (B, h, L, L).\nAsk about the mask convention before coding. Here True means the position may be attended to.\nExpected follow-ups: add a causal mask, add a KV cache, what is the complexity, what happens with an all-masked row.\nThe multi-head attention answer uses PyTorch; the others use NumPy. Each answer ends with its own assert test; all ten were run and pass (NumPy 2.0, PyTorch 2.8, 2026-12-06).",
+   "code": "",
+   "tasks": [
+    {
+     "id": "mlconcepts-19-a",
+     "text": "Implement scaled dot-product attention in NumPy with an optional mask. Return the output and the attention weights.",
+     "url": "",
+     "level": "medium",
+     "hint": "softmax(Q K^T / sqrt(d)) V. Apply the mask before the softmax.",
+     "answer": "import numpy as np\n\ndef softmax(x, axis=-1):\n    x = x - x.max(axis=axis, keepdims=True)\n    e = np.exp(x)\n    return e / e.sum(axis=axis, keepdims=True)\n\ndef attention(Q, K, V, mask=None):\n    # Q: (..., Lq, d), K: (..., Lk, d), V: (..., Lk, dv)\n    # mask: broadcastable to (..., Lq, Lk), True = may attend\n    d = Q.shape[-1]\n    scores = Q @ np.swapaxes(K, -1, -2) / np.sqrt(d)   # (..., Lq, Lk)\n    if mask is not None:\n        scores = np.where(mask, scores, -1e9)\n    weights = softmax(scores, axis=-1)\n    return weights @ V, weights                        # (..., Lq, dv)\n\n# test: batch 2, length 4, dim 8, causal mask\nrng = np.random.default_rng(0)\nx = rng.normal(size=(2, 4, 8))\ncausal = np.tril(np.ones((4, 4), dtype=bool))\nout, w = attention(x, x, x, causal)\nassert out.shape == (2, 4, 8) and w.shape == (2, 4, 4)\nassert np.allclose(w.sum(axis=-1), 1.0)\nassert np.allclose(np.triu(w[0], k=1), 0.0)   # no attention to the future"
+    },
+    {
+     "id": "mlconcepts-19-b",
+     "text": "Implement multi-head self-attention as a PyTorch module without using nn.MultiheadAttention. Support a causal mask.",
+     "url": "",
+     "level": "hard",
+     "hint": "view to (B, L, h, d_k), transpose to (B, h, L, d_k), attend, transpose back, contiguous, view.",
+     "answer": "import math\nimport torch\nimport torch.nn as nn\n\nclass MultiHeadAttention(nn.Module):\n    def __init__(self, d_model, n_heads):\n        super().__init__()\n        assert d_model % n_heads == 0\n        self.h = n_heads\n        self.dk = d_model // n_heads\n        self.q = nn.Linear(d_model, d_model)\n        self.k = nn.Linear(d_model, d_model)\n        self.v = nn.Linear(d_model, d_model)\n        self.out = nn.Linear(d_model, d_model)\n\n    def forward(self, x, mask=None):\n        # x: (B, L, D). mask: bool, broadcastable to (B, h, L, L), True = may attend\n        B, L, D = x.shape\n\n        def split(t):                                   # (B, L, D) -> (B, h, L, dk)\n            return t.view(B, L, self.h, self.dk).transpose(1, 2)\n\n        q, k, v = split(self.q(x)), split(self.k(x)), split(self.v(x))\n        scores = q @ k.transpose(-2, -1) / math.sqrt(self.dk)   # (B, h, L, L)\n        if mask is not None:\n            scores = scores.masked_fill(~mask, float(\"-inf\"))\n        attn = torch.softmax(scores, dim=-1)\n        y = attn @ v                                    # (B, h, L, dk)\n        y = y.transpose(1, 2).contiguous().view(B, L, D)   # merge heads\n        return self.out(y)\n\n# test\ntorch.manual_seed(0)\nmha = MultiHeadAttention(d_model=16, n_heads=4)\nx = torch.randn(2, 5, 16)\ncausal = torch.tril(torch.ones(5, 5, dtype=torch.bool))\ny = mha(x, causal)\nassert y.shape == (2, 5, 16)\nx2 = x.clone()\nx2[:, -1] += 1.0                      # change only the last token\ny2 = mha(x2, causal)\nassert torch.allclose(y[:, :-1], y2[:, :-1], atol=1e-6)   # earlier outputs unchanged"
+    },
+    {
+     "id": "mlconcepts-19-c",
+     "text": "Implement sinusoidal positional encoding.",
+     "url": "",
+     "level": "easy",
+     "hint": "Even columns sine, odd columns cosine, frequency 1 / 10000^(2i/d).",
+     "answer": "import numpy as np\n\ndef positional_encoding(max_len, d_model):\n    # PE[pos, 2i]   = sin(pos / 10000^(2i / d_model))\n    # PE[pos, 2i+1] = cos(pos / 10000^(2i / d_model))\n    pos = np.arange(max_len)[:, None]                 # (L, 1)\n    two_i = np.arange(0, d_model, 2)[None, :]         # (1, ceil(d/2)) values 0, 2, 4, ...\n    angle = pos / np.power(10000.0, two_i / d_model)  # (L, ceil(d/2))\n    pe = np.zeros((max_len, d_model))\n    pe[:, 0::2] = np.sin(angle)\n    pe[:, 1::2] = np.cos(angle[:, : d_model // 2])    # handles odd d_model\n    return pe\n\n# test\npe = positional_encoding(50, 16)\nassert pe.shape == (50, 16)\nassert np.allclose(pe[0, 0::2], 0.0) and np.allclose(pe[0, 1::2], 1.0)\nassert np.isclose(pe[3, 0], np.sin(3.0)) and np.isclose(pe[3, 1], np.cos(3.0))\nassert np.isclose(pe[7, 4], np.sin(7 / 10000 ** (4 / 16)))\nassert positional_encoding(10, 7).shape == (10, 7)"
+    },
+    {
+     "id": "mlconcepts-19-d",
+     "text": "Implement next-token sampling with temperature, top-k and top-p (nucleus).",
+     "url": "",
+     "level": "medium",
+     "hint": "Order: temperature, top-k filter, softmax, top-p filter on sorted probabilities, renormalise, sample.",
+     "answer": "import numpy as np\n\ndef sample_next(logits, temperature=1.0, top_k=None, top_p=None, rng=None):\n    # logits: (V,) for one position. Returns one token id.\n    rng = rng or np.random.default_rng()\n    z = np.asarray(logits, dtype=float)\n    if temperature == 0:\n        return int(np.argmax(z))               # greedy\n    z = z / temperature\n    if top_k is not None:\n        k = min(top_k, len(z))\n        kth = np.sort(z)[-k]                   # k-th largest logit\n        z = np.where(z < kth, -np.inf, z)\n    p = np.exp(z - z.max())\n    p = p / p.sum()\n    if top_p is not None:\n        order = np.argsort(-p)                 # high to low\n        cum = np.cumsum(p[order])\n        keep = (cum - p[order]) < top_p        # mass before this token is below top_p\n        keep_ids = order[keep]                 # always includes the top token\n        mask = np.zeros(len(p), dtype=bool)\n        mask[keep_ids] = True\n        p = np.where(mask, p, 0.0)\n        p = p / p.sum()\n    return int(rng.choice(len(p), p=p))\n\n# test\nrng = np.random.default_rng(0)\nlogits = np.log(np.array([0.5, 0.3, 0.15, 0.05]))\nassert sample_next(logits, temperature=0) == 0\ndraws = [sample_next(logits, top_k=2, rng=rng) for _ in range(500)]\nassert set(draws) == {0, 1}\ndraws = [sample_next(logits, top_p=0.75, rng=rng) for _ in range(500)]\nassert set(draws) == {0, 1}                    # 0.5 + 0.3 covers 0.75\ndraws = [sample_next(logits, top_p=0.9, rng=rng) for _ in range(2000)]\nassert set(draws) == {0, 1, 2}                 # needs the third token to reach 0.9"
+    },
+    {
+     "id": "mlconcepts-19-e",
+     "text": "Implement cosine-similarity top-k retrieval over a matrix of document embeddings.",
+     "url": "",
+     "level": "easy",
+     "hint": "Normalise both sides, one matrix-vector product, argpartition then sort only the top k.",
+     "answer": "import numpy as np\n\ndef top_k_cosine(query, docs, k=5):\n    # query: (d,), docs: (n, d). Returns (indices, similarities), best first.\n    q = query / (np.linalg.norm(query) + 1e-12)\n    D = docs / (np.linalg.norm(docs, axis=1, keepdims=True) + 1e-12)\n    sims = D @ q                                  # (n,)\n    k = min(k, len(sims))\n    idx = np.argpartition(-sims, k - 1)[:k]       # top k, unordered, O(n)\n    idx = idx[np.argsort(-sims[idx])]             # order just those k\n    return idx, sims[idx]\n\n# test\ndocs = np.array([[1.0, 0.0], [0.0, 1.0], [1.0, 1.0], [-1.0, 0.0], [10.0, 1.0]])\nidx, sims = top_k_cosine(np.array([2.0, 0.0]), docs, k=3)\nassert list(idx) == [0, 4, 2]\nassert np.isclose(sims[0], 1.0) and np.isclose(sims[2], 1 / np.sqrt(2))"
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  "Reciting a textbook definition and stopping. Interviewers want mechanism, a trade-off, and when it fails.",
+  "Talking for four minutes on one concept question. Answer in 60-90 seconds and let them steer the depth.",
+  "Listing every fix for overfitting without first checking for leakage or a bad split, and without giving an order.",
+  "Quoting accuracy on imbalanced data, or naming a metric without saying the baseline and the threshold.",
+  "Not being able to explain your own project one level deeper: why that model, what the metric was, what you would do differently. Claiming work you did not do (for example large-scale distributed training) falls apart on the second follow-up.",
+  "In ML coding: starting to type before agreeing on shapes, mask convention and label format.",
+  "In ML coding: softmax or log without the stability trick (subtract the max, use log-softmax, add epsilon), and wrong axis or missing keepdims in reductions.",
+  "In attention code: mask applied after softmax, forgetting to scale by sqrt(d_k), or view without transpose and contiguous when merging heads.",
+  "Never testing the code. A two-row example and a shape check catch most bugs and are part of the score.",
+  "Treating LLM questions as buzzword bingo: saying 'use RAG' or 'fine-tune it' without an evaluation set, metrics, and a way to tell if it worked."
+ ],
+ "sources": [
+  {
+   "title": "Exponent (now Aced): Top machine learning interview questions, with company attributions and 2026 changes",
+   "url": "https://www.aced.io/blog/top-machine-learning-interview-questions"
+  },
+  {
+   "title": "Prepfully: Snap Machine Learning Engineer interview guide (ML fundamentals round, about 60 minutes)",
+   "url": "https://prepfully.com/interview-guides/snap-machine-learning-engineer"
+  },
+  {
+   "title": "DEV Community: Snapchat Machine Learning Engineer interview guide 2026",
+   "url": "https://dev.to/feng_zhang_cedb4581bee881/snapchat-machine-learning-engineer-interview-guide-2026-22ej"
+  },
+  {
+   "title": "PracHub: Implement multi-head attention (reported Meta MLE onsite question, with follow-ups)",
+   "url": "https://prachub.com/interview-questions/implement-multi-head-attention-head-splitting-scaled-dot-product-and-masking"
+  },
+  {
+   "title": "PracHub: Implement a transformer block with SwiGLU (listed as a Google question)",
+   "url": "https://prachub.com/interview-questions/implement-a-transformer-block-with-swiglu"
+  },
+  {
+   "title": "Glassdoor: Google Machine Learning Engineer interview questions (candidate reports)",
+   "url": "https://www.glassdoor.co.uk/Interview/Google-Machine-Learning-Engineer-Interview-Questions-EI_IE9079.0,6_KO7,32.htm"
+  },
+  {
+   "title": "PracHub: OpenAI MLE interview experience, transformer bug hunt with KV cache",
+   "url": "https://prachub.com/interview-experiences/openai-machine-learning-engineer-interview-experience-transformer-bug-hunt-with-kv-cache-from-scratch-and-a-five-part-plant-infection-problem"
+  },
+  {
+   "title": "PracHub: Debug a transformer implementation and implement a KV cache for decoding",
+   "url": "https://prachub.com/interview-questions/debug-a-transformer-implementation-and-implement-a-kv-cache-for-decoding"
+  },
+  {
+   "title": "Blind: Recent ML interview loops at OpenAI, Anthropic, Databricks, Mercor (thread; seen in search results only, page is paywalled)",
+   "url": "https://www.teamblind.com/post/recent-ml-interview-loops-at-openai-anthropic-databricks-mercor-what-i-learned-xl3yizf4"
+  },
+  {
+   "title": "techinterview.org: What applied-AI engineer interviews test in 2026 (RAG, agents, evals)",
+   "url": "https://www.techinterview.org/post/3233476824/ai-engineer-interview-rag-agents-evals/"
+  },
+  {
+   "title": "Prepfully: Meta Machine Learning Engineer interview guide (AI-enabled coding round)",
+   "url": "https://prepfully.com/interview-guides/meta-machine-learning-engineer.md"
+  }
+ ]
+}

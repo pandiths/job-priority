@@ -12,3 +12,4 @@ __pycache__/
 
 # Extension secret, written by radar.py serve
 extension/config.js
+data/output_dir

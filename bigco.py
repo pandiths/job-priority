@@ -211,4 +211,47 @@ def lowes():
     return out
 
 
-BIGCO = {"Amazon": amazon, "Google": google, "Apple": apple, "Meta": meta, "Oracle": oracle, "JPMorgan Chase": jpmorgan, "Ford": ford, "Nokia": nokia, "SLB": slb, "Docusign": docusign, "Lowe's": lowes}
+def atlassian():
+    """Atlassian's careers page loads every opening from one public list (robots.txt allows it). One request."""
+    _pause()
+    out = []
+    for j in json.loads(get("https://www.atlassian.com/endpoint/careers/listings", timeout=60)):
+        us = [re.sub(r"\s+", " ", l.split(" - ")[0] if "Remote" not in l.split(" - ")[0] else l).strip() for l in j.get("locations") or [] if "United States" in l]
+        if not wanted_title(j.get("title")) or not us:
+            continue
+        text = clean("\n".join(j.get(k) or "" for k in ("overview", "responsibilities", "qualifications", "payRanges")))
+        url = (j.get("portalJobPost") or {}).get("portalUrl") or (j.get("applyUrl") or "").split("?")[0]
+        out.append(dict(company="Atlassian", title=j["title"], location="; ".join(dict.fromkeys(us))[:120], url=f"https://www.atlassian.com/company/careers/details/{j['id']}" if j.get("id") else url,
+                        posted=None, text=text, salary=_salary(clean(j.get("payRanges") or "")), ats=f"atlassian:{j.get('id')}"))
+    return out
+
+
+def _rippling(company, slug, details=25):
+    """Companies hiring through Rippling publish their board as a public list (api.rippling.com, robots.txt allows it).
+    The list has title and place; each wanted role's page is read once for its text and remembered."""
+    import sitemap_jobs
+    _pause()
+    rows = json.loads(get(f"https://api.rippling.com/platform/api/ats/v1/board/{slug}/jobs", timeout=40))
+    cache, fresh, out, read_now, now = sitemap_jobs._load(), {}, [], 0, time.time()
+    try:
+        for j in rows:
+            place = (j.get("workLocation") or {}).get("label") or ""
+            if not wanted_title(j.get("name")) or not is_us(place):
+                continue
+            url, row = j["url"], cache.get(j["url"])
+            if not (row and now - row["at"] < 86400 * sitemap_jobs.JOB_DAYS) and read_now < details:
+                _pause()
+                d = json.loads(get(f"https://api.rippling.com/platform/api/ats/v1/board/{slug}/jobs/{j['uuid']}", timeout=40))
+                desc = d.get("description")
+                text = clean("\n".join(str(v) for v in desc.values()) if isinstance(desc, dict) else str(desc or ""))
+                row = fresh[url] = dict(s="job", title=d.get("name") or j["name"], location=place, posted=str(d.get("createdOn") or "")[:10], text=text, at=now)
+                read_now += 1
+            row = row or {}
+            out.append(dict(company=company, title=(j.get("name") or "").strip(), location=place[:120], url=url, posted=row.get("posted") or None, text=row.get("text", ""), salary=None, ats=f"rippling:{j['uuid']}"))
+    finally:
+        if fresh:
+            sitemap_jobs._save(fresh)
+    return out
+
+
+BIGCO = {"Atlassian": atlassian, "Amazon": amazon, "Google": google, "Apple": apple, "Meta": meta, "Oracle": oracle, "JPMorgan Chase": jpmorgan, "Ford": ford, "Nokia": nokia, "SLB": slb, "Docusign": docusign, "Lowe's": lowes}

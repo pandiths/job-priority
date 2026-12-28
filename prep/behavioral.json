@@ -1,0 +1,829 @@
+{
+ "id": "behavioral",
+ "title": "Behavioral round",
+ "format": {
+  "what": "One interviewer asks you for real past situations (tell me about a time) and digs into each with follow-ups until they know exactly what you did, why, and what happened. At Amazon the behavioral questions are spread across every interview in the loop and tied to the Leadership Principles; at Google it is a Googleyness and Leadership interview; at Meta it is a dedicated behavioral interview. AI startups and forward-deployed roles use the same format but lean on ownership, customer work, and your view of AI. Expect 4 to 6 questions, each with several follow-ups.",
+  "length": "About 45 minutes as a dedicated round (Meta is reported as 5 minutes intro, 35 minutes of questions, 5 minutes for your questions). Amazon's official SDE II page describes four 55-minute interviews, each with two or three behavioral questions next to the technical part.",
+  "scored_on": [
+   "Real, specific examples with your own actions clearly separated from the team's",
+   "Ownership and results: you drove something to an outcome and can say how it was measured",
+   "Handling conflict and disagreement with evidence, without a villain",
+   "Working through ambiguity and making a decision with incomplete information",
+   "Self-awareness: mistakes owned, feedback taken, behaviour changed",
+   "Clear communication, and a story whose scope fits the level you are interviewing for"
+  ],
+  "changed_2026": [
+   "AI-use questions inside behavioral rounds: candidate reports describe one or two questions on how you use AI tools at work at Capital One, Spotify, Yahoo and AMD. These are crowd-sourced reports, not company statements.",
+   "OpenAI (Forward Deployed Engineer): the behavioral interview is reported as two halves, first motivation and your view of where AI is going and where it can go wrong, then conflict, ownership and cross-functional work.",
+   "Meta: reported in Sept 2025 as the only big company with company-wide anti-cheating rules for remote interviews (full screen share, no background filters, interviewers must flag suspected cheating). Meta also began AI-enabled coding rounds in Oct 2025, which pushes more weight onto judgment and communication.",
+   "Google: interviewers surveyed in 2025 expect more in-person rounds because of AI-assisted cheating, after the CEO's public remarks that year. Reported expectation, not a published policy; ask your recruiter which rounds are on site.",
+   "Amazon: the official SDE II guidance is unchanged (Leadership Principles, STAR, two or three behavioral questions per interview). One unofficial 2026 write-up claims every loop now has an AI-tool behavioral question; this is unverified, so prepare the answer but do not count on it."
+  ]
+ },
+ "framework": [
+  {
+   "step": "Situation (about 15 seconds)",
+   "minutes": 0.25,
+   "detail": "Two sentences. Where, what system, what was at stake. Include one number if you have one (for example 2 to 3 hours per release). No backstory. If the project is not on the resume in front of them, add one line of context."
+  },
+  {
+   "step": "Task (about 10 seconds)",
+   "minutes": 0.2,
+   "detail": "One sentence on what you personally had to achieve, and whether it was assigned or you chose it. This is where you state your ownership boundary."
+  },
+  {
+   "step": "Action (about 65 seconds)",
+   "minutes": 1.1,
+   "detail": "More than half the answer. Three or four steps, each starting with I. Include the decision point: the options you had and why you picked one. Name who did the other parts (my lead approved, a teammate built). This is what gets scored."
+  },
+  {
+   "step": "Result (about 20 seconds)",
+   "minutes": 0.35,
+   "detail": "The outcome with the number exactly as it is in your bank and how it was measured. If it was not measured, describe the change in words. Say what did not get solved."
+  },
+  {
+   "step": "Learned (about 10 seconds)",
+   "minutes": 0.15,
+   "detail": "One sentence on what you do differently now, ideally a habit you can prove (the blast-radius note, measure before optimising). Then stop talking. Total about 2 minutes."
+  },
+  {
+   "step": "Follow-up probing",
+   "minutes": 3,
+   "detail": "Answer the exact question first, in 3 to 5 short sentences. Stay in the same story; do not restart it. For 'what exactly did you do' give the boundary. For 'how do you know' give how it was measured or say it was not. If you do not remember a detail, say you would need to check rather than guess. If the interviewer finds a limitation, agree, explain why it mattered, and say what you would do now. Earning trust beats defending a sentence."
+  },
+  {
+   "step": "Tell me about yourself (90 seconds)",
+   "minutes": 1.5,
+   "detail": "Present, past, degree, why this role. About 30 seconds on current work with one proof, 30 seconds on the banking platform years with one proof, 15 seconds on the master's, 15 seconds on why this role. One thread through it: owning things end to end. End by offering to go deeper on any part."
+  },
+  {
+   "step": "Why this company (45 seconds)",
+   "minutes": 0.75,
+   "detail": "One specific, checked fact about their work or values. One of your stories that shows you already work that way. One thing you want to learn there. Never state something about the company you have not verified."
+  },
+  {
+   "step": "Hypothetical questions (30 to 45 seconds)",
+   "minutes": 0.75,
+   "detail": "Use the rubric from your bank: clarify out loud, root cause, options, pick and justify, success metric. Anchor to a real story only where the bank names one. If they ask whether it really happened to you, switch to the real story."
+  },
+  {
+   "step": "Your questions for them",
+   "minutes": 5,
+   "detail": "Ask two or three. Make them about how the team works, not about perks. Listen to the answer and ask one follow-up. Keep logistics questions (visa, start date) for the recruiter."
+  }
+ ],
+ "cheats": [
+  {
+   "title": "Story map",
+   "body": "Story 1, CI/CD Pipeline Automation (Cognizant). Proves: saw a problem outside your job and carried it to team adoption. Themes: ownership beyond role, influence without authority, initiative, simplify.\nStory 2, Redis + GraphQL Latency Optimization (Cognizant). Proves: you measure before optimising; your own first guess was wrong. Themes: dive deep, technical challenge, customer impact.\nStory 3, Production Incident: Stale Cached Net-Worth Values (Cognizant). Proves: correctness over speed under pressure, evidence over the familiar theory. Themes: incident, decision with incomplete info, senior disagreement (closest), customer trust.\nStory 4, Failure: The Config Change I Didn't Test (Cognizant). Proves: you report your own mistake early and change your process. Themes: failure, bad news to manager, hard feedback, practice others adopted.\nStory 5, RL-Based CPU Scheduling (USC, team of four). Proves: learn fast, clear ownership boundary, honest about weak results. Themes: learning, project deep dive, technical decision you got wrong.\nStory 6, Face Mask Detection and Social Distance Detection (prototype). Proves: you can tell a working demo from a trustworthy measurement. Themes: high standards, changed your mind, evaluation rigor.\nStory 7, Supply Chain Institute Website and Annual Research Summit (USC). Proves: end-to-end ownership with non-technical stakeholders and a fixed date. Themes: ambiguity, deadline, prioritisation, saying no, stakeholders.\nStory 8, Have Backbone; Disagree and Commit: SonarQube Quality Gates (Cognizant). Proves: hold the principle, flex the implementation. Themes: conflict, pushing back, influence.\nStory 9, GenAI Content Intelligence and Generation Pipeline (Airlift, current). Proves: you build the system around the model and state its limits. Themes: technical challenge, defining the problem, AI judgment.\nStory 10, Valuing Feedback: the Simi feedback loop (Airlift). Proves: you turn a non-engineer's critique into system rules. Themes: feedback, non-technical stakeholder, AI failure, proudest work.\nStory 11, Helping Others Grow: the USC website handover to Jaya. Proves: you make yourself optional. Themes: mentoring, team better, handover, stepping back.\nStory 12, The Struggling Teammate: helping Mayur with a flaky integration test (Cognizant). Proves: help without taking over. Themes: blocked teammate, noticing, closest for difficult-teammate questions.\nNo STAR story, resume level only: BirdieBoard, Climatico, the internship, Docker/Kubernetes work, design reviews. Do not use these for behavioral answers."
+  },
+  {
+   "title": "Amazon Leadership Principles to my stories",
+   "body": "Customer Obsession: Story 2 (client complaints, profiled, fixed). Backup Story 7.\nOwnership: Story 1. Backup Story 7.\nInvent and Simplify: Story 1. Backup Story 9.\nAre Right, A Lot: Story 2 (changed your own hypothesis on evidence). Backup Story 9 (directional eval, cheap decision).\nLearn and Be Curious: Story 5. Backup Story 10.\nHire and Develop the Best: Story 11. Backup Story 12. You have not hired or managed anyone; say so.\nInsist on the Highest Standards: Story 6. Backup Story 8 and Story 4.\nThink Big: GAP: no story in the bank for this. Closest: Story 9 because you chose content automation yourself under a broad growth goal, but there is no measured business result.\nBias for Action: Story 3 (cache flush within about the first hour). Backup Story 4 (raised it at 70 to 80 percent confidence).\nFrugality: GAP: no story in the bank for this. Closest: Story 7 because you kept AWS simple at roughly 20 to 40 dollars a month and did not build a registration system.\nEarn Trust: Story 4. Backup Story 3 (transparent client communication) and Story 10.\nDive Deep: Story 3. Backup Story 2.\nHave Backbone; Disagree and Commit: Story 8.\nDeliver Results: Story 7. Backup Story 1.\nStrive to be Earth's Best Employer: GAP: no story in the bank for this. Closest: Story 12 because you protected a peer from blame and kept his ownership.\nSuccess and Scale Bring Broad Responsibility: GAP: no story in the bank for this. Closest: Story 9 because you kept automatic publishing outside the system and treat regulatory content with extra human review."
+  },
+  {
+   "title": "Meta signals to my stories",
+   "body": "Third-party guides list slightly different sets (one former-interviewer write-up lists eight). These five cover them.\nResolving conflict: Story 8. Show that you listened, used real examples, and changed part of your own design. Backup Story 3 for a senior person's theory.\nGrowing continuously: Story 10 (feedback to rules) and Story 4 (mistake to habit).\nEmbracing ambiguity: Story 7 (no spec, fixed date) and Story 9 (no defined project). Reported as the most explored area.\nDriving results: Story 1 (adoption) and Story 3 (restored correctness within hours, same-day fix).\nCommunicating effectively: Story 7 (not for the initial launch) and Story 10 (asked for her decision process). Also judged by how clearly you tell every story.\nScope note: mid-level stories should affect your team, not just your own task. Stories 1, 3, 4 and 8 all changed how the team worked.\nMotivation and empathy are also probed: use quick answer 14 (what motivates you) and Story 12 (no blame for the peer)."
+  },
+  {
+   "title": "Google Googleyness to my stories",
+   "body": "Comfort with ambiguity: Story 7, Story 9.\nIntellectual humility: Story 2 (my own guess was wrong), Story 5 and Story 6 (I state the limits of my results), Story 10 (learned from a non-engineer).\nConscientiousness and doing the right thing: Story 4 (reported my own change), Story 3 (correctness first, transparent with the client).\nCollaboration and helping the team win: Story 12, Story 11.\nEmergent leadership (step in when needed, step back after): Story 1 (stepped in), Story 11 (stepped back), Story 8 (led adoption without a title).\nBias to action with evidence: Story 3.\nYour own one-line definition (quick answer 21): progress in ambiguity, honesty about what you do not know, helping the team win rather than being the hero.\nHypotheticals are common in this round: use clarify, root cause, options, pick and justify, success metric, with the anchors in your situational frameworks."
+  },
+  {
+   "title": "Numbers I can say",
+   "body": "Story 1: release effort from 2 to 3 hours to roughly 30 to 40 minutes, about 5 to 10 minutes of it active work. Roughly 15 to 20 percent of sprint capacity. About 4 to 5 flaky tests stabilised in about two days. Coverage baseline roughly 75 percent. Do not say 40 percent or 75 percent reduction.\nStory 2: about 35 percent faster, from roughly 3 to 4 seconds to around 2 to 2.5 seconds. Reference-data cache hit rate roughly 80 percent plus. TTLs roughly 15 to 30 minutes for reference data, around 5 minutes for aggregates. Took roughly 2 to 3 weeks.\nStory 3: bad deployment live about two days. Narrowed to caching in about the first hour. Fix deployed the same day. Flush slowdown lasted minutes.\nStory 4: about 4 months into the job. Pool size 20 to 50, 3 instances, ceiling 60 to 150 against about 120. Told lead in roughly 10 to 15 minutes at 70 to 80 percent confidence. Rollback roughly 10 to 15 minutes. Impact about 30 to 45 minutes, roughly 5 to 10 percent of requests on that path at worst. Roughly 4 to 6 engineer-hours.\nStory 5: team of four, about 10 weeks. DQN: two hidden layers of 128, replay buffer 5,000, batch 64, gamma 0.99, learning rate 0.001, five episodes. DQN throughput 0.19. Always attach: five episodes, not converged.\nStory 6: about 2.3 FPS. 95 percent is the mask classifier on a held-out split with synthetic masked faces.\nStory 7: 300 plus attendees. Roughly three months at 15 to 20 hours a week. About five stakeholders, about 20 profiles. AWS roughly 20 to 40 dollars a month. Page load about two seconds. Reusable card: about four hours first time, one to two hours to adapt.\nStory 8: thresholds were adjusted. The bank gives 80 to about 72 percent in one place and a roughly 75 percent baseline in another. Confirm before quoting.\nStory 9: about 30 hand-labelled items, Sonnet 69 percent versus Haiku 62 percent agreement, directional only.\nStory 10: three screening questions. No other numbers exist.\nStory 11: about one month of overlap.\nFact bank, current job (no STAR story written yet): agentic lead-management system shipped with 4 agents; about 990 leads graded (17/273/693) for about 5 dollars total; tests grew from 395 to 476. Matching prototype: 658 companies to 163 prospects; 572 companies scraped in 2.5 hours with 0 errors to 164 traders; 77 verified emails; 231-person call list. Cookie consent and privacy policy shipped with 2,798 tests."
+  },
+  {
+   "title": "Never claim",
+   "body": "Twilio or call automation as built. It was design only.\nA Postgres prospect store. Apify or Hunter lead pipelines.\nA measured hallucination rate, hours saved, or acceptance rate.\nThe 30-item eval as a benchmark. 69 vs 62 percent is directional only.\nXGBoost or Whisper as built. They were roadmap.\nTerraform, Lambda or Azure as hands-on.\nA clustering technique for the pipeline. Embeddings versus keywords is unverified.\nLLM fine-tuning.\nThe WhatsApp agent as built. Only the Meta setup and a demo exist.\nThe Go engagement ledger as merged. The PR is open and in review.\nThe Apollo to Panjiva matching as production. It is a prototype.\nAtmavaan SEO PRs as merged.\nOther people's work: the airliftusa SEO growth, the chat-service, the ai-backend.\nFace mask project as real-time or used on campus. Prototype, about 2.3 FPS, no external user, pretrained YOLOv3.\nDeep SORT or homography as implemented. Investigated and designed only.\n95 percent as system or real-world accuracy.\nThat DQN converged, or that you built PPO, MAPPO, QMIX or the environment.\nCI/CD as a 40 percent or 75 percent reduction. Give the times.\nThat the blast-radius practice prevented an outage.\nThat you led client communication or approved the cache flush in the incident. Your lead did.\nLoad testing, analytics, a WCAG audit or self-service editing for the USC sites.\nDetails the bank marks as not remembered: session counts with the successor, who typed the flaky-test fix, any later outcome for the peer.\nAn Airlift knowledge-transfer session or runbook. None is documented.\nStories for BirdieBoard or Climatico. Resume level only."
+  },
+  {
+   "title": "Questions to ask them",
+   "body": "From your bank:\nWhat does ambiguity actually look like on your team? Where do requirements come from?\nHow do engineers here get feedback outside of performance cycles?\nWhat separates the engineers who ramp fast from those who struggle?\nGood additions:\nWhat does a production incident look like here, and what happens in the review afterwards?\nHow does the team decide what not to build?\nHow are engineers here using AI tools day to day, and where has the team decided not to?\nFor forward-deployed roles: how much of the week is with customers, and who decides what goes back into the product?\nFor ML roles: how do you evaluate a model or prompt change before it ships?\nTo the hiring manager: what would make you say after six months that this hire went well?\nKeep for the recruiter, not the interviewer: sponsorship process, start date, location."
+  }
+ ],
+ "units": [
+  {
+   "id": "behavioral-01",
+   "title": "Tell me about yourself and why this role",
+   "minutes": 12,
+   "learn": "What they test: can you summarise yourself in 90 seconds, in order, with a clear thread, and does that thread point at this job.\nShape: present (current GenAI work) -> past (banking backend) -> degree -> why this role. One proof point per stage, no more.\nYour thread from the bank (quick answer 1): you like owning things end to end: building, breaking, fixing and handing over.\nThree bodies of work are not printed on one resume version (RL scheduler, USC websites, Airlift pipeline). Introduce each with one line of context.\nTrap: reciting the resume line by line, or running past 2 minutes.\nTrap: inflating the current job. Only shipped things are shipped. Say what is a prototype or in review.\nStop at the end and hand back: ask which part they want to go deeper on.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "behavioral-01-a",
+     "text": "Tell me about yourself.",
+     "url": "",
+     "level": "easy",
+     "hint": "Land the thread: I own things end to end. Stop at 90 seconds.",
+     "answer": "Source: General quick answer 1, plus fact bank for current work.\nPresent: Machine Learning Engineer since Jul 2026 at a freight-forwarding company. Built a GenAI content pipeline on GCP using Claude (Story 9). An agentic lead-management system is shipped (fact bank).\nPast: Software engineer at Cognizant, Sept 2021 to May 2024, Java and Spring Boot services on a banking client's portfolio platform. Pick ONE proof: the stale-cache production incident (Story 3) or the CI/CD pipeline (Story 1).\nDegree: MS in Computer Science, USC, Jun 2024 to May 2026. Built the Supply Chain Institute and summit websites alongside it (Story 7).\nThread: owning things end to end: build, break, fix, hand over.\nClose: one sentence on why this role, then stop.\nDo not say: Twilio call automation, a Postgres prospect store, Apify or Hunter pipelines, hours saved, or any hallucination rate. Do not quote 40 percent or 75 percent for the CI/CD pipeline; give the before and after times if asked."
+    },
+    {
+     "id": "behavioral-01-b",
+     "text": "Walk me through your resume.",
+     "url": "",
+     "level": "easy",
+     "hint": "Chronological, one proof per stage, name the reason for each move.",
+     "answer": "Source: resume context plus quick answers 1 and 27.\nIntern at Cognizant, Jan to Jun 2021: REST APIs in Java and Spring Boot. Resume-level only, no story behind it.\nFull time at Cognizant, Sept 2021 to May 2024: banking portfolio platform. Stories 1 to 4, 8 and 12 live here.\nWhy the master's (quick answer 27): three years taught you how to build; you wanted the theory underneath and problems like reinforcement learning (Story 5).\nUSC MS, Jun 2024 to May 2026: Story 5 (RL scheduler, team of four) and Stories 7 and 11 (Institute websites, handover).\nNow: GenAI pipeline and agentic lead system (Stories 9 and 10, fact bank).\nDo not say: details for the intern 25 percent sprint figure, the Docker/Kubernetes work, the design reviews, BirdieBoard or Climatico beyond resume level. The bank has no story for them. Say you would need to check specifics."
+    },
+    {
+     "id": "behavioral-01-c",
+     "text": "Why this role? (SWE II / MLE / AI Engineer / Forward Deployed Engineer)",
+     "url": "",
+     "level": "medium",
+     "hint": "Tie one real story to the core of the role. Do not invent experience you lack.",
+     "answer": "Backend SWE: lead with Stories 2, 3 and 4. Correctness-critical financial systems, caching, incidents.\nMLE / AI Engineer: lead with Story 9. The system around the model: grounding, provenance, critique stage, a small directional eval, human approval.\nForward Deployed: lead with Story 10 (turning a non-technical expert's judgment into system behaviour) and Story 7 (requirements from faculty who were not engineers).\nWhat you want next (quick answers 3 and 5): depth, senior engineers to learn from, systems at scale, critical review of your work.\nGAP for FDE: no story in the bank where you personally worked with an external paying customer. Closest: Story 10 because the reviewer was a non-technical domain expert, and Story 7 because the stakeholders were faculty and staff.\nDo not say: LLM fine-tuning, RAG with embeddings as built (clustering technique is unverified), or XGBoost and Whisper as built."
+    },
+    {
+     "id": "behavioral-01-d",
+     "text": "What are your greatest strength and your biggest weakness?",
+     "url": "",
+     "level": "medium",
+     "hint": "Strength with evidence from two stories; weakness that is real and already being fixed.",
+     "answer": "Source: quick answers 9 and 10.\nStrength: debugging by measurement, not assumption. Evidence: Story 2 (your own indexing guess was wrong; profiling found over-fetching and repeated database calls) and Story 3 (team suspected the upstream feed; you compared raw data and found stale cache).\nWeakness: under pressure you used to overstate results, rounding a noticeable improvement into a bigger number than you could defend.\nWhat you do now: prepare the honest figure with its source in advance, and say directional when that is what it is. Example: the 69 vs 62 percent model comparison on about 30 items.\nDo not say: a fake weakness (perfectionism, working too hard)."
+    },
+    {
+     "id": "behavioral-01-e",
+     "text": "Which project are you most proud of, and why?",
+     "url": "",
+     "level": "medium",
+     "hint": "Proud of the outcome for a person, not of the complexity.",
+     "answer": "Source: quick answer 29 and Story 10. The bank says do not default to BirdieBoard or Climatico.\nS: GenAI content pipeline; a non-technical domain reviewer checked every draft.\nT: get to drafts she would publish without rewriting.\nA: turned her three screening questions into an upstream screening step; added a market-intelligence tier, an investigate state and a verification-first rule.\nR: her feedback moved from corrections to endorsement; her judgment is now partly explicit in the system.\nL: every critique was a rule the system was missing, not a draft to patch.\nDo not say: hours saved, review-time reduction, engagement or lead numbers. None were measured."
+    }
+   ]
+  },
+  {
+   "id": "behavioral-02",
+   "title": "Biggest technical challenge and project deep dive",
+   "minutes": 12,
+   "learn": "What they test: depth, your exact contribution, the trade-offs you weighed, and whether your numbers survive three follow-ups.\nThink in the order the bank gives for deep dives: what I personally built, what evidence I collected, what the limits were, what I learned, what I would change.\nStart with a short high-level answer. Go into internals only when asked.\nVolunteer the boundary of your ownership early. It earns trust and stops a bar raiser from finding it for you.\nTrap: saying we for everything. Trap: defending a resume line that is wider than the work.\nTrap: quoting a number without knowing how it was measured.\nIf you do not remember a detail, say you would check the implementation. Never guess a value.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "behavioral-02-a",
+     "text": "Tell me about the most technically challenging project you have worked on.",
+     "url": "",
+     "level": "medium",
+     "hint": "The hard part was trust and traceability, not calling the model.",
+     "answer": "Use: Story 9, GenAI Content Intelligence and Generation Pipeline.\nS: content research and drafting was manual across many sources (X, RSS, Google News, regulatory, competitor content). Fluent text was easy; text you can trust and trace was hard.\nT: build a repeatable pipeline, not a prompt, without letting unsupported content publish itself.\nA: collect and normalise; filter stale items and group related stories; ground generation in the full article where available and keep provenance (full article or snippet); require figures to trace to the source; separate critique stage; compared Sonnet and Haiku on a small hand-labelled set; drafts enter the CRM as in-progress, a human decides.\nR: end-to-end Python pipeline running on a schedule on GCP (Cloud Run, Cloud Scheduler, Cloud Build, Secret Manager, GCS) with a human approval step.\nL: a useful GenAI application is mostly the system around the model.\nDo not say: a hallucination rate, hours saved, acceptance rate, or that grounding is enforced by a validator (there is no number-by-number validator). The eval is about 30 items; 69 vs 62 percent is directional only, about two examples of difference. Do not name the clustering technique; say you would check the implementation."
+    },
+    {
+     "id": "behavioral-02-b",
+     "text": "Tell me about a time you had to dig deep to find the root cause of a problem.",
+     "url": "",
+     "level": "medium",
+     "hint": "Your first guess was wrong and you measured before optimising.",
+     "answer": "Use: Story 2, Redis + GraphQL Latency Optimization.\nS: the analytics dashboard was slow at peak market hours; typical responses around 3 to 4 seconds. You first suspected missing database indexes.\nT: find the real bottleneck and improve response time.\nA: profiled the request path (application timing, query logs and execution plans). Found large portfolio objects with unused fields, N+1 style repeated calls, and static reference data fetched again and again. Added Redis: TTL for reference data and aggregates, event-based invalidation for freshness-sensitive portfolio data, database stays the source of truth. Introduced GraphQL for the dashboard only, alongside REST.\nR: about 35 percent faster, from roughly 3 to 4 seconds to around 2 to 2.5 seconds. Reference-data cache hit rate roughly 80 percent plus after warm-up. Peak slowdowns and client complaints stopped. Took roughly 2 to 3 weeks.\nL: measure before optimising. Today you would set P50/P95/P99 baselines first and roll Redis and GraphQL out separately.\nDo not say: P95 or P99 figures (no baselines were captured), that GraphQL replaced the REST APIs, or how much each change contributed on its own."
+    },
+    {
+     "id": "behavioral-02-c",
+     "text": "Walk me through a project where you personally implemented the core piece. What exactly was yours?",
+     "url": "",
+     "level": "medium",
+     "hint": "DQN was mine; the rest was the team's. Say it in the first sentence.",
+     "answer": "Use: Story 5, RL-Based CPU Scheduling (graduate OS course, team of four, about 10 weeks). Introduce it as a graduate OS project; it is not on one resume version.\nS: fixed schedulers (FCFS, SJF, Round Robin, Priority) each have weaknesses; you suggested exploring reinforcement learning.\nT: compare traditional schedulers with RL in simulated single-core and multi-core environments. Your implementation ownership was DQN.\nA: wrote DQN by hand in PyTorch: Q-network and target network (two hidden layers of 128), replay buffer of 5,000, batch 64, epsilon-greedy, Bellman target with gamma 0.99, MSE loss. Also ran experiments and analysed results.\nR: no single winner. DQN had the highest reported throughput (0.19); MAPPO the lowest waiting time; QMIX the lowest turnaround.\nL: the reward you define is what the agent optimises; a running implementation is not a learned policy.\nDo not say: that DQN converged (it trained for five episodes and epsilon decayed once per episode), that you built PPO, MAPPO, QMIX or the whole environment, that RL beat traditional scheduling, or that the agent acted randomly at evaluation (evaluation was greedy). Workloads were synthetic and runs were limited."
+    },
+    {
+     "id": "behavioral-02-d",
+     "text": "Tell me about a time a system worked technically but you decided it was not good enough to trust.",
+     "url": "",
+     "level": "hard",
+     "hint": "Producing output is not the same as measuring the real-world quantity.",
+     "answer": "Use: Story 6, Face Mask Detection and Social Distance Detection.\nS: prototype that drew boxes and flagged people who looked too close. It looked like success.\nT: decide whether the output really represented physical distance.\nA: built YOLOv3 person detection with confidence filtering, NMS, centroids and pairwise pixel distance. Looked into Deep SORT for identity across frames. Then saw the deeper problem: pixel distance is not physical distance because of camera perspective. Concluded geometry (calibration or homography, ground-contact points) comes before tracking.\nR: frame-level detection and warnings worked; you deliberately did not call it an accurate distance measure.\nL: model accuracy is not pipeline reliability is not real-world measurement validity.\nDo not say: real-time (it ran at about 2.3 FPS), used on campus or by any external user (prototype only), that you implemented Deep SORT or homography (investigated and designed only), that you built YOLOv3 (pretrained weights), or 95 percent for the whole system. The 95 percent is the mask classifier on a held-out split that included synthetic masked faces."
+    },
+    {
+     "id": "behavioral-02-e",
+     "text": "What would you do differently if you rebuilt that project today?",
+     "url": "",
+     "level": "medium",
+     "hint": "Name one concrete change and the reason, not a list of ten.",
+     "answer": "Pick the story you just told and give its documented hindsight:\nStory 9: build a larger, cleaner eval set with class balance and per-class precision and recall; add a deterministic check that numbers in a draft match the source; measure acceptance rate and editing time.\nStory 2: capture latency, query-count and cache-hit baselines first; roll Redis and GraphQL out separately.\nStory 3: automated reconciliation between aggregates and underlying holdings so the client is never the monitor; centralise invalidation.\nStory 5: train far longer, decay epsilon per step, multiple seeds, re-check the metric code.\nStory 7: Next.js with a headless CMS so staff can edit content; CI/CD and analytics from day one.\nDo not say: that any of these improvements were built. They are what you would do."
+    }
+   ]
+  },
+  {
+   "id": "behavioral-03",
+   "title": "A failure or mistake and what you learned",
+   "minutes": 12,
+   "learn": "What they test: do you own it without excuses, can you separate the technical cause from the judgment error, and did your behaviour actually change.\nPick a real failure with real impact. Yours is Story 4 and it is strong because you reported yourself.\nSpend little time on the situation and most on what you did and what changed afterwards.\nTrap: a fake failure, or blaming the reviewer or the process. Mention they could have caught it, then say it does not dilute your accountability.\nTrap: overclaiming the lesson's payoff. The bank says do not claim the new practice prevented an outage.\nHave a second, different failure ready because bar raisers ask for another one.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "behavioral-03-a",
+     "text": "Tell me about a time you failed or made a mistake at work.",
+     "url": "",
+     "level": "medium",
+     "hint": "You raised your own change as the likely cause before you had proof.",
+     "answer": "Use: Story 4, Failure: The Config Change I Didn't Test.\nS: about 4 months into the full-time role, on a performance task, you raised the HikariCP pool size from 20 to 50 per instance. You saw it as low-risk tuning and tested lightly.\nT: after deployment, a subset of requests failed intermittently at peak. Find out if it was your change and restore stability.\nA: timing and logs pointed at connection pressure. Within roughly 10 to 15 minutes, at about 70 to 80 percent confidence, you told your lead it was probably your change and recommended rolling back to 20 rather than experimenting in production.\nR: rollback took roughly 10 to 15 minutes and failures stopped. Impact lasted about 30 to 45 minutes; at worst roughly 5 to 10 percent of requests on that path failed.\nL: 3 instances times 50 is 150 against a practical database budget of around 120. Risk is about system impact, not lines changed. You started adding a short blast-radius section to higher-risk changes; teammates adopted similar notes.\nDo not say: that the blast-radius practice prevented a later outage. The bank only supports that a later config change got more scrutiny. Do not say you took production down; it was intermittent failures on one path."
+    },
+    {
+     "id": "behavioral-03-b",
+     "text": "Tell me about a time you had to tell your manager bad news.",
+     "url": "",
+     "level": "medium",
+     "hint": "One uncomfortable conversation is cheaper than hours of misdirected debugging.",
+     "answer": "Use: Story 4, the 'raising it before I had proof' beat.\nS: intermittent production failures at peak; the team was looking at several possible causes.\nT: you suspected your own pool change but were not certain.\nA: said it straight: I think my connection-pool change may be contributing; timing and symptoms line up; I recommend rolling it back first and verifying. Supplied the technical cause and remediation details; the lead handled client-facing communication.\nR: lead agreed stability mattered more than blame; rollback confirmed the cause.\nL: hiding a credible hypothesis extends customer impact and wastes the team's time.\nDo not say: that you handled the client communication yourself."
+    },
+    {
+     "id": "behavioral-03-c",
+     "text": "Tell me about a technical decision you got wrong.",
+     "url": "",
+     "level": "medium",
+     "hint": "A running model is not a model that learned.",
+     "answer": "Use: Story 5 (your DQN training setup). Second option: Story 6 (trusting pixel distance).\nS: you implemented DQN by hand for the scheduling project.\nT: train it and compare with the other algorithms.\nA (the mistake): trained for only five episodes and decayed epsilon once per episode, so exploration stayed very high for most of training.\nR: you would not claim it converged; you reported the result with that caveat.\nL: validate convergence. Next time: many more steps, per-step epsilon decay, reward and loss curves, multiple seeds, confidence intervals.\nDo not say: that the agent was random during evaluation (evaluation was greedy), or that the DQN numbers prove anything about RL versus traditional schedulers."
+    },
+    {
+     "id": "behavioral-03-d",
+     "text": "Tell me about a time you missed an expectation or dropped the ball with a colleague.",
+     "url": "",
+     "level": "medium",
+     "hint": "Human-in-the-loop needs an operating contract, not just correct output.",
+     "answer": "Use: Story 10 follow-up, 'Did the feedback loop ever break down?'\nS: the domain reviewer expected weekly drafts from the pipeline.\nT: you had not explicitly confirmed the cadence with her.\nA (the miss): drafts did not arrive when she expected; she had to follow up to ask if the schedule was still running. You owned it: you had focused on the technical pipeline and not on the human contract.\nR: once deployed in the cloud you set a scheduled Thursday run and told her you would move it if another day fitted her review cycle.\nL: make delivery timing explicit instead of assumed.\nGAP: no story in the bank for a missed project deadline. Closest: this one because a delivery expectation was missed and you fixed the process."
+    },
+    {
+     "id": "behavioral-03-e",
+     "text": "What is the most useful critical feedback you have received?",
+     "url": "",
+     "level": "easy",
+     "hint": "It stung and it was right.",
+     "answer": "Use: Story 4 through quick answer 43.\nThe feedback: your change hit production because you decided it was low-risk.\nWhat it rebuilt: capacity reasoning, blast radius, rollback plan, every time a change touches shared resources.\nProof it stuck: the blast-radius note on your own changes (touches, risk, what to validate, how to roll back), later picked up by teammates.\nRule you use now: does this change alter resource consumption, concurrency, failure behaviour or downstream pressure? If yes, test those.\nDo not say: every config change needs load testing. Your lesson is testing proportional to blast radius."
+    }
+   ]
+  },
+  {
+   "id": "behavioral-04",
+   "title": "Conflict or disagreement with a teammate or manager",
+   "minutes": 12,
+   "learn": "What they test: do you listen first, argue with evidence, keep the relationship, and commit once a decision is made.\nMeta calls this resolving conflict. Amazon calls it Have Backbone; Disagree and Commit.\nYour main story is Story 8. Its shape: I disagreed with removing the gates, I showed real examples, I also changed my implementation because they had a point.\nSay what the other side was right about. That is the senior signal.\nTrap: a villain. The bank is explicit: no villain framing for any colleague.\nTrap: inventing drama. The bank says the RL project had no major conflict and the reviewer relationship had no tension. Do not create one.\nFor hypotheticals (what would you do if), use the bank's rubric: clarify, root cause, options, pick and justify, success metric.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "behavioral-04-a",
+     "text": "Tell me about a time you disagreed with a teammate. How did you resolve it?",
+     "url": "",
+     "level": "medium",
+     "hint": "Hold the principle, flex the implementation.",
+     "answer": "Use: Story 8, Have Backbone; Disagree and Commit: SonarQube Quality Gates.\nS: you had added SonarQube quality gates to the new CI/CD pipeline. Some developers were frustrated at blocked pull requests; a few wanted the gates removed or made much weaker.\nT: get real adoption without giving up automatic quality enforcement.\nA: listened first and reviewed what was actually blocking pull requests. Still disagreed with removal: the pipeline's purpose was faster and more reliable. Brought real examples the gates had already caught and explained the cost of finding them later. Accepted their valid point: not every rule deserves the same severity. Adjusted thresholds that created low-value blockers and focused gates on new code, keeping the important quality and coverage checks.\nR: the team grew comfortable; the pipeline became the standard workflow; gates came to be seen as a safety net.\nL: backbone is not refusing to compromise; protect the principle, be flexible on the implementation.\nDo not say: exact threshold numbers unless you have confirmed them. One part of the bank says 80 to about 72 percent, another says the baseline was roughly 75 percent coverage."
+    },
+    {
+     "id": "behavioral-04-b",
+     "text": "Tell me about a time you disagreed with your manager or a more senior person.",
+     "url": "",
+     "level": "hard",
+     "hint": "You did not argue; you pulled the data and proposed a fast test.",
+     "answer": "GAP: no story in the bank for a sustained disagreement with a manager. Closest: Story 3 because the team, including your lead, first believed the upstream feed was at fault (quick answer 38, situational 3).\nS: client escalated wrong net-worth values; the familiar theory was the upstream feed.\nT: find the cause quickly without blaming another system on a guess.\nA: compared raw upstream data with what your service returned for affected and unaffected portfolios. Upstream was correct; the cached aggregate was stale. Proposed flushing the affected cache region and explained the load trade-off to your lead.\nR: lead approved the flush through normal production controls; correct values restored shortly after.\nL: bring evidence, not deference.\nDo not say: that your lead was wrong in a personal sense, or that you overrode anyone. The upstream theory was reasonable; your lead approved the flush and coordinated the response."
+    },
+    {
+     "id": "behavioral-04-c",
+     "text": "Tell me about a time you worked with a difficult teammate, or one who was not pulling their weight.",
+     "url": "",
+     "level": "hard",
+     "hint": "Be honest: this was a blocked peer, not an underperformer.",
+     "answer": "GAP: no story in the bank about a true underperformer or a difficult person. Closest: Story 12 because a peer was stuck and you helped without taking over.\nS: a peer was blocked by an intermittently failing integration test; it came up again at a second stand-up.\nT: not your feature, but you had context from the Jenkins pipeline work. Help him get unstuck and keep his ownership.\nA: asked him to walk you through what he had tried. Compared passing and failing Jenkins runs. Split the problem three ways: feature logic, test behaviour, test data. Found fixed timing assumptions and shared test data. Replaced fixed waits with condition-based waits and improved setup and cleanup. Explained your reasoning as you went.\nR: test stabilised across repeated runs; he moved forward; the test was fixed, not disabled; the cause was framed as test reliability, not his feature.\nL: helping does not mean taking the keyboard. You would check in slightly earlier next time.\nThen answer the hypothetical part with situational framework 1: private conversation, find out if stuck or disengaged, help or rescope, raise delivery risk with the lead only if nothing changes.\nDo not say: that he was lazy or weak, that you fixed it alone, that he later fixed another flaky test, or that his confidence changed. The bank has no evidence for those."
+    },
+    {
+     "id": "behavioral-04-d",
+     "text": "How would you handle a stalemate with a peer on a technical approach?",
+     "url": "",
+     "level": "medium",
+     "hint": "Make it concrete, find the cheapest experiment, then commit.",
+     "answer": "Use: situational framework 4, anchored to Story 8.\nClarify: are we optimising for different things?\nWrite both options down with trade-offs. Often that resolves it.\nIf not: propose the cheapest experiment that gives evidence, or agree the decision criteria first.\nStill stuck: escalate together to the tech lead as a shared question, not a complaint.\nAnchor: with the quality gates you held the principle and moved the threshold so people could work.\nSuccess: a decision is made and whoever lost commits fully, including you."
+    }
+   ]
+  },
+  {
+   "id": "behavioral-05",
+   "title": "Ownership beyond your role",
+   "minutes": 12,
+   "learn": "What they test: do you see a problem nobody assigned and carry it to adoption, not just to a demo.\nAmazon Ownership, Meta proactivity, Google emergent leadership (step in when needed, step back after) all ask this.\nYour best story is Story 1: not your assigned work, you proposed it, got buy-in, kept your feature commitments.\nAlways include how you got permission and what it cost (roughly 15 to 20 percent of sprint capacity).\nFinish on adoption: it became the team's standard process, not your personal setup.\nTrap: hero framing. Ownership includes handing it over (Story 11) and helping others own (Story 12).\nTrap: the percentage. The resume says 40 percent and the story implies about 75 percent. Say neither; give the before and after times.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "behavioral-05-a",
+     "text": "Tell me about a time you took on something outside your responsibilities.",
+     "url": "",
+     "level": "medium",
+     "hint": "Nobody asked; you proposed, built, and made the team trust it.",
+     "answer": "Use: Story 1, CI/CD Pipeline Automation.\nS: releases were manual from a runbook; each took 2 to 3 hours of hands-on work, so the team released about once per sprint. A missed config step once cost an evening to diagnose and roll back.\nT: not your assigned work. You proposed automating the team's existing process and got your lead's approval to spend roughly 15 to 20 percent of your sprint capacity on it alongside feature work.\nA: Jenkins pipeline from merge through Maven build, JUnit and integration tests, SonarQube gates, versioned artifact, lower-environment deploy and smoke checks. Stabilised roughly 4 to 5 flaky tests (timing assumptions, shared test data) in about two days. Tuned gates after team feedback. UAT and production kept their existing approvals.\nR: from about 2 to 3 hours of hands-on work down to roughly 30 to 40 minutes, with about 5 to 10 minutes of active engineering. Releases no longer had to be batched. Skipped-manual-step failures went away. It became the team's standard process.\nL: automation only creates value when engineers trust it; the pipeline was the easy part.\nDo not say: 40 percent or 75 percent. Do not say production deploys were fully automated; higher environments kept manual approvals. Do not say all failures disappeared; only the skipped-manual-step class did."
+    },
+    {
+     "id": "behavioral-05-b",
+     "text": "Tell me about a project you owned end to end.",
+     "url": "",
+     "level": "medium",
+     "hint": "Requirements, scope, build, deploy, launch and handover were all yours.",
+     "answer": "Use: Story 7, Supply Chain Institute Website and Annual Research Summit. Introduce it as work alongside your master's.\nS: the Institute had no modern website and an annual summit with 300 plus attendees. Stakeholders were faculty and staff, not engineers; requirements were high level; the summit date could not move.\nT: design, build and deploy both sites as essentially the sole engineer, roughly three months, around 15 to 20 hours a week.\nA: met about five key stakeholders to turn 'a modern website' into concrete needs. Prioritised by user impact, deadline criticality and implementation risk. Deferred a CMS and personalised schedules as 'not for the initial launch'. React and Node, reusable components, AWS (S3, CloudFront, EC2, Route 53, Certificate Manager). Weekly demos. Manual end-to-end checks before launch.\nR: both sites launched before the event; the site stayed available through the summit; reusable components made later summit prep easier.\nL: ownership does not mean yes to every request; sometimes it means protecting the outcome by controlling scope.\nDo not say: load testing, traffic or conversion numbers, a WCAG audit, or that staff could edit content themselves. None of those happened."
+    },
+    {
+     "id": "behavioral-05-c",
+     "text": "Tell me about a time you helped a teammate or made your team better.",
+     "url": "",
+     "level": "medium",
+     "hint": "Teach the tasks, not the architecture. Success is being optional, not unreachable.",
+     "answer": "Use: Story 11, Helping Others Grow: the USC website handover.\nS: you were the only developer on two live sites and were graduating. A student developer joined about a month before you left.\nT: make sure the sites stayed maintainable after you. One month, no overlap afterwards.\nA: had built with reusable components and written documentation as you went. Ran several task-based sessions: add a certification, add a summit speaker, update faculty listings, deploy. She did the work; you gave context. Handed over the non-code parts: credentials, domain registry, hosting access, AWS deployment setup.\nR: by the time you left she could make content and structural updates on both sites and deploy on her own. She contacts you occasionally on harder problems, not routine ones.\nL: the handover started months before the handover.\nDo not say: the number or length of sessions, her year or prior experience, a stakeholder quote, a specific later issue she raised, or the exact credential-transfer method. You were not her manager and did not hire her."
+    },
+    {
+     "id": "behavioral-05-d",
+     "text": "Tell me about a time you noticed someone needed help before they asked.",
+     "url": "",
+     "level": "easy",
+     "hint": "The signal was the same blocker at a second stand-up.",
+     "answer": "Use: Story 12, The Struggling Teammate: flaky integration test.\nS: a peer's integration test failed intermittently; you held back after the first stand-up to leave him ownership.\nT: when it came up again, offer help without taking over.\nA: asked what he had tried; compared passing and failing runs; split into feature logic, test behaviour, test data; fixed timing and isolation together.\nR: unblocked within the working day; test fixed, not disabled.\nL: offer proactively, let them choose; next time send a quick message a little earlier.\nDo not say: who typed the fix, or any later outcome for him. It was collaborative and the bank has no follow-up evidence."
+    }
+   ]
+  },
+  {
+   "id": "behavioral-06",
+   "title": "Ambiguity and unclear requirements",
+   "minutes": 12,
+   "learn": "What they test: can you make progress when nobody can tell you what to build. Reported as a top Meta signal and a core Googleyness trait.\nPattern from your bank (situational 12): find what is already true (who feels the pain, what is manual, what could be measured), propose something small and concrete, let feedback define version two.\nPeople cannot tell you what they want, but they can tell you what is wrong with a draft.\nShow the questions you asked and the decision you made yourself. Ambiguity answers need a moment where you chose.\nTrap: waiting for requirements, or saying you just asked the manager.\nTrap: ambiguity with no result. End on what shipped and what you learned about the real need.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "behavioral-06-a",
+     "text": "Tell me about a time you worked with unclear or ambiguous requirements.",
+     "url": "",
+     "level": "medium",
+     "hint": "You turned 'a modern website' into a ranked list of concrete needs.",
+     "answer": "Use: Story 7, requirements gathering beat.\nS: faculty and staff asked for a modern website; no spec; fixed summit date.\nT: decide what to build, the stack and the deployment yourself.\nA: asked what visitors should be able to do more easily. Split users: researchers, students and industry partners need research areas and faculty; attendees need speakers, schedule, registration, logistics. Wrote these down as concrete requirements. Ranked by user impact, deadline criticality, implementation risk. Demoed about once a week.\nR: both sites launched before the summit.\nL: your first schedule page was a plain chronological list; review showed attendees need to scan it. Having the right data is not the same as solving the user's problem.\nDo not say: formal user research or usability studies. Feedback from users was informal."
+    },
+    {
+     "id": "behavioral-06-b",
+     "text": "Tell me about a time you had to define the problem yourself.",
+     "url": "",
+     "level": "hard",
+     "hint": "You picked the workflow that already existed, was manual, and could be checked.",
+     "answer": "Use: Story 9, 'Why I built it, and what I deferred' plus situational 12.\nS: the broad objective was customer acquisition and revenue growth, with no defined project.\nT: choose something concrete that supports it.\nA: picked content research and drafting because it already existed and was manual. Built the core path first: discovery, filtering, generation, review, CRM handoff. Deferred deeper competitor monitoring and a performance-learning loop.\nR: a scheduled pipeline producing in-progress drafts for a human reviewer, which then generated real requirements through her feedback (Story 10).\nL: a specific proposal flushes out requirements that abstract questions never do.\nDo not say: any revenue, lead or engagement impact. None was measured."
+    },
+    {
+     "id": "behavioral-06-c",
+     "text": "Tell me about a time you had to make a decision without all the information.",
+     "url": "",
+     "level": "medium",
+     "hint": "Slower and correct beats fast and wrong; you named the fallback.",
+     "answer": "Use: Story 3, the flush decision.\nS: wrong net-worth values for some users; you had narrowed it to caching within about the first hour but could not yet list every stale entry.\nT: restore correct values now, before full root cause.\nA: weighed options: wait for TTL, invalidate known keys, bypass cache, flush the region, take the dashboard down. Proposed flushing the whole affected region because you could not guarantee you had found every stale key. Raised the database-load risk with your lead and named the fallback (throttle or bypass the path).\nR: lead approved; values matched underlying data after the flush; the slowdown lasted minutes, not hours.\nL: in a correctness-critical system, restore correctness first, then performance.\nDo not say: that you made the production call alone. You proposed; your lead approved through normal controls."
+    },
+    {
+     "id": "behavioral-06-d",
+     "text": "Tell me about a time you had to learn something new quickly.",
+     "url": "",
+     "level": "easy",
+     "hint": "Make it run, trace one path, then change one thing.",
+     "answer": "Use: Story 5 (learning RL) with quick answer 16.\nS: graduate OS project; reinforcement learning was new to you; about 10 weeks, team of four.\nT: own the DQN implementation.\nA: wrote it by hand in PyTorch instead of hiding it behind a library, to understand replay, target networks and the Bellman update.\nR: a working DQN included in the team comparison, reported with its limits.\nL: you learned fastest when you stopped trying to understand everything before touching anything; and a run that completes is not a model that learned.\nDo not say: convergence, or that you implemented the other algorithms."
+    }
+   ]
+  },
+  {
+   "id": "behavioral-07",
+   "title": "Tight deadline and prioritisation",
+   "minutes": 12,
+   "learn": "What they test: under a fixed date, do you cut scope on purpose, tell people early, and protect quality on the risky parts.\nYour framework from Story 7: user impact, deadline criticality, implementation risk. Say these three out loud.\nYour ordering rule from quick answer 15: correctness and user-facing issues first, then hard external dates, then the rest by blast radius. Make the order visible.\nSay what you did not build and how you told the stakeholder. 'Not for the initial launch' is the phrase from your story.\nTrap: I worked nights and weekends. That is effort, not judgment.\nTrap: claiming you hit the date by skipping testing. Your own failure story says the opposite.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "behavioral-07-a",
+     "text": "Tell me about a time you had to deliver under a tight deadline.",
+     "url": "",
+     "level": "medium",
+     "hint": "The date could not move, so the scope did.",
+     "answer": "Use: Story 7, Supply Chain Institute Website and Summit.\nS: summit with 300 plus attendees on a fixed date; roughly three months; you had around 15 to 20 hours a week next to your degree.\nT: ship both sites before the event.\nA: ranked every request by user impact, deadline criticality and implementation risk. Shipped speakers, schedules, registration info, logistics, research pages, faculty profiles. Deferred the CMS and personalised schedules and explained why. Sent registration to the external system instead of building one. As the date neared, stopped adding scope and moved to stability, testing and deployment.\nR: both sites launched before the summit; no significant outage during the event.\nL: productivity under constraint is deciding what matters and saying no to lower-value work.\nDo not say: load testing or usage numbers."
+    },
+    {
+     "id": "behavioral-07-b",
+     "text": "How do you prioritise when you have multiple competing tasks?",
+     "url": "",
+     "level": "easy",
+     "hint": "State the rule, then one example of it.",
+     "answer": "Use: quick answer 15, then Story 7 or Story 1 as the example.\nRule: correctness and user-facing issues first, then hard external dates, then the rest by blast radius. Make the ordering visible so 'urgent' is contested early.\nExample A (Story 7): summit date was immovable, so everything else ordered itself around it.\nExample B (Story 1): pipeline work was capped at roughly 15 to 20 percent of sprint capacity so feature commitments held.\nIf two stakeholders conflict (situational 13): show both the trade-off and let them choose or escalate together. Nobody is surprised on Friday."
+    },
+    {
+     "id": "behavioral-07-c",
+     "text": "Tell me about a time you had to say no or push back on scope.",
+     "url": "",
+     "level": "medium",
+     "hint": "You said 'not for the initial launch' and gave the reason.",
+     "answer": "Use: Story 7, prioritisation and scope control.\nS: staff wanted an admin content-management interface; there were ideas for personalised attendee schedules.\nT: both were useful; neither was needed for attendees to use the site at the summit.\nA: explained the cost: a CMS needs authentication, authorisation, editing workflows, validation and testing; personalised schedules add user state. Proposed shipping the critical experience first and treating the rest as future work.\nR: stakeholders agreed; launch happened on time.\nL: in hindsight you did not go far enough on self-service content; today you would use a headless CMS.\nDo not say: that the deferred features were later built by you. The bank does not say so."
+    },
+    {
+     "id": "behavioral-07-d",
+     "text": "Your work will take twice the estimate mid-sprint. What do you do?",
+     "url": "",
+     "level": "medium",
+     "hint": "Say it the day you know, and arrive with options.",
+     "answer": "Use: situational framework 15, anchored to Story 4.\nClarify: 30 minutes to understand why the estimate broke: unknown complexity, a dependency, or my mistake.\nTell the lead the same day. Stale bad news is the kind that damages trust.\nOptions: cut to the valuable core, get help on a separable piece, or slip with a date I believe.\nAnchor: the config incident taught you what silence costs.\nSuccess: the plan is adjusted while there is still time, and the next estimate is better."
+    },
+    {
+     "id": "behavioral-07-e",
+     "text": "You are pressured to skip testing to hit a date. What do you do?",
+     "url": "",
+     "level": "medium",
+     "hint": "Choose which risks to accept on purpose and write them down.",
+     "answer": "Use: situational framework 18, anchored to Story 4.\nClarify what skip testing means: which risks are we accepting?\nYour rule: nothing touching shared resources ships without capacity reasoning and validation.\nMiddle path: fully test the highest blast-radius paths, consciously defer low-risk ones, record what was deferred.\nIf overruled: ask for rollback readiness and monitoring in exchange, then commit.\nAnchor: you once treated a pool-size change as low risk and caused intermittent production failures."
+    }
+   ]
+  },
+  {
+   "id": "behavioral-08",
+   "title": "Production incident and debugging under pressure",
+   "minutes": 12,
+   "learn": "What they test: calm, method, mitigation before root cause, clear roles, and what you fixed so it cannot recur.\nOrder to tell it: impact, how you narrowed it, the mitigation and its trade-off, the permanent fix, the prevention, the honest gap.\nYour best story is Story 3. Its core framing in the bank: you chose correctness over performance, not 'I proved the team wrong'.\nName the roles: your lead coordinated and handled client communication; you traced the data flow and built the fix.\nVolunteer the weakest part: the client found it after about two days because monitoring checked health, not correctness.\nTrap: hero story with no prevention. Trap: blaming the engineer whose change exposed it.\nYou have two incidents: one you solved (Story 3) and one you caused (Story 4). Know which the question wants.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "behavioral-08-a",
+     "text": "Tell me about a production incident you handled.",
+     "url": "",
+     "level": "hard",
+     "hint": "Wrong financial numbers: restore correctness first, then fix the class of bug.",
+     "answer": "Use: Story 3, Production Incident: Stale Cached Net-Worth Values.\nS: client escalated that some users saw wrong portfolio net-worth values. First theory: the upstream feed.\nT: find the cause fast, restore correct values, prevent recurrence.\nA: compared raw upstream data with service output for affected and unaffected portfolios; upstream was right. Found a deployment two days earlier had added an aggregation path that did not invalidate the cached aggregate. Within about the first hour proposed flushing the affected cache region and explained the load trade-off; lead approved. Then fixed invalidation on every path that changes an aggregate, searched for sibling paths, and added an integration regression test for the exact scenario.\nR: correct values restored within hours of the escalation; permanent fix deployed the same day through the expedited change process; slowdown from the flush lasted minutes. The team communicated the real two-day window and cause to the client.\nL: caching is hard because of correctness when data changes. The weakest part was that the client was the monitor for two days; reconciliation monitoring was strengthened afterwards.\nDo not say: that you ran the client communication or approved the flush (your lead did), that all users were affected (a subset), or a count of affected users. Do not blame the engineer who made the change."
+    },
+    {
+     "id": "behavioral-08-b",
+     "text": "Tell me about the hardest bug you have debugged.",
+     "url": "",
+     "level": "medium",
+     "hint": "Narrow the boundary step by step with evidence.",
+     "answer": "Use: Story 3 diagnosis beat. Alternative for an ML audience: Story 6 preprocessing mismatch.\nStory 3 path: upstream data correct -> stored data correct -> recalculated aggregate correct -> so the cached aggregate is stale -> deployment history shows the new branch with no invalidation -> reproduced in a lower environment.\nWhy it was hard: every dashboard was healthy. Requests succeeded while returning stale totals.\nStory 6 path: two models expected different preprocessing; nothing crashed, outputs just looked plausible and wrong. Worked backward from inconsistent behaviour and checked each model's input contract.\nL: silent mismatches are more dangerous than crashes.\nDo not say: exact normalisation constants for Story 6. Say you would check the implementation."
+    },
+    {
+     "id": "behavioral-08-c",
+     "text": "Tell me about a time you caused a production issue.",
+     "url": "",
+     "level": "medium",
+     "hint": "Suspect your own change first and say so.",
+     "answer": "Use: Story 4.\nS: pool size 20 to 50 across 3 instances; fine at normal load; failures at the next sustained peak.\nA: correlated incident timing with your deployment, read the connection-pressure symptoms, told your lead within roughly 10 to 15 minutes, recommended rollback to the known-good value.\nR: rollback in roughly 10 to 15 minutes; impact about 30 to 45 minutes; roughly 4 to 6 engineer-hours overall.\nL: instances times pool size must stay within the safe database connection budget, then validate under representative load.\nDo not say: it was a connection leak (it was capacity pressure), or that the new review habit prevented a later outage."
+    },
+    {
+     "id": "behavioral-08-d",
+     "text": "An alert fires on a system you barely know. Walk me through your first fifteen minutes.",
+     "url": "",
+     "level": "medium",
+     "hint": "Acknowledge, check impact, check recent changes, mitigate before root cause, escalate without ego.",
+     "answer": "Use: situational framework 25, anchored to Story 4.\nMinute 1: acknowledge so it is owned; is there user impact now?\nFirst 5: what metric fired, when, what changed around then. Check recent deployments and config changes first.\nNext 5: runbook, dashboards for whether it is getting worse, form one hypothesis.\nBy 15: if impact is real and growing and I am out of my depth, escalate.\nMitigate first; a rollback buys time. Write the timeline while it is fresh."
+    },
+    {
+     "id": "behavioral-08-e",
+     "text": "Tell me about a problem that was not the model's fault in an AI system.",
+     "url": "",
+     "level": "easy",
+     "hint": "Reliability of a GenAI system lives in the plumbing too.",
+     "answer": "Use: Story 9, 'A concrete production issue'.\nS: some Google News items carried a favicon URL instead of the article URL.\nT: the wrong URL was flowing into public-facing draft link lines.\nA: traced it back to the link handling and fixed it.\nR: links in drafts pointed at the real article again.\nL: it was deterministic data plumbing, not a hallucination. Check the whole pipeline, not just the model.\nDo not say: how many drafts were affected. The bank has no count."
+    }
+   ]
+  },
+  {
+   "id": "behavioral-09",
+   "title": "Influencing without authority and pushing back",
+   "minutes": 12,
+   "learn": "What they test: can you change a team's mind or habits with evidence when you have no title.\nGoogle calls it emergent leadership. Forward-deployed loops ask it as pushing back on a customer or a timeline and want the words you used.\nYour pattern across stories: show real examples, name the trade-off the other side cares about, change your own implementation where they are right.\nStories: Story 8 (keep the gates), Story 1 (pitch the pipeline), Story 4 (blast-radius note adopted by others), Story 7 (not for the initial launch).\nTrap: influence by escalation. Escalate together and late, as in your situational frameworks.\nTrap: no evidence. Each of your influence stories has an artifact: caught issues, a pilot, a note template, a ranked list.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "behavioral-09-a",
+     "text": "Tell me about a time you influenced a decision without having authority.",
+     "url": "",
+     "level": "medium",
+     "hint": "You asked for a small slice of capacity and started in the lowest-risk environment.",
+     "answer": "Use: Story 1, the proposal beat (also situational 24).\nS: manual releases cost 2 to 3 hours each and caused failed deployments; automation was nobody's job.\nT: get agreement to change how the team released, as an engineer with no mandate.\nA: did not complain about the process. Proposed automating the existing steps, asked your lead for roughly 15 to 20 percent of sprint capacity, kept feature commitments, automated up to lower environments and left higher-environment approvals alone. Stabilised flaky tests so a red build meant something.\nR: adopted as the team's standard release process.\nL: involve the team earlier in defining gate rules next time.\nDo not say: 40 or 75 percent."
+    },
+    {
+     "id": "behavioral-09-b",
+     "text": "Tell me about a time you pushed back on something.",
+     "url": "",
+     "level": "medium",
+     "hint": "Listened, checked the data, still said no to removal, yes to tuning.",
+     "answer": "Use: Story 8.\nS: teammates wanted the quality gates removed to merge faster.\nT: protect automatic quality enforcement and keep the team with you.\nA: reviewed the blocked pull requests; showed issues the gates had already caught; explained cheap-now versus expensive-later; relaxed the low-value rules.\nR: gates stayed; perception shifted to safety net; pipeline became standard.\nL: have backbone on the principle, flexibility on the implementation.\nDo not say: that anyone was careless or lazy. Their speed concern was valid."
+    },
+    {
+     "id": "behavioral-09-c",
+     "text": "Tell me about a time you introduced a practice that others adopted.",
+     "url": "",
+     "level": "medium",
+     "hint": "A four-line note that forces you to name the resource, the failure mode, the signal and the rollback.",
+     "answer": "Use: Story 4, the blast-radius section.\nS: your pool-size change had caused intermittent failures; both you and the reviewer had seen it as low risk.\nT: change how risky config changes are reviewed without adding heavy process.\nA: started adding a short note to your own higher-risk changes: what it touches, the risk, what to validate, how to roll back. Proposed it at the retrospective.\nR: other engineers adopted similar notes for higher-risk config and infrastructure changes; a later shared-infrastructure change got more explicit scrutiny on downstream capacity.\nL: lightweight and specific beats a generic checklist.\nDo not say: that it prevented an outage. The bank says one example does not prove that."
+    },
+    {
+     "id": "behavioral-09-d",
+     "text": "How would you push back on a manager who wants to ship something you think is unsafe?",
+     "url": "",
+     "level": "medium",
+     "hint": "Make the risk concrete, bring options with costs, then commit to the call.",
+     "answer": "Use: situational framework 8, anchored to Story 4.\nClarify what is driving the date: customer commitment, demo, or arbitrary.\nMake the risk specific: this is the class of failure I caused once by skipping realistic load testing.\nOptions: reduced scope by the date, ship behind a flag, or ship after testing. Recommend one.\nIf the manager still decides full scope on the date: it is their call. Ask for monitoring and a rollback plan, and commit.\nSuccess: whatever ships, we know its blast radius and can undo it fast."
+    }
+   ]
+  },
+  {
+   "id": "behavioral-10",
+   "title": "Feedback received and growth",
+   "minutes": 12,
+   "learn": "What they test: do you seek feedback, change behaviour because of it, and can you show the before and after.\nMeta calls it growing continuously. Google looks for intellectual humility.\nYour best story is Story 10. Always include one concrete before and after: the three screening questions moving upstream, the over-filtering problem, the verification-first rule.\nThe three screening questions came from the reviewer. You encoded them. The market-intelligence tier and investigate state were your design responses. Keep that boundary.\nBeing receptive does not mean implementing feedback literally. You kept the intent and changed the implementation.\nTrap: feedback that is really a compliment. Trap: a result number. There is none for this story; describe how her feedback changed over time.\nSecond story for hard feedback from a manager: Story 4.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "behavioral-10-a",
+     "text": "Tell me about a time you received feedback and changed your approach.",
+     "url": "",
+     "level": "medium",
+     "hint": "Every critique was a rule the system was missing, not a draft to patch.",
+     "answer": "Use: Story 10, Valuing Feedback: the Simi feedback loop.\nS: you owned a GenAI pipeline producing LinkedIn drafts for freight-forwarding prospects. A non-technical domain expert reviewed every draft. You did not report to her.\nT: produce content she would publish without rewriting.\nA: her first feedback: shortlisting worked but took too many rounds. You asked what she actually checks; she gave three screening questions (direct relevance to the trade lane, what the customer needs to know or do, a reliable primary source). You built them in as a screening step before drafting. That over-filtered, so you added a market-intelligence tier. Her next round showed credible-looking but unconfirmed stories were treated as verified; that became the verification-first rule and an investigate state.\nR: her feedback moved from corrections to endorsement; she said separating confirmed facts from open questions made a recent post credible and to keep doing it.\nL: the person who improved the system most could not read its code.\nDo not say: review-time saved, hours saved, engagement or leads, or an acceptance rate. None were measured."
+    },
+    {
+     "id": "behavioral-10-b",
+     "text": "Tell me about a time you learned from someone outside your discipline.",
+     "url": "",
+     "level": "easy",
+     "hint": "Ask for her decision process, not for requirements.",
+     "answer": "Use: Story 10, 'How did you make non-technical feedback actionable?'\nS: you could tell if the pipeline worked technically; you could not judge if a freight development mattered to a shipper.\nA: did not ask her for technical requirements. Asked why one story worked and another did not. Example she gave: a customs importer-of-record update worked because it had an effective date, direct customer impact and an action to take.\nR: that reasoning became explicit screening criteria in the pipeline; she remained the final review gate.\nL: separate technical expertise from domain expertise; encode what can be encoded, keep the human where judgment still matters.\nDo not say: that the system now replaces her judgment. The bank says dependence was reduced, not removed."
+    },
+    {
+     "id": "behavioral-10-c",
+     "text": "Tell me about feedback you disagreed with or chose not to implement.",
+     "url": "",
+     "level": "hard",
+     "hint": "You kept the intent and changed the implementation.",
+     "answer": "Use: Story 10, 'feedback you chose not to implement'.\nHonest opening: you have no example where you decided her domain feedback was wrong and ignored it.\nWhat you did do: her three criteria were right, but a binary publish-or-discard rule was too aggressive.\nA: surfaced the consequence to her (fewer shortlisted posts) instead of silently loosening her criteria. Kept the publishing bar high and added a separate tier for relevant-but-not-publishable stories, later an investigate state.\nL: understand the intent and design for the wider consequences.\nGAP: no story in the bank for rejecting a manager's feedback. Closest: this one, or situational framework 11 for the hypothetical."
+    },
+    {
+     "id": "behavioral-10-d",
+     "text": "What would your manager say you need to improve?",
+     "url": "",
+     "level": "easy",
+     "hint": "A past one you fixed and a current one you are working on.",
+     "answer": "Use: quick answers 31 and 44.\nEarlier: validate before shipping. Fixed the hard way (Story 4).\nMore recently: ask for help at minute thirty instead of hour three.\nWorking on now: precision under pressure. Answer hard follow-ups with exactly what you know and no more.\nDo not say: a manager quote. The bank frames these as 'probably', not as something a lead actually said."
+    },
+    {
+     "id": "behavioral-10-e",
+     "text": "Tell me about a time you changed your mind.",
+     "url": "",
+     "level": "easy",
+     "hint": "High test accuracy is not evidence the system works where it will be used.",
+     "answer": "Use: Story 6, 'What I believed then that I don't believe now'. Alternative: quick answer 45.\nBefore: a high score on a held-out test set felt like proof.\nWhat changed it: the mask classifier scored about 95 percent on a held-out split, but the masked class included synthetic faces and the classifier only runs if the face detector finds the face.\nNow: you ask what the test set represents, whether the metric matches the real decision, and how the pipeline fails end to end.\nAlternative (quick answer 45): you used to think automation's value was speed; now you think it is trust.\nDo not say: 95 percent as real-world accuracy."
+    }
+   ]
+  },
+  {
+   "id": "behavioral-11",
+   "title": "Working with customers and non-technical stakeholders",
+   "minutes": 12,
+   "learn": "What they test: can you find the real need, explain limits in plain words, give hard news, and keep trust. Central for forward-deployed and AI-startup loops.\nReported forward-deployed prompts: explain a technical concept to a non-technical stakeholder; a disagreement with a customer; a project you owned end to end; pushing back on an unrealistic timeline.\nYour material: Story 7 (faculty and staff as stakeholders), Story 10 (domain reviewer), Story 3 (transparent client communication, led by your lead), Story 2 (client complaints drove the work).\nKnow the difference between stakeholders and users. In Story 7 faculty were the stakeholders; attendees were the users.\nBe exact about your role with clients at Cognizant: you supplied technical root cause; your lead owned client communication.\nTrap: claiming customer-facing ownership you did not have. Say the boundary and then show the judgment.\nTrap: jargon. Practise each of these answers as if speaking to a non-engineer.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "behavioral-11-a",
+     "text": "Tell me about a time you worked with a non-technical stakeholder.",
+     "url": "",
+     "level": "medium",
+     "hint": "Translate their goal into concrete requirements and show progress weekly.",
+     "answer": "Use: Story 7 (or Story 10 if you already used Story 7).\nS: about five faculty and staff stakeholders; no spec; they provided content, you owned engineering and, with no designer, the UI decisions.\nT: turn 'we need a modern website' into something buildable before the summit.\nA: asked what visitors should be able to do more easily; wrote concrete requirements; weekly demos; reworked the schedule page after a review showed attendees need to scan it quickly.\nR: both sites launched before the event.\nL: stakeholders and users can want different things. A faculty member wants research shown in detail; an attendee wants the next session. Understand the stakeholder's goal and still optimise for the user's task.\nDo not say: a formal user-research programme."
+    },
+    {
+     "id": "behavioral-11-b",
+     "text": "Tell me about a time you had to explain a technical trade-off or limitation to someone non-technical.",
+     "url": "",
+     "level": "medium",
+     "hint": "Say the cost in their terms and offer the alternative.",
+     "answer": "Use: Story 7 scope conversation. Second option: Story 10 over-filtering.\nStory 7: staff wanted to edit content themselves. You explained what a CMS really needs (logins, permissions, editing flow, testing) against a fixed date, and said 'not for the initial launch'. They agreed.\nStory 10: stricter screening meant fewer shortlisted posts. You showed the reviewer that consequence instead of quietly changing her criteria; together you separated 'not publishable' from 'not useful', which became the market-intelligence tier.\nL: people accept losing a trade-off; they do not accept having it hidden (quick answer 39).\nDo not say: that the CMS was later delivered."
+    },
+    {
+     "id": "behavioral-11-c",
+     "text": "Tell me about a time you went above and beyond for a customer or user.",
+     "url": "",
+     "level": "medium",
+     "hint": "Clients complained; you found the real cause instead of the assumed one.",
+     "answer": "Use: Story 2 for user impact, or Story 3 for trust.\nStory 2: clients reported a slow dashboard at peak hours. You profiled rather than guessing, fixed over-fetching and repeated database work, and complaints stopped. About 35 percent faster.\nStory 3: some users saw wrong net-worth values. You pushed for correctness over speed, and the team told the client the real two-day window, the cause, the fix and the prevention rather than quietly patching.\nGAP: no story in the bank where you personally were the client contact. Closest: Story 3 because you supplied the root-cause detail that went to the client, while your lead ran the communication.\nDo not say: that you spoke to the banking client directly or wrote the RCA yourself."
+    },
+    {
+     "id": "behavioral-11-d",
+     "text": "Tell me about a time you had to deliver difficult news to a customer or stakeholder.",
+     "url": "",
+     "level": "hard",
+     "hint": "Early, specific, with what you are changing.",
+     "answer": "GAP: no story in the bank where you delivered bad news to an external customer yourself. Closest options:\nStory 3: the team told the client that wrong financial values had been shown for about two days, with cause and prevention. Your part was the technical root cause; your lead coordinated the message.\nStory 7: you told faculty and staff that the CMS and personalised schedules would not be in the first release.\nStory 10: you owned the missed draft cadence with the reviewer and fixed the schedule.\nPick the one that matches the question and state your role in the first sentence.\nDo not say: that you led client communication at the bank."
+    },
+    {
+     "id": "behavioral-11-e",
+     "text": "How would you handle a user or customer saying the system is wrong when your team thinks it works fine?",
+     "url": "",
+     "level": "medium",
+     "hint": "Both can be true. Reproduce what the user does, not what your tests do.",
+     "answer": "Use: situational framework 20, anchored to Story 3.\nTreat complaints as data, not noise.\nReproduce the user's actual path.\nLook for the gap between our definition of works and theirs.\nAnchor: a service looked healthy on every dashboard while showing wrong financial values for about two days. Monitoring measured that it answered, not that it was right.\nSuccess: point to the specific gap and fix it, or show the user concretely what changed."
+    }
+   ]
+  },
+  {
+   "id": "behavioral-12",
+   "title": "How you use AI tools and where you do not trust them",
+   "minutes": 12,
+   "learn": "What they test in 2025-2026: real daily use, how you verify output, judgment about when not to use AI, and honesty about results.\nReported at several companies as one or two questions near the end of a behavioral round. Forward-deployed loops at AI labs add your view on where AI helps and where it goes wrong.\nYour line from the bank (quick answer 48): daily for drafts, boilerplate and exploring unfamiliar code; never for facts you cannot verify or code you could not review.\nYour edge: you built an AI system and can describe its failure mode: plausible is not verified.\nUse Story 9 for the safeguards and Story 10 for the failure the reviewer caught.\nTrap: hype with numbers. You have no measured hallucination rate, hours saved or acceptance rate. Say what you have not measured.\nTrap: implying AI wrote work you cannot explain. Everything you claim, you must be able to walk through.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "behavioral-12-a",
+     "text": "How do you use AI tools in your day-to-day engineering work?",
+     "url": "",
+     "level": "easy",
+     "hint": "Concrete uses, then your verification rule.",
+     "answer": "Use: quick answer 48.\nUses: drafts, boilerplate, exploring unfamiliar code.\nRule: never for facts I cannot verify or code I could not review.\nWhy you hold that rule: your own pipeline taught you the failure mode. Plausible is not verified.\nAdd one real example of the rule from Story 9: generated figures must trace to the source, and drafts enter the CRM as in-progress for a human to approve.\nGAP: no story in the bank about a specific coding task where an AI assistant helped or misled you. Do not invent one; stay with the rule and the pipeline example."
+    },
+    {
+     "id": "behavioral-12-b",
+     "text": "Where do you not trust AI, and how do you guard against it?",
+     "url": "",
+     "level": "medium",
+     "hint": "Design for the model's confidence being wrong.",
+     "answer": "Use: Story 9 safeguards plus quick answer 50.\nLayers you built: full-article grounding with provenance; prompt rules that numbers trace to the source and extrapolations are labelled as interpretation; a separate critique stage for unsupported causal claims, stale info, wrong figures, one-sided sourcing; human approval before anything publishes.\nLimits you state yourself: one model reviewing another can share the same blind spot; grounding gives traceability, not truth; there is no number-by-number validator.\nHigher risk means less model authority: regulatory content gets more human scrutiny; for something like customer-facing quotes, prices and rules would come from deterministic code.\nDo not say: a hallucination rate, precision or recall of the critique stage, or that prompt injection is fully defended. None of that is measured or built."
+    },
+    {
+     "id": "behavioral-12-c",
+     "text": "Tell me about a time an AI system you built got something wrong.",
+     "url": "",
+     "level": "medium",
+     "hint": "It stretched one trade lane's facts onto another, and a human caught it.",
+     "answer": "Use: Story 10, the unconfirmed-story example (quick answer 50).\nS: a run surfaced rising US-bound ocean freight rates and blank sailings.\nT: the evidence was mainly Shanghai to US and Transpacific; the pipeline extended it to India to US without evidence.\nA: the reviewer caught it. You did not patch the draft; you added the verification-first rule (separate confirmed from open) and an investigate state for promising but unverified stories.\nR: on a later draft she said that separation made the post credible.\nL: a plausible connection is not a verified one. Prefer exposing uncertainty over confident prose.\nDo not say: how often this happened. There is no measured rate."
+    },
+    {
+     "id": "behavioral-12-d",
+     "text": "How did you choose which model to use, and how confident are you in that choice?",
+     "url": "",
+     "level": "medium",
+     "hint": "Directional signal, cheap decision, honest about sample size.",
+     "answer": "Use: Story 9, model evaluation.\nS: needed a model for the relevance classification stage.\nA: compared Claude Sonnet and Haiku on a hand-labelled set of roughly 30 items. Sonnet about 69 percent agreement with the labels, Haiku about 62 percent.\nHow strong: weak. The gap is around two examples and some labels were questionable. You call it agreement with the labelled set, not accuracy.\nWhy it was still fine: cost difference was negligible at your volume, so the downside of choosing Sonnet was small.\nIf the stakes were higher: larger and cleaner set, class balance and majority baseline, per-class precision and recall.\nDo not say: statistically significant, benchmark, or accuracy."
+    },
+    {
+     "id": "behavioral-12-e",
+     "text": "Has AI changed what makes an engineer valuable?",
+     "url": "",
+     "level": "easy",
+     "hint": "Generation got cheap; judgment did not.",
+     "answer": "Use: quick answer 49.\nView: value moved from writing code to judging it: knowing what correct looks like, what to verify, and what the system must never do.\nBack it with one fact from your work: the most useful improvements to your pipeline came from a domain reviewer's judgment, not from a better prompt.\nKeep it to 30 seconds. This is an opinion question; do not turn it into a full story."
+    }
+   ]
+  },
+  {
+   "id": "behavioral-13",
+   "title": "Why this company and career goals",
+   "minutes": 12,
+   "learn": "What they test: did you do the homework, is your reason specific to them, and does your direction make sense for the role.\nFormula: one thing about their work or values (researched) + one of your stories that matches it + what you want to learn there.\nThe bank only has a prepared answer for Google. For every other company the company-specific half is a blank you must fill from their engineering blog, values page or product before the interview.\nYour honest motives from the bank: depth, senior engineers to learn from, systems at scale, critical review, problems bigger than one engineer can see.\nYou joined your current job in Jul 2026. Expect 'why are you leaving so soon'. Answer forward-looking and without criticising the employer.\nTrap: praise that fits any company. Trap: inventing facts about the company. Trap: making the visa the reason.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "behavioral-13-a",
+     "text": "Why do you want to work here?",
+     "url": "",
+     "level": "medium",
+     "hint": "One researched fact about them, one story of yours that matches.",
+     "answer": "Use: quick answer 2 as the pattern (it was written for Google).\nGoogle version from the bank: your career has been on systems where correctness matters; Google is where that discipline meets scale you have not touched; evidence over opinion is how you already work.\nFor any other company: GAP: no story in the bank for this company. Closest: keep the substance (correctness-critical systems, measure rather than argue, end-to-end ownership) and replace the first half with one specific thing you verified about them.\nMatch by type: correctness or reliability culture -> Story 3. Customer-facing or forward-deployed -> Story 10. AI product -> Story 9. Developer productivity -> Story 1.\nDo not say: anything about the company you have not checked."
+    },
+    {
+     "id": "behavioral-13-b",
+     "text": "Why are you looking to leave your current role?",
+     "url": "",
+     "level": "medium",
+     "hint": "Running toward depth, not away from a job.",
+     "answer": "Use: quick answers 3 and 5.\nWhat the current role gave you: real ownership at a small company.\nWhat you want: depth: senior engineers to learn from, systems at scale, problems that outgrow what one engineer can see alone, colleagues who review your work critically.\nIf they point at the short tenure (since Jul 2026): acknowledge it plainly, then repeat the reason. Do not over-explain.\nDo not say: anything negative about the employer or colleagues, and do not lead with visa needs here. Answer sponsorship only when asked."
+    },
+    {
+     "id": "behavioral-13-c",
+     "text": "Where do you see yourself in five years?",
+     "url": "",
+     "level": "easy",
+     "hint": "Senior engineer trusted with ambiguous problems.",
+     "answer": "Use: quick answer 6.\nAnswer: a senior engineer trusted with ambiguous problems, and the person others come to when something is failing in a strange way.\nWhy it is credible: that is the work you already enjoy most (Stories 2 and 3).\nDo not say: a management title or a plan to start a company unless true. The bank does not contain either."
+    },
+    {
+     "id": "behavioral-13-d",
+     "text": "What are you looking for in your next role?",
+     "url": "",
+     "level": "easy",
+     "hint": "A bar above you and harder problems.",
+     "answer": "Use: quick answers 5, 12 and 14.\nHarder technical problems than a roughly ten-person company can offer.\nColleagues who review your work critically; you improve fastest when the bar is above you.\nEnvironment: disagreement is cheap and blame is expensive.\nWhat motivates you: seeing something you automated quietly save people time every week."
+    },
+    {
+     "id": "behavioral-13-e",
+     "text": "What would your first 90 days look like?",
+     "url": "",
+     "level": "easy",
+     "hint": "Usefulness before opinions.",
+     "answer": "Use: quick answer 22.\nShip something small early to learn the toolchain.\nRead the on-call runbooks to learn where the system hurts.\nAsk enough questions to find out who knows what.\nBuild trust fast (quick answer 41): deliver one small unglamorous thing completely in week one and say I don't know early."
+    }
+   ]
+  },
+  {
+   "id": "behavioral-14",
+   "title": "Sponsorship, notice period and logistics",
+   "minutes": 10,
+   "learn": "What they test: nothing clever. Recruiters need clear, consistent facts to decide if they can proceed.\nYour facts: you need visa sponsorship; you are on F-1 OPT; you can start about two weeks after an offer; you are based in Los Angeles.\nAnswer the question asked, in one or two sentences, then stop. Do not apologise and do not explain immigration law.\nGive the same answer on the form, to the recruiter and to the hiring manager.\nTrap: saying no to 'will you now or in the future require sponsorship'. The honest answer is yes.\nTrap: quoting dates or rules you have not checked (OPT end date, STEM extension, H-1B timing). Check your own documents first and only state what they say.\nThe files hold no salary number and no relocation preference. Decide both before the first recruiter call.",
+   "code": "",
+   "tasks": [
+    {
+     "id": "behavioral-14-a",
+     "text": "Will you now or in the future require visa sponsorship to work in the US?",
+     "url": "",
+     "level": "easy",
+     "hint": "Yes, stated once, calmly.",
+     "answer": "Fact: yes, you will need sponsorship.\nFact: you are currently on F-1 OPT.\nBeats: yes; currently working on F-1 OPT; will need sponsorship in the future; happy to share document details with the immigration team.\nDo not say: no, or maybe. Do not quote an OPT end date or STEM extension eligibility unless you have checked your own documents; the files do not contain them."
+    },
+    {
+     "id": "behavioral-14-b",
+     "text": "Are you legally authorised to work in the United States right now?",
+     "url": "",
+     "level": "easy",
+     "hint": "Yes, on F-1 OPT. Then stop.",
+     "answer": "Fact: you are on F-1 OPT, which is your current work authorisation.\nBeats: yes, on F-1 OPT; sponsorship needed later.\nDo not say: citizen or green card holder. Do not guess how long the authorisation lasts; read the dates from your documents."
+    },
+    {
+     "id": "behavioral-14-c",
+     "text": "When can you start? What is your notice period?",
+     "url": "",
+     "level": "easy",
+     "hint": "About two weeks after an offer.",
+     "answer": "Fact: you can start about two weeks after an offer.\nBeats: two weeks' notice to the current employer; you want to hand over cleanly.\nOptional link to your values: you leave things better than you found them (Story 11 shows how you hand over).\nDo not say: immediately, and do not promise a date that depends on paperwork you do not control."
+    },
+    {
+     "id": "behavioral-14-d",
+     "text": "What are your salary expectations?",
+     "url": "",
+     "level": "medium",
+     "hint": "No number is in your files. Decide it before the call.",
+     "answer": "GAP: no story or number in the bank for this. Closest: none. The files contain no salary figure.\nUntil you set a number: ask for the role's range first, or say you are flexible within the band for the level and want to understand the full package.\nDo not say: a number you have not researched for that level and city."
+    },
+    {
+     "id": "behavioral-14-e",
+     "text": "Are you open to relocation, hybrid or in-office work?",
+     "url": "",
+     "level": "easy",
+     "hint": "Know your own answer before they ask.",
+     "answer": "Fact: your resume location is Los Angeles.\nGAP: no stated relocation or in-office preference in the bank. Decide it per company before the recruiter screen.\nBeats: where you are now; whether you would move for this role; how soon.\nDo not say: yes to everything if it is not true. Some 2025-2026 loops and jobs are moving back to in-person."
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  "Saying we for every action, so the interviewer cannot tell what you did. State your part and name who did the rest.",
+  "Spending a minute on the situation and ten seconds on the action. The action is what is scored.",
+  "Quoting a number you cannot explain. If they ask how it was measured and you cannot answer, the whole story loses credit.",
+  "Defending a resume line that is wider than the work instead of stating the real boundary straight away.",
+  "Choosing a fake failure or weakness, or blaming the process, the reviewer or a colleague.",
+  "Telling a conflict story with a villain, or one where you simply won and changed nothing yourself.",
+  "Restarting the whole story on every follow-up instead of answering the exact question in a few sentences.",
+  "Guessing a detail you do not remember. Saying I would need to check is safer than an invented value.",
+  "Using the same story for every question. Rotate across the twelve and keep a backup per theme.",
+  "Hype about AI with no verification step, or implying results (hours saved, accuracy) that were never measured.",
+  "Vague why-this-company answers, or stating things about the company you did not check.",
+  "Being unclear or inconsistent about sponsorship and start date between the form, the recruiter and the manager."
+ ],
+ "sources": [
+  {
+   "title": "Amazon Leadership Principles (official, 16 principles)",
+   "url": "https://atoz.amazon/en-us/discover/leadership-principles"
+  },
+  {
+   "title": "Amazon SDE II interview prep (official)",
+   "url": "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/software-development-engineer-ii"
+  },
+  {
+   "title": "Inside the Amazon 2026 Loop (unofficial, Substack)",
+   "url": "https://dglearning.substack.com/p/inside-the-amazon-2026-loop-rounds"
+  },
+  {
+   "title": "How software engineering behavioral interviews are evaluated at Meta (interviewing.io)",
+   "url": "https://interviewing.io/blog/how-software-engineering-behavioral-interviews-are-evaluated-meta"
+  },
+  {
+   "title": "Meta Behavioral Interview Cheat Sheet: Signals, Questions and Story Prompts",
+   "url": "https://www.techinterview.org/post/3233477365/meta-behavioral-interview-cheat-sheet/"
+  },
+  {
+   "title": "Google re:Work, Use structured interviewing",
+   "url": "https://rework.withgoogle.com/en/guides/hiring-use-structured-interviewing"
+  },
+  {
+   "title": "Googleyness and leadership interview questions (IGotAnOffer)",
+   "url": "https://igotanoffer.com/blogs/tech/googleyness-leadership-interview-questions"
+  },
+  {
+   "title": "The Pragmatic Engineer, The Pulse 146 (in-person interviews and anti-cheating)",
+   "url": "https://newsletter.pragmaticengineer.com/p/the-pulse-146?open=false"
+  },
+  {
+   "title": "OpenAI Forward Deployed Engineer interview guide",
+   "url": "https://www.aced.io/guides/openai-forward-deployed-engineer-interview"
+  },
+  {
+   "title": "Databricks Forward Deployed Engineer interview guide",
+   "url": "https://www.tryexponent.com/guides/databricks-forward-deployed-engineer-interview"
+  },
+  {
+   "title": "AI-Era Behavioral Interviews 2026: How Behavioral Questions Shifted",
+   "url": "https://www.techinterview.org/post/3233475312/ai-era-behavioral-interviews-2026-shifted/"
+  },
+  {
+   "title": "Reported question: how and how often you use AI tools in day-to-day engineering work",
+   "url": "https://prachub.com/interview-questions/how-and-how-often-you-use-ai-tools-in-day-to-day-engineering-work"
+  },
+  {
+   "title": "Candidate facts and stories: local story bank file Mock_Interview_Copilot_Prompt_v2.txt (not a web source)",
+   "url": ""
+  }
+ ]
+}

@@ -1,0 +1,930 @@
+{
+  "id": "sysdesign",
+  "title": "System design round",
+  "format": {
+    "what": "You get one open-ended prompt such as design a URL shortener or design a chat app, and you design the backend out loud on a shared whiteboard tool (Excalidraw, a company tool, or a plain doc). You are expected to pin down requirements, sketch APIs and data, draw a working architecture, then go deeper where the interviewer pushes. At mid level you lead the first half and the interviewer steers the second half with follow-up questions. There is no single right answer; the grade is on your reasoning and trade-offs.",
+    "length": "45 minutes is the usual slot (Meta and Google both use 45). Plan for about 35 minutes of real design time after introductions and your own questions at the end. Some companies use 60 minutes.",
+    "scored_on": [
+      "Problem navigation: you clarify the problem, pick the 2-3 core features, and spend time on the hard parts instead of trivia",
+      "A working design: the boxes and arrows actually satisfy every functional requirement, end to end",
+      "Breadth of fundamentals: you can say what each component does and why it is there (load balancer, cache, queue, database, CDN)",
+      "Trade-offs: every choice comes with a reason and the thing you gave up",
+      "Communication: you think out loud, keep the board tidy, and react well to hints",
+      "Mid level versus senior: at mid level a correct, complete, simple design plus solid answers to probes is a pass. Seniors must also find the bottlenecks themselves, go deep in about two areas from real experience, and drive the whole session"
+    ],
+    "changed_2026": [
+      "Meta: E4 is the first level with a dedicated 45-minute design round, and you choose the flavour on the recruiter call. System Design (infrastructure track) leans on backend internals like caches, rate limiters and pipelines. Product Architecture (product track) is a user-facing product with more weight on APIs, user flows and data model. Hello Interview reports that some Product Architecture candidates were asked to design only the user experience and APIs for News Feed.",
+      "Google: the CEO said in mid-2025 that Google would bring back at least one in-person round to counter AI-assisted cheating, and several outlets reported it. If your onsite is in person, expect to draw the design on a real whiteboard. One prep source says L4 loops may swap the design round for a coding round, so ask the recruiter.",
+      "Google and others (reported by prep coaches, not confirmed by the companies): interviewers push harder on rehearsed answers by changing a requirement mid-way, for example traffic doubles or a new region is added, and by challenging each choice. A memorised diagram fails at the first unexpected follow-up.",
+      "AI components in ordinary design questions: several 2026 prep sites claim interviewers now expect you to know where an LLM call, a vector store or a retrieval step fits in a normal backend. I found no company statement or data behind this, so treat it as a possible follow-up, not a certainty. Dedicated ML and LLM design is a separate round.",
+      "Over-engineering is punished: Hello Interview reports more down-levelling and warns that candidates who open with a complex architecture before a simple working one get marked down. This applies across large tech companies."
+    ]
+  },
+  "framework": [
+    {
+      "step": "1. Functional requirements",
+      "minutes": 4,
+      "detail": "Say: Let me confirm what we are building. Ask who the users are and what the top actions are. Write 3 functional requirements as Users can ... lines, for example Users can post a tweet, Users can follow others, Users can see a home feed. Write an Out of scope line under them (search, ads, analytics). Ask: is this the scope you had in mind? Do not list ten features."
+    },
+    {
+      "step": "2. Non-functional requirements",
+      "minutes": 3,
+      "detail": "Write 3-4 qualities with numbers, specific to this system. Template: scale (daily active users, read to write ratio), latency (feed loads under 200 ms), availability versus consistency (say which one wins and for which data), durability (never lose a message). Say out loud which one makes this problem hard, for example: the hard part here is fan-out at read time for 100 million users."
+    },
+    {
+      "step": "3. Quick scale estimate",
+      "minutes": 2,
+      "detail": "Only compute numbers that change the design. Say: I will do a quick estimate of write rate and storage. Daily actions divided by 100,000 gives per-second rate. Bytes per item times items per day gives storage per day. Write the two or three results in a corner and state the conclusion, for example: about 12,000 writes per second, so one database node will not do, we need partitioning. If numbers will not change anything, say you will estimate later if needed."
+    },
+    {
+      "step": "4. Entities and API",
+      "minutes": 5,
+      "detail": "List the nouns (User, Post, Follow). Then write one endpoint per functional requirement, REST by default: POST /posts with body, GET /feed?cursor=..., POST /users/{id}/follow. Show the response shape in a few words. Take the user id from the auth token, not from the body. Mention pagination with a cursor for any list. Say if something needs WebSocket or server-sent events instead of request and response."
+    },
+    {
+      "step": "5. Data model",
+      "minutes": 3,
+      "detail": "For each entity write the table or collection with only the fields that matter, the primary key, and the main query it must serve. Say which store and why in one line: Posts in a key-value or wide-column store partitioned by user id because writes are heavy and we always read by user. Mark the indexes. Do not write a full schema."
+    },
+    {
+      "step": "6. High-level design",
+      "minutes": 10,
+      "detail": "Draw left to right: client, load balancer or API gateway, stateless services, databases, then cache, queue, blob storage and CDN only where needed. Build it one endpoint at a time: for each API, trace the request through the boxes and say what is read or written. Keep it the simplest thing that works. When you see a scaling issue, write a small note next to the box (hot read path, will cache) and keep moving. Finish by checking each functional requirement against the diagram."
+    },
+    {
+      "step": "7. Deep dives",
+      "minutes": 12,
+      "detail": "Say: the design works functionally; now I would like to go deeper on the two hardest parts, X and Y. Is that where you would like to go? Then for each: state the problem with a number, give two options, pick one, say the trade-off. Typical deep dives: how the hot read path stays fast, how writes scale (partition key), how to avoid double processing, how real-time delivery works. At mid level the interviewer will often choose the topics; answer the probe fully before moving on."
+    },
+    {
+      "step": "8. Bottlenecks and failure modes",
+      "minutes": 4,
+      "detail": "Walk the diagram and ask of each box: what if it dies, what if it is slow, what if traffic is 10 times higher. Say the fix: replicas and failover for databases, retries with backoff and idempotency keys for calls, a dead-letter queue for poison messages, timeouts and circuit breakers for dependencies, rate limits at the edge. Name any single point of failure you still have."
+    },
+    {
+      "step": "9. Wrap-up",
+      "minutes": 2,
+      "detail": "Summarise in three sentences: what the system does, the two key design choices, and the biggest remaining risk. Add what you would do with more time (monitoring and alerts, multi-region, cost). Then ask the interviewer one question about their systems."
+    }
+  ],
+  "cheats": [
+    {
+      "title": "Numbers to know: latency",
+      "body": "These are rough orders of magnitude; they are for comparing options, not for precision.\nMemory reference: about 100 nanoseconds.\nRead 1 MB sequentially from memory: about 0.25 ms.\nSSD random read: about 0.1 to 0.2 ms.\nRound trip inside one data centre: about 0.5 ms.\nRead 1 MB from SSD: about 1 ms.\nSpinning disk seek: about 10 ms.\nRound trip between continents: about 150 ms.\nRules of thumb: Redis or Memcached get is about 1 ms including network. An indexed primary-key lookup in a database is a few ms. A cross-region call costs 50 to 150 ms. A person notices delay above roughly 200 ms.\nMemory is thousands of times faster than disk seeks, and anything inside the data centre is hundreds of times faster than crossing the ocean."
+    },
+    {
+      "title": "Numbers to know: back-of-envelope with a worked example",
+      "body": "One day is 86,400 seconds; round to 100,000.\n1 million per day is about 12 per second. 1 billion per day is about 12,000 per second.\nPeak is usually 2 to 3 times the average.\n1 KB times 1 million = 1 GB. 1 KB times 1 billion = 1 TB. 1 MB times 1 million = 1 TB.\nAvailability: 99.9 percent allows about 8.8 hours down per year; 99.99 percent about 53 minutes; 99.999 percent about 5 minutes.\nRough single-node capacity (varies a lot): a relational database handles a few thousand simple writes per second; a Redis node handles around 100,000 simple operations per second; one server can hold tens of thousands of idle WebSocket connections or more.\nWorked example, a posting service: 100 million daily users, each posts 10 times a day = 1 billion writes a day = about 12,000 writes per second, about 30,000 at peak. Each post 1 KB = 1 TB per day = about 365 TB per year, about 1 PB with 3 copies. Reads at 10 to 1 = about 120,000 per second. Conclusion to say out loud: writes need a partitioned store, reads need a cache, storage needs many nodes."
+    },
+    {
+      "title": "SQL versus NoSQL",
+      "body": "Default to a relational database (Postgres or MySQL) unless you can name a reason not to.\nPick relational when: you need transactions across rows, joins, uniqueness constraints, or flexible queries. Examples: payments, bookings, inventory, user accounts.\nPick a key-value or wide-column store (DynamoDB, Cassandra) when: writes are very heavy, data is huge, access is always by a known key, and you can live without joins. Examples: messages by chat, feed items by user, time-series events.\nPick a document store when records are self-contained and shaped differently from one another.\nPick a search index (Elasticsearch) for text search, never as the source of truth.\nSentence to use: the access pattern is always get by X ordered by time, there are no cross-entity transactions, and write volume is high, so a wide-column store partitioned by X fits. Both families scale; the real question is the query pattern and the consistency you need."
+    },
+    {
+      "title": "Caching strategies and invalidation",
+      "body": "Cache-aside (the default): read the cache; on a miss read the database and fill the cache with a TTL. On write, update the database then delete the cache key.\nWrite-through: write to the cache and database together. Reads are always warm, writes are slower.\nWrite-behind: write to the cache, flush to the database later. Fast, but can lose data.\nInvalidation options: TTL only (simple, stale for up to the TTL), delete on write (fresher), or change-data-capture events that delete keys.\nDelete, do not update, the key on write; updating races with other writers.\nEviction: LRU is the usual default.\nProblems to name: stampede when a hot key expires (fix with a lock so only one request rebuilds, or refresh early, or add random jitter to TTLs); penetration when many requests ask for keys that do not exist (cache the empty result briefly or use a Bloom filter); avalanche when many keys expire together (jitter the TTLs).\nCache layers: browser, CDN, application cache (Redis), database buffer."
+    },
+    {
+      "title": "Consistency models and CAP in plain words",
+      "body": "CAP: when the network splits the system into parts that cannot talk, you must choose. Either refuse some requests so nobody sees wrong data (consistency), or keep answering and accept that parts may disagree for a while (availability). Without a partition you can have both; then the trade is latency against consistency.\nStrong consistency: after a write succeeds, every reader sees it. Needed for money, seat booking, inventory, usernames.\nEventual consistency: readers may see old data for a short time but all copies converge. Fine for feeds, likes, view counts, profiles.\nRead-your-writes: you always see your own change even if others lag. Get it by reading from the primary for a short time after a write.\nQuorum: with N copies, write to W and read from R. If R + W is greater than N, a read overlaps the latest write. Common setting: N 3, W 2, R 2.\nSay it per feature, not per system: the booking is strongly consistent, the event page is eventually consistent."
+    },
+    {
+      "title": "Sharding and partitioning",
+      "body": "Partition when one node cannot hold the data or take the write rate. Try read replicas and caching first.\nHash partitioning: hash of the key picks the shard. Even spread, but range scans across keys are lost.\nRange partitioning: key ranges per shard. Good for range scans, prone to hot spots (for example, time-ordered keys all hit the last shard).\nDirectory: a lookup table maps key to shard. Flexible, but the directory must be highly available.\nConsistent hashing: nodes and keys sit on a ring; adding a node moves only about 1/N of keys. Virtual nodes even out the load.\nChoosing the partition key: high cardinality, even traffic, and the main query should hit one shard. Examples: chat_id for messages, user_id for a user's posts.\nCosts to mention: cross-shard queries need scatter-gather, cross-shard transactions need two-phase commit or sagas, rebalancing is work, and secondary indexes are either local per shard (query all shards) or global (updated asynchronously)."
+    },
+    {
+      "title": "Replication",
+      "body": "Single leader: all writes go to one node, followers copy it and serve reads. Simple, the default for relational databases. Problem: followers lag, so reads can be stale; failover can lose the last few writes if replication is asynchronous.\nSynchronous replication: the write waits for a follower. No data loss on failover, slower writes. Common compromise: one synchronous follower, the rest asynchronous.\nMulti-leader: writes accepted in several regions. Good for multi-region latency, but concurrent writes conflict and need a rule (last write wins, or merge).\nLeaderless (Dynamo style): any node takes writes; quorums decide. Highly available, eventual consistency by default.\nFailover steps: detect the dead leader with heartbeats, promote the most up-to-date follower, repoint clients. Risk: split brain, where two nodes think they lead; prevent with a consensus-based lock (ZooKeeper or etcd) and fencing tokens.\nReplication gives availability and read scale. It does not give write scale; that needs sharding."
+    },
+    {
+      "title": "Message queues versus streams",
+      "body": "Use either when work can happen later, when you need to absorb bursts, or to decouple services.\nQueue (SQS, RabbitMQ): each message goes to one worker and is removed after it is acknowledged. Good for jobs: send email, resize image, charge card. Features: visibility timeout, retries, dead-letter queue, delay.\nStream or log (Kafka, Kinesis): messages are appended to a partitioned log and kept for a retention period. Many consumer groups read the same data independently and can replay from an old offset. Order is guaranteed only inside one partition. Good for events with many consumers, analytics, change data capture.\nDelivery: at-most-once (may lose), at-least-once (may duplicate; the normal choice), exactly-once (in practice at-least-once plus idempotent consumers).\nPick the partition key so related events stay ordered, for example user_id or order_id.\nBackpressure: if consumers fall behind, the lag grows; add consumers (up to the number of partitions), or shed load.\nPoison messages: after N retries move to a dead-letter queue and alert."
+    },
+    {
+      "title": "Load balancing and API gateway",
+      "body": "Layer 4 balancer: routes by IP and port, very fast, does not look inside the request. Good for raw TCP and long-lived connections.\nLayer 7 balancer: understands HTTP, routes by path or header, terminates TLS, can do sticky sessions.\nAlgorithms: round robin (default for stateless services), least connections (good for long or uneven requests such as WebSockets), consistent hashing (when the same key must reach the same server, for example cache nodes).\nHealth checks remove dead servers. Keep services stateless so any server can take any request; put session state in Redis or in a signed token.\nAPI gateway: one entry point that handles authentication, rate limiting, routing and request logging.\nThe balancer itself needs redundancy: run a pair or use the cloud provider's managed one.\nWebSockets: connections are long-lived, so use least connections and plan for reconnect storms on deploy."
+    },
+    {
+      "title": "Rate limiting algorithms",
+      "body": "Fixed window counter: count requests per key per minute in Redis with an expiry. Simplest. Flaw: a burst at the edge of two windows lets through twice the limit.\nSliding window log: store a timestamp per request, count those in the last window. Exact, but memory heavy.\nSliding window counter: weight the previous window's count by how much of it still overlaps. Good accuracy, small memory.\nToken bucket: a bucket holds up to B tokens and refills at R per second; each request takes one. Allows bursts up to B while holding the average to R. The usual default.\nLeaky bucket: requests drain at a fixed rate; smooths output, no bursts.\nKey by user id, API key or IP. Store counters in Redis; make check-and-decrement atomic with a Lua script.\nOn reject return HTTP 429 with a Retry-After header.\nIf Redis is down, decide: fail open (allow traffic, risk overload) or fail closed (block traffic). Most public APIs fail open."
+    },
+    {
+      "title": "Idempotency and retries",
+      "body": "Any network call can time out after it succeeded, so retries create duplicates unless the operation is idempotent.\nIdempotency key: the client generates a unique id per logical action and sends it with every retry. The server stores key to result with a unique constraint. First request does the work and saves the result; a repeat returns the saved result without doing the work again.\nStore the key in the same transaction as the business write, otherwise a crash between the two breaks it.\nNaturally idempotent: set x to 5, delete by id, upsert. Not idempotent: add 5, charge card, send email.\nRetries: exponential backoff plus random jitter, a cap on attempts, and only for errors worth retrying (timeouts, 5xx, 429; not 4xx).\nConsumers on a queue: dedupe by message id or make the handler idempotent, because delivery is at-least-once.\nMulti-step workflows across services: use a saga, where each step has a compensating undo, or an outbox table so the database write and the event are committed together."
+    },
+    {
+      "title": "CDN, blob storage, search and hot keys",
+      "body": "Blob storage (S3 style): put images, video and files here, never in the database. Store only metadata and the object key in the database. Upload and download with presigned URLs so bytes skip your servers. Use multipart upload for large files.\nCDN: caches static content and media at edge locations near users. Set long TTLs with versioned file names. Also helps absorb traffic spikes.\nSearch: an inverted index maps each word to the documents that contain it. Use Elasticsearch or OpenSearch fed from the main database through change data capture or a queue. It lags by seconds and is not the source of truth.\nGeo search: geohash or quadtree cells, or Redis GEO commands; search the cell and its neighbours.\nHot keys (one key gets a huge share of traffic, such as a celebrity or a viral item): for reads, cache it locally in each server for a few seconds and replicate the key across cache nodes; for writes, split the key by adding a suffix (key_1 to key_N) and sum on read, or batch updates in memory and flush periodically; for partitions, give the hot tenant its own shard. For celebrity fan-out, do not push to followers; merge at read time."
+    }
+  ],
+  "units": [
+    {
+      "id": "sysdesign-01",
+      "title": "Building block: caching",
+      "minutes": 40,
+      "learn": "A cache keeps the answer to an expensive read in memory so the next read is about 1 ms instead of a database query.\nUse it when reads far outnumber writes and slightly stale data is acceptable.\nDefault pattern is cache-aside: read cache, on a miss read the database and set the key with a TTL; on a write, update the database and delete the key.\nAlways state three things: what the key is, what the TTL is, and how it is invalidated.\nRedis is the default choice: it has data structures (lists, sorted sets, hashes), TTLs and atomic operations.\nKnow the three failure patterns: stampede, penetration, avalanche, and one fix for each.\nA cache is not durable. If the design breaks when the cache is empty, say how it warms up and how the database survives the cold start.\nDo not add a cache in the first diagram. Add it when you can say which read is slow and why.",
+      "code": "",
+      "tasks": [
+        {
+          "id": "sysdesign-01-a",
+          "text": "You added Redis in front of the database. How do you keep the cache and the database in sync?",
+          "url": "",
+          "level": "medium",
+          "hint": "Delete on write plus a TTL as a safety net.",
+          "answer": "Use cache-aside. On a write, commit to the database first, then delete the cache key.\nThe next read misses and reloads fresh data.\nKeep a TTL on every key so that any missed delete heals itself.\nDelete rather than update the key, because two concurrent writers can set the cache in the wrong order.\nThere is still a small race: a reader can load old data just before the delete and write it back after. A short TTL bounds that.\nIf stale data is unacceptable for some field (for example a balance), do not cache it; read it from the primary."
+        },
+        {
+          "id": "sysdesign-01-b",
+          "text": "A very popular key expires and thousands of requests hit the database at once. What do you do?",
+          "url": "",
+          "level": "medium",
+          "hint": "Only one request should rebuild the value.",
+          "answer": "This is a cache stampede.\nOption 1: a short lock per key (SET with NX and an expiry in Redis). The first request rebuilds; the others wait briefly or serve the stale value.\nOption 2: refresh early. A background job or the first request after a soft expiry reloads the key before the hard expiry.\nOption 3: add random jitter to TTLs so many keys do not expire in the same second.\nFor the hottest keys, also keep a copy in each server's local memory for a few seconds.\nI would choose the lock plus serving stale, because it protects the database and users see no errors."
+        },
+        {
+          "id": "sysdesign-01-c",
+          "text": "When would you not use a cache?",
+          "url": "",
+          "level": "easy",
+          "hint": "Think about write-heavy data, low hit rate and correctness.",
+          "answer": "When data changes on almost every read, so the hit rate is low.\nWhen every user asks for different data once, so nothing is reused.\nWhen stale data is harmful: account balances, seat availability at the moment of booking, permission checks.\nWhen the database query is already fast and the system is small; a cache adds an invalidation problem and another thing that can fail.\nSay it as a trade-off: a cache buys read latency and database headroom at the cost of staleness and complexity."
+        },
+        {
+          "id": "sysdesign-01-d",
+          "text": "Your Redis node dies. What happens to the system and how do you prepare for it?",
+          "url": "",
+          "level": "medium",
+          "hint": "Availability of the cache and protection of the database are separate problems.",
+          "answer": "All reads fall through to the database, which may not survive the full load.\nRun Redis with a replica and automatic failover, or as a cluster with several shards so one failure loses only part of the keys.\nPut timeouts and a circuit breaker on cache calls so a slow cache does not hang requests.\nProtect the database: limit concurrent rebuilds, and shed or rate limit load while the cache warms.\nThe cache holds nothing that cannot be rebuilt, so no data is lost; the risk is the load spike."
+        }
+      ]
+    },
+    {
+      "id": "sysdesign-02",
+      "title": "Building block: databases and indexing",
+      "minutes": 40,
+      "learn": "Start from the queries, not the tables. Write the top 2-3 queries, then choose the store and keys to serve them.\nRelational databases give transactions, joins and constraints; they are the default.\nAn index is a sorted structure (usually a B-tree) on one or more columns that turns a full scan into a lookup of a few page reads. It makes reads faster and every write slower.\nComposite index order matters: equality columns first, then the range or sort column. An index on (user_id, created_at) serves get this user's posts newest first.\nA covering index contains every column the query needs, so the table is not touched.\nWrite-heavy stores like Cassandra use LSM trees: writes append to memory and flush to sorted files; great write throughput, reads may check several files.\nScale reads with replicas and caching first; scale writes with partitioning.\nDenormalise on purpose: copy data to avoid joins on the hot path and say how the copy stays updated.",
+      "code": "",
+      "tasks": [
+        {
+          "id": "sysdesign-02-a",
+          "text": "Which database would you use here and why? (Asked in almost every design round.)",
+          "url": "",
+          "level": "medium",
+          "hint": "Answer with access pattern, consistency need and scale, in that order.",
+          "answer": "State the main queries first: for example get messages for a chat ordered by time.\nState the consistency need: do I need multi-row transactions or uniqueness?\nState the scale: rows, write rate, growth.\nThen choose. If transactions or flexible queries matter and the scale fits, Postgres with replicas. If it is key-based access with heavy writes and huge volume, DynamoDB or Cassandra partitioned by the lookup key.\nEnd with the cost of the choice: with Cassandra I give up joins and ad hoc queries, so I model one table per query.\nA weak answer names a product without reasons."
+        },
+        {
+          "id": "sysdesign-02-b",
+          "text": "A query that fetches a user's 20 most recent orders is slow on a table with 500 million rows. How do you fix it?",
+          "url": "",
+          "level": "easy",
+          "hint": "Composite index, equality column first.",
+          "answer": "Check the query plan; it is probably scanning or sorting.\nAdd a composite index on (user_id, created_at descending). The database jumps to the user and reads 20 entries already in order.\nPaginate with a cursor (created_at and id of the last row), not OFFSET, because OFFSET scans and throws away rows.\nIf the query needs only a few columns, make the index covering.\nIf it is still slow because the table is too big for one node, partition by user_id. Cache the first page for very active users."
+        },
+        {
+          "id": "sysdesign-02-c",
+          "text": "Why not put an index on every column?",
+          "url": "",
+          "level": "easy",
+          "hint": "What happens on a write?",
+          "answer": "Every insert, update and delete must also update each index, so writes get slower.\nIndexes take disk and memory; if they do not fit in memory, lookups slow down.\nThe planner uses only the indexes that match the query, so most of them would be dead weight.\nIndex only the columns in the WHERE, JOIN and ORDER BY of real, frequent queries."
+        },
+        {
+          "id": "sysdesign-02-d",
+          "text": "Reads go to replicas. A user updates their profile and immediately sees the old value. Why, and how do you fix it?",
+          "url": "",
+          "level": "medium",
+          "hint": "Replication lag; read-your-writes.",
+          "answer": "Replication is asynchronous, so the replica was a little behind when the read arrived.\nFix by giving read-your-writes consistency: for a short window after a user writes, send that user's reads to the primary.\nOther options: read that specific record from the primary always, or have the client pass the write's version and have the replica wait until it has caught up to it.\nOther users can keep reading from replicas; a second of staleness for them is fine."
+        }
+      ]
+    },
+    {
+      "id": "sysdesign-03",
+      "title": "Building block: sharding and replication",
+      "minutes": 40,
+      "learn": "Replication copies the same data to several nodes for availability and read scale. Sharding splits different data across nodes for write scale and storage.\nReal systems do both: each shard is a small replicated group.\nThe partition key decides everything. A good key spreads load evenly and lets the main query hit one shard.\nHash partitioning spreads evenly; range partitioning allows scans but creates hot spots.\nConsistent hashing lets you add or remove nodes while moving only a small share of keys.\nThings that get harder after sharding: joins, transactions across shards, unique constraints, secondary indexes, rebalancing.\nSingle-leader replication is the default. Know replication lag, failover and split brain.\nSay shard only when the numbers demand it. A single well-indexed Postgres primary with replicas handles more than most candidates assume.",
+      "code": "import bisect\nimport hashlib\n\n\ndef _h(s):\n    return int(hashlib.md5(s.encode()).hexdigest(), 16)\n\n\nclass ConsistentHashRing:\n    def __init__(self, nodes, vnodes=100):\n        self.ring = sorted((_h(f'{n}#{i}'), n) for n in nodes for i in range(vnodes))\n        self.keys = [h for h, _ in self.ring]\n\n    def node_for(self, key):\n        i = bisect.bisect(self.keys, _h(key)) % len(self.ring)\n        return self.ring[i][1]\n\n\nring = ConsistentHashRing(['db-a', 'db-b', 'db-c'])\nprint(ring.node_for('user:42'))",
+      "tasks": [
+        {
+          "id": "sysdesign-03-a",
+          "text": "How would you choose the shard key for a messages table in a chat app?",
+          "url": "",
+          "level": "medium",
+          "hint": "What is the most common read?",
+          "answer": "The main query is get recent messages for a chat, ordered by time.\nSo partition by chat_id and sort within the partition by a time-ordered message id.\nOne chat lives on one shard, so the read is a single-partition range scan.\nPartitioning by user_id would scatter one chat across shards. Partitioning by timestamp would send all new writes to one shard.\nRisk: a huge group chat becomes a hot or oversized partition. Mitigate by bucketing the key, for example chat_id plus month.\nThe list of chats for a user is a second table keyed by user_id."
+        },
+        {
+          "id": "sysdesign-03-b",
+          "text": "You have 4 shards using hash mod 4 and need to go to 5. What goes wrong, and what is better?",
+          "url": "",
+          "level": "medium",
+          "hint": "Count how many keys change shard.",
+          "answer": "With hash mod N, changing N remaps almost every key, so nearly all data must move at once.\nConsistent hashing places nodes on a ring; a new node takes over only the ranges next to it, about one fifth of the keys here.\nVirtual nodes (many ring positions per physical node) keep the load even.\nAn alternative used in practice: a fixed large number of logical partitions (for example 1024) mapped to nodes through a lookup table; rebalancing moves whole partitions.\nDuring the move, copy data in the background, write to both locations, then switch reads."
+        },
+        {
+          "id": "sysdesign-03-c",
+          "text": "The database primary crashes. Walk me through what happens.",
+          "url": "",
+          "level": "medium",
+          "hint": "Detect, promote, repoint, and what could be lost.",
+          "answer": "Followers or a coordinator notice missing heartbeats after a timeout.\nA new primary is chosen, ideally the follower with the most recent data, using a consensus service so only one wins.\nClients or the proxy are repointed to the new primary.\nWith asynchronous replication, the last few writes on the old primary may be lost. With one synchronous follower, they are safe at the cost of slower writes.\nDanger: the old primary comes back and still accepts writes (split brain). Prevent it with fencing so the old node is rejected.\nWrites fail for some seconds during failover; clients should retry with backoff and idempotency keys."
+        },
+        {
+          "id": "sysdesign-03-d",
+          "text": "Design the core of a distributed key-value store: how does a get or put find its node, and how do you survive a node failure?",
+          "url": "",
+          "level": "hard",
+          "hint": "Consistent hashing, N replicas, quorum.",
+          "answer": "API is put(key, value) and get(key).\nKeys are placed with consistent hashing; each key is stored on the next N nodes on the ring, for example N 3.\nAny node can coordinate a request and forwards it to the replicas.\nUse quorums: a write succeeds after W acknowledgements, a read asks R replicas and takes the newest version. With R + W greater than N, reads see the latest write.\nIf a replica is down, another node holds the write temporarily and hands it back later (hinted handoff). Background comparison repairs drift.\nConflicts from concurrent writes are resolved by timestamps (last write wins) or version vectors.\nEach node stores data in an LSM tree: append to a log, write to memory, flush sorted files.\nNodes learn who is alive through gossip."
+        }
+      ]
+    },
+    {
+      "id": "sysdesign-04",
+      "title": "Building block: queues and streams",
+      "minutes": 40,
+      "learn": "Put a queue between two parts when the second part is slow, bursty, or allowed to fail and retry without the user waiting.\nThe user-facing request writes to the database, enqueues a message, and returns. Workers do the rest.\nA queue gives each message to one worker and deletes it on acknowledgement. A stream keeps an ordered log that many consumer groups can read and replay.\nDelivery is at-least-once in practice, so every consumer must be idempotent.\nOrdering holds only within a partition; choose the partition key so related events stay together.\nKnow these words and what they do: visibility timeout, dead-letter queue, consumer group, offset, lag, backpressure.\nA queue does not make work disappear. If producers are faster than consumers for long, the backlog grows forever; you must add consumers or drop load.\nSay what happens to the user while the work is pending: a status field, polling, or a push notification.",
+      "code": "",
+      "tasks": [
+        {
+          "id": "sysdesign-04-a",
+          "text": "Would you use Kafka or a queue like SQS here? What is the difference?",
+          "url": "",
+          "level": "medium",
+          "hint": "One consumer per message versus a replayable log with many readers.",
+          "answer": "SQS style queue: each message is processed by one worker and then removed. Per-message retry, delay and dead-letter queue are built in. Best for background jobs.\nKafka style stream: an append-only partitioned log with retention. Several independent consumer groups can read the same events and replay them. Ordered within a partition. Best when many services care about the same event or when you need replay and very high throughput.\nPick the queue for send this email. Pick the stream for order placed, which billing, analytics and notifications all consume.\nTrade-off: Kafka has more operational weight, and a slow message blocks its partition."
+        },
+        {
+          "id": "sysdesign-04-b",
+          "text": "A worker crashes halfway through processing a message. What happens, and how do you avoid doing the work twice?",
+          "url": "",
+          "level": "medium",
+          "hint": "At-least-once delivery plus idempotent handlers.",
+          "answer": "The worker never acknowledged, so after the visibility timeout (or when the consumer group rebalances) the message is delivered again.\nThat means the handler may run twice, possibly after partial work.\nMake the handler idempotent: record the message id or an idempotency key in the database in the same transaction as the business change, and skip if it is already there.\nFor calls to outside services, pass the same idempotency key so the provider dedupes.\nAfter N failed attempts, move the message to a dead-letter queue and alert, so one bad message does not loop forever."
+        },
+        {
+          "id": "sysdesign-04-c",
+          "text": "Consumers are falling behind and the backlog keeps growing. What are your options?",
+          "url": "",
+          "level": "medium",
+          "hint": "Scale out, speed up, or shed.",
+          "answer": "First measure lag and find out whether it is a burst or a steady shortfall.\nScale consumers horizontally; with Kafka this is capped by the partition count, so add partitions if needed.\nMake each message cheaper: batch database writes, remove slow synchronous calls.\nPrioritise: separate queues for urgent and bulk work so bulk does not starve urgent.\nApply backpressure upstream: rate limit producers or reject with a retry-later response.\nDrop or sample low-value messages if they expire anyway (for example stale location updates).\nAutoscale on queue depth rather than on CPU."
+        },
+        {
+          "id": "sysdesign-04-d",
+          "text": "You write to the database and then publish an event. The service crashes between the two. How do you make sure the event is not lost?",
+          "url": "",
+          "level": "hard",
+          "hint": "Transactional outbox.",
+          "answer": "Writing to two systems is not atomic, so either one can succeed alone.\nUse the outbox pattern: in the same database transaction as the business write, insert a row into an outbox table describing the event.\nA separate relay reads the outbox (by polling or through change data capture) and publishes to the queue, then marks the row sent.\nThe relay can publish twice after a crash, so consumers must dedupe by event id.\nThis gives at-least-once publishing with no lost events, without a distributed transaction."
+        }
+      ]
+    },
+    {
+      "id": "sysdesign-05",
+      "title": "Building block: consistency and transactions",
+      "minutes": 40,
+      "learn": "ACID in one line each: atomic (all or nothing), consistent (constraints hold), isolated (concurrent transactions do not corrupt each other), durable (committed data survives a crash).\nThe classic bug is two requests reading the same row and both writing: a lost update or a double booking.\nThree fixes: pessimistic lock (SELECT FOR UPDATE), optimistic lock (version column, update only if the version is unchanged, retry on failure), or a unique constraint that makes the second insert fail.\nOptimistic is the default when conflicts are rare; pessimistic when they are frequent.\nAcross services there is no shared transaction. Use a saga (steps with compensating undo actions) and idempotency keys.\nDistributed locks (Redis with a TTL) are fine for holding a seat for 10 minutes; use the database constraint as the final guard.\nDecide consistency per feature: strong for money, inventory and uniqueness; eventual for feeds, counters and search.\nWhen you say eventual, say how long and what the user sees in the meantime.",
+      "code": "",
+      "tasks": [
+        {
+          "id": "sysdesign-05-a",
+          "text": "Two users click Buy on the last item at the same moment. How do you make sure only one succeeds?",
+          "url": "",
+          "level": "medium",
+          "hint": "Make the check and the update one atomic step.",
+          "answer": "The bug is read stock, see 1, both decrement.\nFix 1, atomic conditional update: UPDATE items SET stock = stock - 1 WHERE id = ? AND stock > 0. Check the affected row count; zero means sold out.\nFix 2, optimistic locking: read the version, update where version matches, retry or fail on mismatch.\nFix 3, pessimistic: SELECT FOR UPDATE inside a transaction, then update. Simple but holds a lock.\nFor a specific seat, a unique constraint on (event_id, seat_id) in the bookings table makes the second insert fail.\nI would use the conditional update or unique constraint: one statement, no long locks."
+        },
+        {
+          "id": "sysdesign-05-b",
+          "text": "An order needs to charge payment, reserve inventory and schedule shipping, each in a different service. How do you keep them consistent?",
+          "url": "",
+          "level": "hard",
+          "hint": "Saga with compensations, not two-phase commit.",
+          "answer": "A single transaction cannot span the services, and two-phase commit blocks if the coordinator fails and couples the services tightly.\nUse a saga: a sequence of local transactions. Reserve inventory, then charge payment, then create the shipment.\nEach step has a compensation: release inventory, refund payment.\nAn orchestrator stores the order state machine in its database and drives the steps, retrying with idempotency keys.\nIf a step fails for good, it runs the compensations in reverse order.\nThe order is visibly pending until the saga finishes, so the system is eventually consistent, and the user sees a clear status."
+        },
+        {
+          "id": "sysdesign-05-c",
+          "text": "Explain the CAP theorem using a system you are designing.",
+          "url": "",
+          "level": "easy",
+          "hint": "Tie it to a concrete feature, not a definition.",
+          "answer": "CAP says that during a network partition a distributed store must choose between answering every request and guaranteeing that every answer is up to date.\nIn a ticket system, for the seat booking I choose consistency: if a replica cannot confirm it has the latest state, the booking fails rather than risk selling a seat twice.\nFor the event listing page I choose availability: showing a slightly old description or a slightly old count of seats left is fine.\nSo the answer is per feature. When there is no partition, the trade is between latency and consistency, for example whether a write waits for replicas."
+        },
+        {
+          "id": "sysdesign-05-d",
+          "text": "Is a Redis lock enough to prevent double booking?",
+          "url": "",
+          "level": "hard",
+          "hint": "What if the lock expires while the holder is still working?",
+          "answer": "Not on its own.\nA lock with a TTL can expire while the holder is paused or slow; a second client then gets the lock and both proceed.\nRedis failover can also lose a lock that was not yet replicated.\nSo treat the Redis lock as an optimisation that keeps most contention away from the database and gives the user a temporary hold.\nThe real guarantee is in the database: a unique constraint or a conditional update on the seat row at confirmation time.\nIf a lock must be strictly correct, use fencing tokens: each lock grant has an increasing number and the database rejects writes with an older number."
+        }
+      ]
+    },
+    {
+      "id": "sysdesign-06",
+      "title": "Building block: API design and rate limiting",
+      "minutes": 40,
+      "learn": "REST is the default: nouns as plural resources, HTTP verbs for actions, status codes for results.\nOne endpoint per functional requirement. Show path, key inputs and the response shape.\nIdentity comes from the auth token, never from the request body.\nLists are paginated. Cursor pagination (after this id) is stable and fast; offset pagination is simple but slow and shifts when data changes.\nPOST endpoints that create or charge accept an idempotency key.\nReal-time needs: polling (simplest), long polling, server-sent events (server to client only), WebSocket (two-way, for chat and live location).\nRate limiting protects the system and enforces fair use. Token bucket in Redis keyed by user or API key, checked at the gateway, returning 429 with Retry-After.\nLong work is asynchronous: return 202 with a job id, and let the client poll or get a callback.",
+      "code": "import time\n\n\nclass TokenBucket:\n    def __init__(self, capacity, refill_per_sec):\n        self.capacity = capacity\n        self.refill = refill_per_sec\n        self.tokens = capacity\n        self.last = time.monotonic()\n\n    def allow(self, cost=1):\n        now = time.monotonic()\n        self.tokens = min(self.capacity, self.tokens + (now - self.last) * self.refill)\n        self.last = now\n        if self.tokens >= cost:\n            self.tokens -= cost\n            return True\n        return False\n\n\nbucket = TokenBucket(capacity=5, refill_per_sec=1)\nprint([bucket.allow() for _ in range(7)])",
+      "tasks": [
+        {
+          "id": "sysdesign-06-a",
+          "text": "How would you paginate the feed endpoint, and why not use page numbers?",
+          "url": "",
+          "level": "easy",
+          "hint": "Cursor on the sort key.",
+          "answer": "Use a cursor: GET /feed?limit=20&cursor=X, where the cursor encodes the sort key of the last item returned (timestamp plus id).\nThe server queries items older than the cursor and returns a next cursor.\nPage numbers with OFFSET make the database skip rows, which gets slower with depth.\nWith offsets, new posts arriving at the top shift everything, so users see duplicates or miss items.\nCursors are stable under inserts and use the index directly.\nCost: you cannot jump to page 50, which a feed does not need."
+        },
+        {
+          "id": "sysdesign-06-b",
+          "text": "The client needs live updates. Polling, server-sent events or WebSocket: which one and why?",
+          "url": "",
+          "level": "medium",
+          "hint": "Direction of data and how often it changes.",
+          "answer": "Polling: client asks every few seconds. Simplest, works everywhere, wasteful and delayed. Fine for an order status page.\nLong polling: the server holds the request until there is news. Fewer empty responses, still one request per update.\nServer-sent events: one long HTTP connection, server pushes to client only. Good for notifications, live scores, progress.\nWebSocket: one long connection, both directions, low overhead per message. Needed for chat, collaborative editing, live location.\nLong-lived connections make servers stateful: you need a connection registry, least-connections balancing and a reconnect plan.\nChoose the simplest that meets the latency requirement."
+        },
+        {
+          "id": "sysdesign-06-c",
+          "text": "Where do you put rate limiting, and what happens with several gateway instances?",
+          "url": "",
+          "level": "medium",
+          "hint": "Shared counter store and atomic updates.",
+          "answer": "Put it at the edge, in the API gateway, so rejected requests never reach the services.\nWith several gateway instances the counters must be shared, so keep them in Redis keyed by user or API key.\nThe read-check-update must be atomic or two instances can both allow the last request; use a Lua script or atomic increment.\nTo cut latency, each instance can keep a small local allowance and sync with Redis in batches, trading accuracy for speed.\nReturn 429 with Retry-After and the remaining quota in headers.\nIf Redis is unreachable, fail open for a normal API so the limiter cannot take the product down."
+        },
+        {
+          "id": "sysdesign-06-d",
+          "text": "A client retries POST /payments after a timeout. How does your API avoid charging twice?",
+          "url": "",
+          "level": "medium",
+          "hint": "Idempotency key with a unique constraint.",
+          "answer": "The client generates a unique idempotency key for the payment attempt and sends it in a header on every retry.\nThe server inserts the key into a table with a unique constraint, in the same transaction that creates the payment record.\nIf the insert succeeds, process the payment and store the response against the key.\nIf the key already exists, return the stored response; if the first attempt is still in progress, return a conflict or wait.\nPass the same key on to the payment provider so it also dedupes.\nExpire keys after a day or so."
+        }
+      ]
+    },
+    {
+      "id": "sysdesign-07",
+      "title": "Design a URL shortener",
+      "minutes": 40,
+      "learn": "Requirements: create a short link for a long URL (optional custom alias and expiry); redirect a short link to the original. Non-functional: redirects are fast (under about 100 ms) and highly available; codes are unique; reads far outnumber writes (assume 100 to 1 or more).\nEstimate: say 100 million new links a month, about 40 writes per second, about 4,000 redirects per second. A 7 character base62 code gives about 3.5 trillion values. Each row is about 500 bytes, so a few billion links is on the order of a terabyte.\nAPI: POST /urls with long_url, optional alias and expires_at, returns short_url. GET /{code} returns a redirect.\nData model: urls table with code as primary key, long_url, user_id, created_at, expires_at.\nArchitecture: client, load balancer, a write service and a read service, a key-value or relational store keyed by code, Redis cache in front of reads, optionally a CDN.\nDeep dive 1, generating unique codes: a global counter encoded in base62 (each server takes a block of ids so the counter is not a bottleneck), versus hashing the URL and handling collisions.\nDeep dive 2, the read path: cache-aside in Redis with LRU eviction, since a small share of links get most clicks; database replicas behind it.\nMention 301 versus 302: 301 lets browsers cache the redirect (less load, no click analytics); 302 keeps every click coming to you.",
+      "code": "",
+      "tasks": [
+        {
+          "id": "sysdesign-07-a",
+          "text": "How do you generate the short code so that two requests never get the same one?",
+          "url": "",
+          "level": "medium",
+          "hint": "Counter in base62 with id ranges per server.",
+          "answer": "Option 1: hash the long URL (for example MD5), take the first 7 base62 characters. Collisions are possible, so you must check the database and retry with a salt. Extra read on every write.\nOption 2: a unique counter converted to base62. No collisions by construction.\nTo avoid one central counter being a bottleneck, each app server reserves a block of, say, 1,000 ids from a coordinator (a database sequence or Redis INCRBY) and hands them out from memory.\nIf a server dies, its unused ids are skipped, which is fine.\nSequential codes are guessable; if that matters, shuffle the id with a reversible scramble before encoding.\nI would pick the counter with ranges."
+        },
+        {
+          "id": "sysdesign-07-b",
+          "text": "One link goes viral and gets a million clicks a minute. What happens?",
+          "url": "",
+          "level": "medium",
+          "hint": "Hot key on the read path.",
+          "answer": "That is about 17,000 reads per second for one key.\nThe key sits in Redis, so the database is not touched after the first read.\nTo protect a single Redis shard, keep the hottest codes in each server's local memory for a few seconds as well.\nIf analytics are not needed, a CDN or a 301 lets edges and browsers answer without reaching us.\nThe read service is stateless, so autoscale it behind the load balancer.\nClick counting goes to a stream and is aggregated asynchronously, never a synchronous database increment per click."
+        },
+        {
+          "id": "sysdesign-07-c",
+          "text": "How do you support custom aliases and link expiry?",
+          "url": "",
+          "level": "easy",
+          "hint": "Uniqueness constraint; lazy expiry.",
+          "answer": "Custom alias: the alias is used as the code. Insert with the primary key constraint; if it exists, return a conflict error.\nKeep generated codes and custom aliases from colliding, for example custom aliases must not be exactly 7 characters, or use a separate namespace.\nValidate aliases: length, allowed characters, reserved words.\nExpiry: store expires_at. On redirect, check it and return 404 or 410 if past.\nSet the cache TTL to no longer than the remaining life of the link.\nA background job deletes expired rows in batches, or use the store's built-in TTL."
+        },
+        {
+          "id": "sysdesign-07-d",
+          "text": "Product now wants click analytics per link. What do you add?",
+          "url": "",
+          "level": "medium",
+          "hint": "Do not slow the redirect.",
+          "answer": "Keep the redirect fast: the read service publishes a click event (code, time, country, referrer) to a stream and returns immediately.\nUse 302 so every click reaches the service.\nA consumer aggregates counts per link per minute or hour and writes to an analytics table or a column store.\nThe dashboard reads the aggregates, not raw events.\nRaw events go to cheap blob storage for later reprocessing.\nCounts are eventually consistent, a few seconds to a minute behind, which is fine for analytics."
+        }
+      ]
+    },
+    {
+      "id": "sysdesign-08",
+      "title": "Design a news feed / timeline",
+      "minutes": 45,
+      "learn": "Requirements: users post; users follow others; users see a home feed of posts from people they follow, newest first (ranking out of scope). Non-functional: feed loads in under about 200 ms, high availability, eventual consistency is fine (a post may take seconds to appear), very read heavy.\nEstimate: 100 million daily users, each loads the feed about 10 times a day: about 12,000 feed reads per second. A few posts per user per day: a few thousand writes per second.\nAPI: POST /posts; POST /users/{id}/follow; GET /feed?cursor=.\nData model: posts by post_id, plus an index by (user_id, created_at); follows as (follower_id, followee_id) in both directions; a feed cache per user holding a capped list of post ids.\nArchitecture: post service, follow service, feed service, a queue for fan-out workers, Redis for feed lists and post cache, blob storage and CDN for media.\nDeep dive 1, fan-out: on write (push the post id into each follower's feed list when posting; fast reads, expensive for accounts with many followers) versus on read (pull recent posts of everyone you follow and merge; cheap writes, slow reads).\nDeep dive 2, the hybrid: push for normal accounts, pull for celebrities, merge at read time. Feed lists store ids only; post bodies are fetched from a cache.\nPaginate with a cursor on (created_at, post_id).",
+      "code": "",
+      "tasks": [
+        {
+          "id": "sysdesign-08-a",
+          "text": "How do you handle a celebrity with 100 million followers?",
+          "url": "",
+          "level": "hard",
+          "hint": "Do not fan out their posts on write.",
+          "answer": "Pushing one post into 100 million feed lists takes minutes and floods the workers, delaying everyone else.\nSo mark accounts above a follower threshold as pull accounts and skip fan-out for them.\nAt read time, the feed service takes the user's precomputed feed list and merges in recent posts from the few celebrities that user follows.\nThose celebrity timelines are heavily cached because millions of readers share them.\nThe merge is small: a handful of sorted lists.\nTrade-off: slightly more work per read, in exchange for bounded write cost."
+        },
+        {
+          "id": "sysdesign-08-b",
+          "text": "Why precompute feeds at all? Why not query at read time?",
+          "url": "",
+          "level": "medium",
+          "hint": "Compare the read cost for a user who follows 1,000 people.",
+          "answer": "Reading at request time means fetching recent posts from every followed account and merging them; for someone following 1,000 accounts across many shards that is a wide scatter-gather on every page load.\nFeed reads are far more frequent than posts, so it is cheaper to do the work once at write time.\nPrecomputing makes a feed read one Redis list fetch plus a batch lookup of post bodies.\nCosts: memory for the lists, fan-out lag of a few seconds, and wasted work for inactive users.\nReduce the waste by only keeping feeds for recently active users and building the feed on demand when a dormant user returns."
+        },
+        {
+          "id": "sysdesign-08-c",
+          "text": "A user follows or unfollows someone. What happens to their feed?",
+          "url": "",
+          "level": "medium",
+          "hint": "Eventual consistency is acceptable; say what the user sees.",
+          "answer": "Follow: write the follow edge, then asynchronously fetch the new account's recent posts and merge them into the follower's feed list.\nUnfollow: write the removal, and filter that author's posts out at read time until the list naturally turns over, or run a job that removes them.\nBoth are eventually consistent within seconds.\nThe follow edge itself is strongly consistent so the button state is right immediately.\nKeep feed lists capped (for example the latest few hundred ids) so these repairs stay cheap."
+        },
+        {
+          "id": "sysdesign-08-d",
+          "text": "The user scrolls far past what is in the cached feed. Now what?",
+          "url": "",
+          "level": "medium",
+          "hint": "Fall back to the pull path.",
+          "answer": "The cache holds only the latest few hundred ids because most users never scroll further.\nWhen the cursor goes past the end of the list, fall back to the pull path: query the posts-by-author index for the followed accounts for posts older than the cursor and merge.\nThis is slower, but rare, and it can be paginated in small pages.\nOptionally keep older feed pages in a cheaper disk-based store.\nSay the trade-off: I optimise the first pages that carry nearly all the traffic and accept a slower deep scroll."
+        }
+      ]
+    },
+    {
+      "id": "sysdesign-09",
+      "title": "Design a chat / messaging app",
+      "minutes": 45,
+      "learn": "Requirements: one-to-one and small group chats; send and receive in real time; messages persist and are delivered when the receiver comes back online; delivered and read receipts if time allows. Non-functional: delivery under about 500 ms, no lost messages, ordered within a chat, available.\nEstimate: 100 million daily users sending 40 messages a day: 4 billion a day, about 46,000 per second. At around 100 bytes each that is about 400 GB a day.\nAPI: a WebSocket connection with events send_message, new_message, ack; REST for history: GET /chats/{id}/messages?cursor=.\nData model: messages partitioned by chat_id and sorted by a time-ordered message id; chat members table; a per-user list of chats; a per-device record of the last message acknowledged.\nArchitecture: clients hold a WebSocket to a chat server; a registry in Redis maps user to chat server; a message service persists to a wide-column store; push notifications for offline users.\nDeep dive 1, routing: sender's server persists the message first, then looks up the receiver's server and forwards it (directly or through a pub/sub channel per user). If the receiver is offline, the message waits in storage and a push notification is sent.\nDeep dive 2, guarantees: the client attaches a unique id for dedupe; the server acknowledges after the durable write; the receiver acknowledges delivery; on reconnect the client asks for everything after its last seen id.\nMedia goes to blob storage through presigned URLs; the message carries only the link.",
+      "code": "",
+      "tasks": [
+        {
+          "id": "sysdesign-09-a",
+          "text": "User A is connected to server 1 and user B to server 2. How does the message get from A to B?",
+          "url": "",
+          "level": "medium",
+          "hint": "Connection registry or pub/sub.",
+          "answer": "Server 1 receives the message over A's WebSocket and writes it to the message store first.\nOption 1, registry: Redis holds user to server mapping, updated on connect and disconnect with a heartbeat TTL. Server 1 looks up B and calls server 2, which pushes over B's socket.\nOption 2, pub/sub: each chat server subscribes to a channel for every user connected to it. Server 1 publishes to B's channel and whichever server holds B receives it.\nIf B has no connection, nothing is pushed; the message is already stored and a mobile push notification is sent.\nBecause the write happens before the forward, a lost forward is recovered when B syncs."
+        },
+        {
+          "id": "sysdesign-09-b",
+          "text": "How do you guarantee messages are not lost and arrive in order?",
+          "url": "",
+          "level": "hard",
+          "hint": "Persist then ack; server-assigned ordered ids; sync on reconnect.",
+          "answer": "Not lost: the server acknowledges to the sender only after the durable write. Until then the client retries with the same client-generated id, and the server dedupes on it.\nThe receiver acknowledges each message; the server tracks the last acknowledged id per device.\nOn reconnect the device sends its last id and the server returns everything after it.\nOrder: do not trust client clocks. The server assigns each message an id that increases within the chat (a per-chat sequence, or a time-sortable id). Clients sort by it.\nPartitioning by chat_id keeps a chat's messages on one partition, so the order is cheap to maintain.\nExactly-once on screen comes from at-least-once delivery plus dedupe by message id on the client."
+        },
+        {
+          "id": "sysdesign-09-c",
+          "text": "How does this change for a group with 10,000 members?",
+          "url": "",
+          "level": "hard",
+          "hint": "Fan-out cost; do not write a copy per member.",
+          "answer": "Store the message once, keyed by the group's chat_id, not once per member.\nDelivery fans out only to members who are online right now: look up members, find their servers, push.\nDo that fan-out asynchronously through a queue so the sender's acknowledgement is not delayed.\nOffline members fetch new messages by chat when they return, using their last read position.\nBatch or collapse push notifications for large groups, and skip per-message read receipts.\nFor very large channels, clients subscribe to the channel topic and pull, rather than the server pushing per user."
+        },
+        {
+          "id": "sysdesign-09-d",
+          "text": "How would you show who is online?",
+          "url": "",
+          "level": "medium",
+          "hint": "Heartbeats with a TTL; limit who gets updates.",
+          "answer": "Each connected client sends a heartbeat every so often; the server sets a presence key in Redis with a TTL a bit longer than the interval.\nIf the key exists the user is online; when heartbeats stop, it expires and gives a last seen time.\nDo not broadcast every change to all contacts. Send presence only for users currently visible on someone's screen, or let clients fetch it when a chat opens.\nPresence is best effort and eventually consistent; a few seconds of error is fine.\nAvoid flapping on poor networks by waiting a short grace period before showing offline."
+        }
+      ]
+    },
+    {
+      "id": "sysdesign-10",
+      "title": "Design a rate limiter",
+      "minutes": 40,
+      "learn": "Requirements: limit requests per client (user id, API key or IP) per endpoint according to configurable rules; reject excess with a clear response. Non-functional: adds only a few ms to each request, works across many servers, highly available, limits roughly accurate.\nEstimate: if the API takes 100,000 requests per second, the limiter does 100,000 checks per second; each is one or two Redis operations. With 10 million active clients and about 100 bytes of state each, that is around 1 GB: it fits in memory.\nInterface: allow(client_id, rule) returns allowed or denied, plus remaining and retry-after. Rejections return HTTP 429 with Retry-After.\nData model: rules (endpoint, limit, window) in a config store, cached in each gateway; counters in Redis keyed by client and rule.\nArchitecture: runs as middleware in the API gateway; Redis cluster holds counters; a config service pushes rule changes.\nDeep dive 1, the algorithm: token bucket as the default (allows bursts, two numbers per key: tokens and last refill time). Compare with fixed window (edge burst problem) and sliding window counter.\nDeep dive 2, correctness and speed when distributed: atomic check-and-update with a Lua script; Redis sharded by client key; what to do when Redis is slow or down.\nMention client-side behaviour: backoff with jitter when a 429 arrives.",
+      "code": "",
+      "tasks": [
+        {
+          "id": "sysdesign-10-a",
+          "text": "Which algorithm would you choose and why?",
+          "url": "",
+          "level": "medium",
+          "hint": "Compare burst behaviour and memory.",
+          "answer": "Token bucket. Each client has a bucket of capacity B that refills at R tokens per second; a request takes one token or is rejected.\nIt allows short bursts, which real clients produce, while holding the long-run rate.\nIt needs only two values per client, so memory is small, and the refill can be computed lazily on each request from the elapsed time.\nFixed window is simpler but allows double the limit across a window edge.\nSliding window log is exact but stores every timestamp.\nSliding window counter is a good alternative when you need a strict N per window with little memory."
+        },
+        {
+          "id": "sysdesign-10-b",
+          "text": "Two gateway instances check the same user at the same instant. How do you avoid letting both through on the last token?",
+          "url": "",
+          "level": "medium",
+          "hint": "Atomic read-modify-write.",
+          "answer": "The bug is a race: both read tokens equals 1, both allow, both write 0.\nMake the read, refill calculation, check and decrement a single atomic operation in Redis using a Lua script, which Redis runs without interleaving.\nFor a fixed window, the atomic INCR with an expiry does the same job.\nUse the Redis server's clock inside the script so gateway clock differences do not matter.\nAll keys for one client hash to one shard, so no cross-shard coordination is needed."
+        },
+        {
+          "id": "sysdesign-10-c",
+          "text": "Redis becomes unavailable. What does the limiter do?",
+          "url": "",
+          "level": "medium",
+          "hint": "Fail open or closed, and a local fallback.",
+          "answer": "Give the Redis call a very short timeout so a slow limiter cannot stall every request.\nFail open for a normal product API: let requests through and alert. A limiter outage should not become a full outage.\nFail closed only where the limit is a safety or cost control, such as an expensive or abuse-prone endpoint.\nAs a middle path, fall back to a coarse in-memory limiter per gateway instance, with the limit divided by the number of instances.\nRun Redis with replicas and automatic failover; losing a few seconds of counters is acceptable."
+        },
+        {
+          "id": "sysdesign-10-d",
+          "text": "The Redis round trip on every request is too slow at our scale. How do you reduce it?",
+          "url": "",
+          "level": "hard",
+          "hint": "Trade accuracy for latency with local batching.",
+          "answer": "Let each gateway instance keep a local counter and reserve tokens from Redis in batches, for example 50 at a time, instead of one per request.\nMost requests are then decided in memory; Redis is contacted only when the local batch runs out.\nThe cost is accuracy: unused local tokens on one instance can let the global total drift over the limit slightly.\nKeep batches small relative to the limit and expire them quickly.\nCache rules locally and pipeline Redis calls when several rules apply to one request.\nCo-locate Redis with the gateways so the round trip is well under a millisecond."
+        }
+      ]
+    },
+    {
+      "id": "sysdesign-11",
+      "title": "Design a notification system",
+      "minutes": 40,
+      "learn": "Requirements: other services ask to notify a user; deliver by push, SMS, email or in-app according to user preferences; support templates; optional scheduling. Non-functional: at-least-once delivery without visible duplicates, urgent messages (login codes) within seconds, bulk campaigns must not delay urgent ones, high throughput.\nEstimate: 50 million notifications a day is about 600 per second on average, but campaigns create bursts of tens of thousands per second, so design for bursts.\nAPI: POST /notifications with user_id or segment, template_id, variables, priority, idempotency_key. GET /users/{id}/notifications for the in-app inbox. PUT /users/{id}/preferences.\nData model: notification (id, user, template, channel, status, attempts); preferences per user and category; device tokens; templates.\nArchitecture: notification service validates, checks preferences and limits, then writes to per-channel, per-priority queues. Channel workers render the template and call the provider (APNs, FCM, an SMS provider, an email provider). A status table tracks the outcome.\nDeep dive 1, reliability: retries with exponential backoff, dead-letter queue, dedupe by idempotency key, fallback to a second provider or a second channel.\nDeep dive 2, fairness and limits: separate queues by priority, per-user caps so nobody gets spammed, per-provider rate limits, quiet hours.\nThe in-app inbox is just a table read by the client; the other channels depend on third parties, so delivery is never fully guaranteed.",
+      "code": "",
+      "tasks": [
+        {
+          "id": "sysdesign-11-a",
+          "text": "How do you make sure a user does not receive the same notification twice?",
+          "url": "",
+          "level": "medium",
+          "hint": "Dedupe at intake and at send.",
+          "answer": "Queues deliver at least once and callers retry, so duplicates will happen unless you guard against them.\nAt intake: callers send an idempotency key (for example event id plus user plus channel). Store it with a unique constraint and drop repeats.\nAt send: before calling the provider, the worker conditionally sets the notification's status from pending to sending. Only one worker wins.\nIf the worker crashes after the provider accepted the message but before recording it, a retry may send again. Narrow this by passing a dedupe id to providers that support one.\nAccept that a rare duplicate is better than a lost login code, and say so."
+        },
+        {
+          "id": "sysdesign-11-b",
+          "text": "Marketing sends a campaign to 10 million users. How do you stop it delaying password reset codes?",
+          "url": "",
+          "level": "medium",
+          "hint": "Isolation by priority.",
+          "answer": "Use separate queues and separate worker pools for transactional and bulk traffic, so a bulk backlog cannot block urgent messages.\nExpand the campaign gradually: a job reads the audience in chunks and enqueues at a controlled rate rather than 10 million messages at once.\nRespect provider rate limits with a token bucket per provider; reserve part of the quota for the urgent queue.\nAutoscale bulk workers on queue depth.\nBulk can take minutes to hours; urgent has a target of seconds and its own alert on queue age."
+        },
+        {
+          "id": "sysdesign-11-c",
+          "text": "The email provider is down or returning errors. What happens?",
+          "url": "",
+          "level": "medium",
+          "hint": "Retry, circuit breaker, fallback.",
+          "answer": "Workers retry with exponential backoff and jitter; messages stay in the queue in the meantime.\nA circuit breaker stops calls after repeated failures so workers do not burn time on a dead provider.\nFor critical messages, fail over to a second provider, or fall back to another channel such as push or SMS.\nAfter the maximum number of attempts, move the message to a dead-letter queue and mark it failed so it can be replayed.\nDrop messages that are no longer useful when the provider recovers, such as an expired login code; give each message a time to live."
+        },
+        {
+          "id": "sysdesign-11-d",
+          "text": "How do you know whether a notification was actually delivered?",
+          "url": "",
+          "level": "easy",
+          "hint": "Provider callbacks and a status state machine.",
+          "answer": "Track a status per notification: created, queued, sent to provider, delivered, failed, opened.\nSent means the provider accepted it, not that the user saw it.\nProviders report outcomes by webhook or feedback (bounces, invalid tokens, delivery receipts). A webhook endpoint updates the status.\nRemove device tokens and email addresses the provider reports as invalid.\nOpens and clicks come from client events or tracking links.\nExpose metrics per channel and provider: delivery rate, latency, failure reasons."
+        }
+      ]
+    },
+    {
+      "id": "sysdesign-12",
+      "title": "Design ride sharing / nearby drivers",
+      "minutes": 45,
+      "learn": "Requirements: rider requests a ride from A to B and sees a fare estimate; the system matches a nearby available driver; driver accepts or declines; both see live location. Non-functional: match within seconds, a driver is never assigned to two rides, location writes are very heavy, availability matters more than perfect accuracy for location.\nEstimate: 1 million active drivers sending location every 4 seconds is 250,000 writes per second. Ride requests are far fewer, hundreds per second.\nAPI: POST /rides (pickup, dropoff) returns ride_id and estimate; POST /drivers/location (lat, lng); POST /rides/{id}/accept; a WebSocket or push channel for offers and live updates.\nData model: ride (id, rider, driver, status, pickup, dropoff, fare) in a relational store; driver status; driver location kept only in memory.\nArchitecture: location service writing to a geospatial index in Redis; ride service owning the ride state machine in the database; matching service that queries nearby drivers and sends offers; notification channel to driver apps.\nDeep dive 1, the nearby search: geohash or Redis GEO (store each driver's position, query by radius), or a quadtree or hexagonal grid. Search the rider's cell and neighbours. Locations are short-lived, so keep them in memory with a TTL and do not write each ping to the main database.\nDeep dive 2, consistent matching: offer to one driver at a time with a timeout (about 10 seconds); hold a lock on the driver while the offer is open; an atomic status change on accept so that only one ride wins.\nPartition the geo index by city or region.",
+      "code": "",
+      "tasks": [
+        {
+          "id": "sysdesign-12-a",
+          "text": "How do you find drivers near the rider efficiently?",
+          "url": "",
+          "level": "medium",
+          "hint": "A geospatial index, not a scan over latitude and longitude columns.",
+          "answer": "A plain query on latitude and longitude ranges is slow because a normal index handles one dimension well, not two.\nGeohash turns a position into a string where nearby points share a prefix, so a cell lookup is a prefix or range query.\nRedis GEO does this for you: add each driver's position, then search by radius from the pickup point, sorted by distance.\nAlways include neighbouring cells, because a driver just across a cell border is still close.\nFilter results by availability and vehicle type, then rank by estimated arrival time rather than straight-line distance.\nA quadtree adapts cell size to density, which helps when cities are dense and countryside is sparse."
+        },
+        {
+          "id": "sysdesign-12-b",
+          "text": "250,000 location updates per second. How do you handle the write load?",
+          "url": "",
+          "level": "hard",
+          "hint": "Ephemeral data: memory, TTL, sharding by region, fewer writes.",
+          "answer": "Do not write each ping to the durable database; only the latest position matters for matching.\nWrite to an in-memory geo index (Redis) and overwrite the previous value. Give entries a TTL so drivers who go silent drop out.\nShard the index by region or city so each shard takes a manageable share and queries stay local.\nReduce the volume at the source: the app sends less often when the driver is stationary or not available.\nIf trip history is needed, publish pings to a stream and write them in batches to cheap storage.\nA lost ping is harmless because the next one arrives in seconds, so this path favours availability and speed."
+        },
+        {
+          "id": "sysdesign-12-c",
+          "text": "How do you make sure one driver is not offered or assigned two rides at once?",
+          "url": "",
+          "level": "hard",
+          "hint": "Short lock for the offer, atomic state change for the accept.",
+          "answer": "When the matcher picks a driver, it takes a lock on that driver in Redis with a TTL equal to the offer timeout (SET if not exists).\nOther ride requests see the lock and skip that driver.\nIf the driver declines or the TTL passes, the lock is released and the matcher moves to the next candidate.\nOn accept, the ride service performs a conditional update in the database: set the driver on the ride and the driver's status to busy, only if the ride is still unassigned and the driver is still available.\nThe database condition is the real guarantee; the Redis lock just prevents wasted offers."
+        },
+        {
+          "id": "sysdesign-12-d",
+          "text": "A concert ends and thousands of people request rides from the same spot. What breaks and how do you cope?",
+          "url": "",
+          "level": "medium",
+          "hint": "Demand far above supply in one cell.",
+          "answer": "Many requests compete for the same few drivers, so matching retries pile up.\nPut ride requests into a queue per region so they are matched in order and at a controlled rate, instead of all hammering the geo index.\nWiden the search radius step by step and tell riders the expected wait.\nThe ride request is durable in the database, so a matcher crash does not lose it.\nPricing that rises with demand reduces requests and attracts drivers; mention it as a product lever.\nThe hot cell is a hot key: isolate that region's shard and scale its matchers."
+        }
+      ]
+    },
+    {
+      "id": "sysdesign-13",
+      "title": "Design ticket booking / payment with idempotency",
+      "minutes": 45,
+      "learn": "Requirements: browse an event and its seat map; select seats and hold them for a few minutes; pay; receive the ticket. Non-functional: never sell a seat twice (strong consistency on booking), event pages highly available and read heavy, survive a huge spike when a popular sale opens, never charge twice.\nEstimate: browsing is perhaps 100 times more frequent than booking. A popular sale can bring millions of users in the first minute for tens of thousands of seats.\nAPI: GET /events/{id}; GET /events/{id}/seats; POST /bookings (seat_ids) returns booking_id with an expiry; POST /bookings/{id}/pay with an idempotency key.\nData model: event; seat or ticket (id, event_id, status available, held or sold, booking_id, version); booking (id, user, status, expires_at); payment (id, booking_id, idempotency_key unique, status).\nArchitecture: event service with cache and CDN for reads; booking service on a relational database; a payment provider such as Stripe with webhooks; search index for discovery; a waiting room in front for hot sales.\nDeep dive 1, the hold: a conditional update that moves seats from available to held with an expiry, or a Redis lock with a TTL per seat, backed by a database constraint at confirmation. Expired holds return to available.\nDeep dive 2, payment: create the payment record with an idempotency key, call the provider with the same key, confirm the booking when the provider's webhook arrives, reconcile anything left pending.\nDeep dive 3 if time: virtual waiting queue to admit users at a controlled rate.",
+      "code": "",
+      "tasks": [
+        {
+          "id": "sysdesign-13-a",
+          "text": "Two users select the same seat at the same time. Walk me through exactly what happens.",
+          "url": "",
+          "level": "hard",
+          "hint": "One atomic conditional write decides the winner.",
+          "answer": "Both send POST /bookings for seat 12.\nThe booking service runs: update seat set status to held, booking_id, and hold expiry, where the seat id matches and status is available (or a previous hold has expired).\nThe database applies these one after another on the row. The first changes one row; the second changes zero rows.\nThe service checks the affected count: the first user gets a booking with a 10 minute timer; the second gets a seat no longer available response and the seat map refreshes.\nFor multiple seats, do it in one transaction so the user gets all or none.\nNo long-lived database locks are held while the user is typing card details."
+        },
+        {
+          "id": "sysdesign-13-b",
+          "text": "The user holds seats and then closes the tab. How are the seats released?",
+          "url": "",
+          "level": "medium",
+          "hint": "Expiry time checked lazily, plus cleanup.",
+          "answer": "Every hold has an expires_at.\nTreat a held seat whose expiry has passed as available: the conditional update and the seat map query both check the time, so correctness does not depend on a cleanup job.\nA background sweeper also resets expired holds and marks the bookings expired, to keep the data tidy.\nIf holds are kept in Redis instead, the key's TTL releases them automatically.\nAt payment confirmation, verify the hold is still valid; if payment succeeds after the hold expired and the seat has gone, refund automatically."
+        },
+        {
+          "id": "sysdesign-13-c",
+          "text": "The payment call times out. You do not know whether the card was charged. What do you do?",
+          "url": "",
+          "level": "hard",
+          "hint": "Idempotency key, pending state, webhook, reconciliation.",
+          "answer": "Before calling the provider, save a payment row with status pending and a unique idempotency key.\nOn timeout, retry the provider call with the same key; the provider returns the original result instead of charging again.\nDo not mark the booking failed on a timeout. Keep it pending and keep the seats held.\nThe provider's webhook is the source of truth: on success mark the payment paid and the booking confirmed, in one transaction. Make the webhook handler idempotent too, since webhooks repeat.\nA reconciliation job queries the provider for payments stuck in pending and resolves them.\nIf it turns out the charge succeeded but the booking cannot be honoured, refund."
+        },
+        {
+          "id": "sysdesign-13-d",
+          "text": "Tickets for a huge concert go on sale at 10:00 and 2 million people arrive. How does the system survive?",
+          "url": "",
+          "level": "hard",
+          "hint": "Do not let everyone reach the booking database.",
+          "answer": "Put a virtual waiting room in front of the sale: users join a queue (for example a Redis sorted set by arrival time) and see their position.\nAdmit users in batches sized to what the booking service can handle, each with a short-lived access token.\nServe the event page and static assets from the CDN, and cache the seat map for a second or two, with live updates pushed to admitted users.\nRate limit per user and filter bots at the edge.\nThe booking database only sees admitted users, so it stays within its limits and stays consistent.\nOnce sold out, short-circuit all new requests with a cached sold-out response."
+        }
+      ]
+    },
+    {
+      "id": "sysdesign-14",
+      "title": "Design typeahead / autocomplete",
+      "minutes": 40,
+      "learn": "Requirements: as the user types, return the top 5 to 10 completions for the prefix, ranked by popularity. Suggestions update as query popularity changes (hourly or daily is fine). Non-functional: under about 100 ms end to end because it runs per keystroke, highly available, eventual consistency.\nEstimate: 10 million daily users, 10 searches each, about 10 to 20 keystroke requests per search: on the order of a billion requests a day, about 12,000 to 25,000 per second, read heavy.\nAPI: GET /suggest?q=prefix&limit=10.\nData model: a mapping from prefix to its top K completions, precomputed. Raw query logs with counts.\nArchitecture, two paths. Serving: suggestion service reading prefix to top K from an in-memory trie or a key-value store or Redis sorted sets, with CDN and browser caching. Building: search logs go to a stream, a batch or streaming job aggregates counts, a builder computes the top K per prefix and publishes a new version.\nDeep dive 1, the data structure: a trie where each node stores its top K completions, so a lookup is a walk down the prefix with no subtree search; or simply a hash from prefix to list. Precomputing trades memory and build time for constant-time reads.\nDeep dive 2, freshness and updates: rebuild periodically and swap versions atomically; add a small real-time layer for trending queries if required.\nClient side: debounce keystrokes (wait about 100 to 200 ms), cache results per prefix, cancel stale requests.",
+      "code": "",
+      "tasks": [
+        {
+          "id": "sysdesign-14-a",
+          "text": "How do you return results in under 100 ms for every keystroke?",
+          "url": "",
+          "level": "medium",
+          "hint": "Precompute; never rank at request time.",
+          "answer": "Do the ranking offline. For every prefix, store the top K completions already sorted.\nServing is then a single in-memory or key-value lookup, around a millisecond.\nKeep the data in memory on the suggestion servers or in Redis; replicate it across regions so the network hop is short.\nCache at the edge and in the browser: short prefixes are few and shared by everyone, so the hit rate is high.\nOn the client, debounce so not every keystroke sends a request, and reuse the previous result when it still applies.\nLimit prefix length, for example to 20 characters, to bound storage."
+        },
+        {
+          "id": "sysdesign-14-b",
+          "text": "How do the suggestions get updated as popularity changes?",
+          "url": "",
+          "level": "medium",
+          "hint": "Offline aggregation and versioned swap.",
+          "answer": "Search queries are logged to a stream.\nAn aggregation job counts queries per time window, often with decay so recent activity weighs more. Sampling the logs is enough at high volume.\nA builder computes the top K per prefix from the counts and writes a new version of the index.\nServers load the new version in the background and switch atomically; the old one remains for rollback.\nDo not update the serving structure on every search: that would put a write on the hot read path for almost no benefit.\nFilter offensive or unsafe queries during the build."
+        },
+        {
+          "id": "sysdesign-14-c",
+          "text": "The index no longer fits on one machine. How do you split it?",
+          "url": "",
+          "level": "medium",
+          "hint": "Partition by prefix, but watch for skew.",
+          "answer": "Partition by the first characters of the prefix, with a small routing table from prefix range to shard.\nThe letters are not evenly popular, so split by measured load, not evenly by alphabet: a busy letter may need several shards while rare ones share one.\nAlternatively hash the full prefix to a shard; that is even, and since each request is for one exact prefix, a range scan is not needed.\nReplicate each shard for availability and read throughput.\nThe hash approach is simpler; I would choose it unless there is a need for range queries."
+        },
+        {
+          "id": "sysdesign-14-d",
+          "text": "A news event makes a brand new query popular within minutes. Your index rebuilds hourly. What can you do?",
+          "url": "",
+          "level": "hard",
+          "hint": "A small real-time layer merged at read time.",
+          "answer": "Add a streaming job that keeps counts over a short sliding window, for example the last 10 minutes, and detects queries whose rate has jumped.\nIt writes a small trending set per prefix to Redis with a short TTL.\nAt read time the service merges the precomputed top K with the trending entries for that prefix. The merge is tiny.\nThis keeps the main index simple and batch built, with a thin fresh layer on top.\nTrade-off: more moving parts and some risk of promoting spam, so apply thresholds and filtering."
+        }
+      ]
+    },
+    {
+      "id": "sysdesign-15",
+      "title": "Design file storage like Dropbox",
+      "minutes": 45,
+      "learn": "Requirements: upload and download files from any device; files sync automatically across a user's devices; share a file with others. Non-functional: files are never lost (durability first), large files supported (many GB), sync within seconds, uploads resume after a network drop.\nEstimate: 100 million users with 10 GB each is 1 exabyte of raw data, so file bytes must live in object storage; metadata is small by comparison.\nAPI: POST /files starts an upload and returns presigned URLs; PUT bytes directly to object storage; POST /files/{id}/complete; GET /files/{id} returns a download URL; GET /changes?cursor= lists changes since the last sync.\nData model: file metadata (id, owner, name, path, size, version, list of chunk hashes, status); chunk (hash, storage location); share (file, user, permission); a per-user change log.\nArchitecture: client app with a local watcher and chunker; metadata service on a relational database; object storage for chunks with a CDN for downloads; notification service telling devices that something changed.\nDeep dive 1, uploads: split files into chunks of a few MB, hash each chunk, upload chunks in parallel directly to object storage with presigned URLs. Resume by asking which chunks already exist. Identical chunks are stored once (deduplication). Editing a file re-uploads only changed chunks.\nDeep dive 2, sync: each device keeps a cursor into the change log; the server notifies devices over a long-lived connection or long poll; the device pulls changes and downloads missing chunks. Conflicts: detect with version numbers and keep both copies.\nMetadata is strongly consistent; the file is marked complete only after all chunks are verified.",
+      "code": "",
+      "tasks": [
+        {
+          "id": "sysdesign-15-a",
+          "text": "How do you upload a 50 GB file over an unreliable connection?",
+          "url": "",
+          "level": "medium",
+          "hint": "Chunks, presigned URLs, resume by hash.",
+          "answer": "The client splits the file into chunks of a few MB and computes a hash for each.\nIt asks the metadata service to start an upload; the service records the file as uploading with the chunk list and returns presigned URLs.\nThe client uploads chunks in parallel straight to object storage, so the bytes never pass through the application servers.\nIf the connection drops, the client asks which chunks are already stored and sends only the missing ones.\nWhen all chunks are present and their hashes verify, the service marks the file complete.\nThis is the same idea as multipart upload in S3."
+        },
+        {
+          "id": "sysdesign-15-b",
+          "text": "Why do file bytes not go through your API servers?",
+          "url": "",
+          "level": "easy",
+          "hint": "Think about bandwidth, memory and long-held connections.",
+          "answer": "Proxying would make every server carry gigabytes of traffic and hold connections open for minutes, so you would need far more servers.\nIt adds a hop and a failure point without adding value.\nObject storage is already built to accept large uploads at scale and store them durably.\nA presigned URL lets the client talk to storage directly, with a signature that grants access to one object for a short time, so security is preserved.\nThe API servers handle only small metadata requests and stay cheap and stateless.\nDownloads work the same way, through a CDN."
+        },
+        {
+          "id": "sysdesign-15-c",
+          "text": "How does a second device find out that a file changed?",
+          "url": "",
+          "level": "medium",
+          "hint": "Push a small signal, then pull the changes.",
+          "answer": "Each change to a user's files is appended to that user's change log with an increasing sequence number.\nEach device stores the last sequence number it has applied.\nDevices keep a long poll or WebSocket open to a notification service. When a change is committed, the service signals the user's other devices that there is something new.\nThe device then calls GET /changes with its cursor, gets the changed metadata, and downloads only the chunks it does not have.\nIf a device was offline, it does the same pull on reconnect, so no signal needs to be stored for it.\nA periodic poll is the safety net if a signal is missed."
+        },
+        {
+          "id": "sysdesign-15-d",
+          "text": "Two devices edit the same file while offline. What happens when they reconnect?",
+          "url": "",
+          "level": "medium",
+          "hint": "Version check; keep both.",
+          "answer": "Each upload includes the version the edit was based on.\nThe first device to sync succeeds and the version increases.\nThe second device's upload is based on an old version, so the conditional update fails and the server reports a conflict.\nFor general files the system cannot merge contents, so it keeps both: the second edit is saved as a conflicted copy with the device name and date, and the user decides.\nNothing is silently overwritten, which is the property that matters.\nAutomatic merging would need a document-aware approach such as operational transforms, which is a different product."
+        }
+      ]
+    },
+    {
+      "id": "sysdesign-16",
+      "title": "Design video streaming (YouTube / Netflix)",
+      "minutes": 45,
+      "learn": "Requirements: upload a video; watch a video with smooth playback on any device and network; (search, comments and recommendations out of scope). Non-functional: playback starts quickly and rarely buffers, high availability for watching, uploads may take minutes to process, enormous storage and bandwidth, reads vastly outnumber uploads.\nEstimate: 1 million uploads a day at 500 MB is 500 TB a day of originals, before the extra renditions. Watching dominates bandwidth, so the CDN carries nearly all bytes.\nAPI: POST /videos returns video_id and presigned upload URLs; GET /videos/{id} returns metadata and the manifest URL; the player then fetches segments from the CDN.\nData model: video metadata (id, owner, title, status, manifest location, renditions); bytes in object storage.\nArchitecture: upload directly to object storage in parts; an upload-complete event triggers a processing pipeline; workers split the video into segments and transcode each into several resolutions and bitrates; outputs and manifest files go to object storage; the CDN serves them; the metadata service marks the video ready.\nDeep dive 1, processing pipeline: a set of tasks (split, transcode per segment and resolution in parallel, thumbnails, build manifest) run by workers from a queue, with retries per task and an orchestrator tracking state.\nDeep dive 2, playback: adaptive bitrate streaming (HLS or DASH). Video is cut into segments of a few seconds at several quality levels; a manifest lists them; the player measures its bandwidth and picks the quality for each next segment.\nMetadata reads are cached; view counts are aggregated asynchronously.",
+      "code": "",
+      "tasks": [
+        {
+          "id": "sysdesign-16-a",
+          "text": "How does playback adapt when the viewer's network gets worse?",
+          "url": "",
+          "level": "medium",
+          "hint": "Segments at several bitrates plus a manifest; the client decides.",
+          "answer": "Each video is stored as short segments of a few seconds, encoded at several resolutions and bitrates.\nA manifest file lists the available qualities and the URL of every segment.\nThe player downloads the manifest, starts at a modest quality for a fast start, and measures download speed and buffer level.\nBefore each segment it picks the highest quality the connection can sustain; if bandwidth drops it switches down at the next segment boundary, without stopping.\nThe logic is in the client; the server side is static files on a CDN, which is why it scales.\nHLS and DASH are the two standard formats for this."
+        },
+        {
+          "id": "sysdesign-16-b",
+          "text": "Transcoding a two hour video takes a long time. How do you make it fast and reliable?",
+          "url": "",
+          "level": "hard",
+          "hint": "Split, parallelise, retry per piece.",
+          "answer": "Split the source into segments first; each segment and target quality is an independent task.\nPut tasks on a queue and let a pool of workers process them in parallel, so total time depends on the number of workers, not the length of the video.\nAn orchestrator tracks the task graph: split, transcode, thumbnails, then build the manifest when all pieces are done.\nIf a worker dies, only its segment is retried; tasks are idempotent because they write to a deterministic output path.\nAutoscale workers on queue depth.\nPublish the low resolution first so the video becomes watchable sooner, and add higher qualities as they finish."
+        },
+        {
+          "id": "sysdesign-16-c",
+          "text": "Why is the CDN central to this design, and what about videos almost nobody watches?",
+          "url": "",
+          "level": "medium",
+          "hint": "Latency and bandwidth for the popular head; cost for the long tail.",
+          "answer": "Video is large and latency sensitive. Serving it from an edge location near the viewer cuts start time and buffering, and keeps the bandwidth off the origin.\nSegments never change once created, so they cache perfectly with long TTLs.\nPopularity is very skewed: a small share of videos gets most views. Those stay hot in edge caches.\nLong-tail videos are fetched from the origin on demand and may not stay cached; that is acceptable because they are rare.\nTo control cost, keep fewer renditions for unpopular videos and move old originals to colder storage.\nFor a known big release, push the content to edges ahead of time."
+        },
+        {
+          "id": "sysdesign-16-d",
+          "text": "How would you count views for a video with millions of concurrent viewers?",
+          "url": "",
+          "level": "medium",
+          "hint": "Never increment a database row per view.",
+          "answer": "A row update per view would make one row a severe write hotspot.\nThe player sends a view event; the service publishes it to a stream partitioned by video id.\nA stream consumer aggregates counts in memory over short windows and writes the totals in batches.\nThe displayed count is read from a cache and is a few seconds behind, which is fine.\nFor a single extremely hot video, spread its events across several partitions by adding a suffix to the key and sum the partial counts.\nDedupe or filter fraudulent views in the pipeline, not in the request path."
+        }
+      ]
+    },
+    {
+      "id": "sysdesign-17",
+      "title": "Design a web crawler",
+      "minutes": 40,
+      "learn": "Requirements: start from seed URLs, download pages, extract links, follow them, store the content for a later use such as a search index. Non-functional: polite (respect robots.txt and do not overload any site), fault tolerant (a crash does not lose progress), scalable to billions of pages, avoids duplicates and traps.\nEstimate: 1 billion pages in a month is about 400 pages per second. At about 100 KB per page that is about 100 TB of raw content. The work is bound by network and politeness, not CPU.\nInterface: no user-facing API; input is the seed list, output is stored pages plus metadata.\nData model: URL record (url, host, status, last fetched, content hash, depth); per-host record (robots rules, crawl delay, next allowed fetch time); page content in blob storage.\nArchitecture: URL frontier (queues), fetcher workers, DNS cache, blob storage for raw pages, parser workers that extract links, a URL filter and dedupe step that feeds new URLs back to the frontier.\nDeep dive 1, the frontier and politeness: one logical queue per host with a next-allowed time, so each host gets at most one request every second or so, while many hosts are crawled in parallel. Back off on errors and slow responses.\nDeep dive 2, dedupe and robustness: normalise URLs and check a seen-set (a Bloom filter in front of a store); hash page content to skip duplicates; limit depth and URL length to escape traps; separate fetching from parsing so each stage retries independently.\nRecrawl pages at a frequency based on how often they change.",
+      "code": "",
+      "tasks": [
+        {
+          "id": "sysdesign-17-a",
+          "text": "How do you make sure you do not overload a single website?",
+          "url": "",
+          "level": "medium",
+          "hint": "Per-host scheduling, not a single global queue.",
+          "answer": "Fetch and cache each host's robots.txt and obey its disallow rules and crawl delay.\nOrganise the frontier by host: each host has its own queue and a next-allowed-fetch time.\nA fetcher takes a URL only from a host whose time has come, then sets the next time to now plus the delay.\nRoute all URLs of one host to the same queue or worker (hash by host) so the limit cannot be bypassed by parallel workers; or enforce it with a shared per-host rate limiter in Redis.\nBack off exponentially when a host returns errors, 429s or slow responses.\nGlobal throughput comes from crawling many hosts at once."
+        },
+        {
+          "id": "sysdesign-17-b",
+          "text": "How do you avoid crawling the same page twice?",
+          "url": "",
+          "level": "medium",
+          "hint": "URL dedupe and content dedupe are different checks.",
+          "answer": "Normalise URLs first: lower-case the host, remove fragments, sort or drop tracking parameters, resolve relative links.\nKeep a set of URLs already seen. At billions of URLs, put a Bloom filter in front: it answers definitely new or probably seen using little memory. A false positive means an occasional page is skipped, which is acceptable.\nThe authoritative record is the URL table keyed by a hash of the URL.\nDifferent URLs can serve the same content, so also hash the page body and skip storing and parsing when the hash is already known.\nNear-duplicates need a similarity hash; mention it and move on."
+        },
+        {
+          "id": "sysdesign-17-c",
+          "text": "A fetcher crashes mid-crawl. How do you avoid losing URLs?",
+          "url": "",
+          "level": "medium",
+          "hint": "Durable queue with acknowledgements.",
+          "answer": "Keep the frontier in a durable queue or database, not in worker memory.\nA worker takes a URL under a visibility timeout and acknowledges only after the page is stored and the next stage is enqueued.\nIf the worker dies, the URL becomes visible again and another worker fetches it.\nFetching twice is harmless because storing by URL hash is idempotent.\nSplit the pipeline into stages (fetch, then parse) connected by queues, with the raw page in blob storage, so a parser failure does not require fetching again.\nCap retries and move URLs that keep failing to a dead-letter list."
+        },
+        {
+          "id": "sysdesign-17-d",
+          "text": "What is a crawler trap and how do you defend against it?",
+          "url": "",
+          "level": "easy",
+          "hint": "Infinite URL spaces.",
+          "answer": "A trap is a site that produces endless distinct URLs, by accident or on purpose: a calendar with a next link forever, session ids in URLs, endlessly nested paths.\nDefences: a maximum depth from the seed, a maximum URL length, and a cap on pages per host per crawl cycle.\nDetect repeating path patterns and near-identical content hashes from one host and lower that host's priority.\nPrioritise the frontier by page importance so low-value URLs wait at the back.\nKeep a manual block list for known offenders."
+        }
+      ]
+    },
+    {
+      "id": "sysdesign-18",
+      "title": "Design a distributed job scheduler",
+      "minutes": 45,
+      "learn": "Requirements: users schedule a job to run once at a time or on a recurring schedule (cron); the system runs it close to that time; users can see status and history. Non-functional: jobs are not lost, each run executes at least once and ideally not twice, starts within a few seconds of the due time, scales to millions of jobs a day, survives worker and scheduler crashes.\nEstimate: 100 million executions a day is about 1,200 per second on average, with spikes at round times such as midnight and the top of each hour.\nAPI: POST /jobs (task type, payload, schedule or run_at); GET /jobs/{id}; GET /jobs/{id}/executions; DELETE /jobs/{id}.\nData model: job (id, owner, definition, schedule); execution (job_id, scheduled time, status, attempt, worker, timestamps), partitioned by time bucket so that everything due in the next minute can be found with one cheap query.\nArchitecture: job service writes definitions and the next execution; a scheduler process queries executions due soon and pushes them to a queue; workers pull, run, and report status; a durable database underneath.\nDeep dive 1, timing: polling the database every second for millions of rows is too slow, so run two layers. Every minute or so, load executions due in the next window into a queue that supports delayed delivery (or an in-memory sorted structure), which releases each at its exact time.\nDeep dive 2, reliability: workers take a job under a lease (visibility timeout) and send heartbeats; if a worker dies the job reappears and is retried with backoff. That makes delivery at-least-once, so job handlers should be idempotent. Several scheduler instances split time buckets or elect a leader so one execution is not enqueued twice.\nRecurring jobs: when a run is enqueued or finishes, compute and insert the next execution.",
+      "code": "",
+      "tasks": [
+        {
+          "id": "sysdesign-18-a",
+          "text": "How do you make sure a job runs on time, within a couple of seconds, when there are millions of jobs?",
+          "url": "",
+          "level": "hard",
+          "hint": "Two phases: coarse database scan, fine in-memory or delayed-queue timing.",
+          "answer": "Store executions partitioned by a time bucket, for example the minute they are due, so finding what is due soon is a single-partition read, not a table scan.\nA scheduler wakes at a coarse interval and loads the executions due in the next few minutes.\nIt places them on a queue with a delivery delay equal to the time remaining, so the queue releases each at the right moment; workers pick it up at once.\nA job created to run sooner than the next scan is put straight on the delayed queue as well as in the database.\nKeep enough workers that the queue wait is near zero; autoscale on queue age.\nSpread load at round times by sharding buckets and pre-scaling for known peaks."
+        },
+        {
+          "id": "sysdesign-18-b",
+          "text": "A worker dies in the middle of a job. What happens?",
+          "url": "",
+          "level": "medium",
+          "hint": "Lease with heartbeat; retry; idempotency.",
+          "answer": "The worker held the job under a lease: the message is invisible to others for a timeout, and the worker extends it with heartbeats while it runs.\nWhen the worker dies, heartbeats stop, the lease expires, and the job becomes visible again for another worker.\nThe execution record's attempt count goes up; retries use exponential backoff up to a maximum, then the run is marked failed and sent to a dead-letter queue.\nBecause the first worker may have done part or all of the work, this is at-least-once execution.\nJob handlers must be idempotent, or use the execution id as an idempotency key for side effects.\nA short lease with heartbeats detects failure faster than one long fixed timeout."
+        },
+        {
+          "id": "sysdesign-18-c",
+          "text": "You run three scheduler instances for availability. How do you stop the same job being enqueued three times?",
+          "url": "",
+          "level": "hard",
+          "hint": "Partition ownership or an atomic claim.",
+          "answer": "Option 1, partition the work: time buckets are split into shards and each scheduler instance owns some shards, assigned through a coordination service. If an instance dies, its shards are reassigned.\nOption 2, claim atomically: each scheduler marks an execution as queued with a conditional update (only if status is still pending). Only one succeeds, the others skip it.\nOption 3, leader election: one active scheduler, others on standby. Simple, but a single instance limits throughput.\nEven so, design for the rare duplicate: workers do a conditional status change from queued to running before starting, so a second copy is dropped.\nI would combine shard ownership with the conditional claim."
+        },
+        {
+          "id": "sysdesign-18-d",
+          "text": "How do recurring (cron) jobs work in this design?",
+          "url": "",
+          "level": "medium",
+          "hint": "Job definition versus individual executions.",
+          "answer": "Separate the job definition (the schedule, the payload) from executions (one row per planned run).\nWhen a job is created, compute the first run time from the cron expression and insert one execution.\nWhen an execution is picked up for scheduling, compute the next run time and insert the next execution in the same transaction, so the chain cannot break.\nOnly one future execution exists at a time, so editing or deleting the job is simple.\nDecide the policy for missed runs after downtime: run once, run all, or skip. State it rather than leaving it undefined.\nIf a run is still going when the next is due, either skip or allow overlap according to a per-job setting."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Drawing boxes straight away without agreeing on the 3 core features and the non-functional targets, then designing the wrong system.",
+    "Starting with a complex architecture (microservices, Kafka, sharding everywhere) before a simple design that works. Over-engineering reads as memorised and gets marked down.",
+    "Naming a technology without a reason. Every choice needs because and the trade-off: we use Cassandra because writes are heavy and access is by key; we give up joins.",
+    "Spending 10 minutes on capacity arithmetic that changes nothing. Compute only the numbers that drive a decision and state the decision.",
+    "Running out of time before any deep dive. A mid-level candidate must have a complete end-to-end design by about minute 25.",
+    "Reciting a rehearsed answer and then freezing when the interviewer changes a requirement. Practise by changing one constraint in each design and reworking it out loud.",
+    "Ignoring failure: no word on what happens when a node, cache, queue consumer or third party goes down, or when a request is retried.",
+    "Saying strong consistency or eventual consistency for the whole system instead of deciding per feature and per piece of data.",
+    "Going silent while thinking, or arguing with hints. The interviewer's follow-up question is usually pointing at a gap; take it.",
+    "Forgetting the data model and API detail: no primary keys, no partition key, no pagination, user id taken from the request body."
+  ],
+  "sources": [
+    {
+      "title": "Hello Interview: System design delivery framework",
+      "url": "https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery"
+    },
+    {
+      "title": "Hello Interview: The system design interview, what is expected at each level",
+      "url": "https://www.hellointerview.com/blog/the-system-design-interview-what-is-expected-at-each-level"
+    },
+    {
+      "title": "Hello Interview: Meta system design versus product architecture",
+      "url": "https://www.hellointerview.com/blog/meta-system-vs-product-design"
+    },
+    {
+      "title": "Hello Interview: Meta E4 interview guide",
+      "url": "https://www.hellointerview.com/guides/meta/e4"
+    },
+    {
+      "title": "Hello Interview newsletter: Over-engineering is getting you down-levelled",
+      "url": "https://hellointerview.substack.com/p/over-engineering-is-getting-you-down"
+    },
+    {
+      "title": "Hello Interview newsletter: Design a rate limiter",
+      "url": "https://hellointerview.substack.com/p/design-a-rate-limiter"
+    },
+    {
+      "title": "System Design Primer (GitHub, donnemartin)",
+      "url": "https://github.com/donnemartin/system-design-primer"
+    },
+    {
+      "title": "ByteByteGo: Back-of-the-envelope estimation",
+      "url": "https://bytebytego.com/courses/system-design-interview/back-of-the-envelope-estimation"
+    },
+    {
+      "title": "interviewing.io: System design interview guide, part three",
+      "url": "https://interviewing.io/guides/system-design-interview/part-three"
+    },
+    {
+      "title": "Exponent: Meta system design interview",
+      "url": "https://www.tryexponent.com/blog/meta-system-design-interview"
+    },
+    {
+      "title": "IGotAnOffer: System design interview questions (ordered roughly by frequency)",
+      "url": "https://app.igotanoffer.com/blogs/tech/system-design-interviews"
+    },
+    {
+      "title": "Axios: Companies embrace in-person interviews to dodge the chatbots (Aug 2025)",
+      "url": "https://www.axios.com/2025/08/12/in-person-job-interview-artificial-intelligence"
+    },
+    {
+      "title": "System Design Nuggets: Google's system design interview (Mar 2026, prep-coach reporting)",
+      "url": "https://designgurus.substack.com/p/googles-system-design-interview-in"
+    },
+    {
+      "title": "System Design Nuggets: What changed in system design interviews (prep-coach opinion)",
+      "url": "https://designgurus.substack.com/p/what-changed-in-system-design-interviews"
+    }
+  ]
+}

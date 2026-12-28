@@ -25,7 +25,7 @@ For each field return one answer object with the field's id:
 - combobox without options, or with options_partial true and the right answer not listed: answer is the exact text to type into its search box (for a school, the full official name).
 - checkbox group: put every option to tick in choices, copied exactly.
 - single checkbox: answer "check" to tick it, otherwise leave it.
-- file: answer "RESUME" when the field asks for a resume or CV, "COVER" when it asks for a cover letter. Leave every other file field, and leave "apply with resume" / "Easy Apply" autofill uploads, which overwrite the form.
+- file: answer "RESUME" when the field asks for a resume or CV, "COVER" when it asks for a cover letter, including a general attachments field whose label lists a cover letter among what it takes ("Additional Attachments: Cover Letter, Portfolio, etc."). Leave every other file field. An "apply with resume" / "Easy Apply" / "autofill from resume" upload is left when the page has another resume field; when it is the only place on the page to give a resume, answer "RESUME" there, because on such sites it is the resume that goes with the application.
 Set leave true, answer "" and give a short reason when the field is in the profile's leave-blank list, when the profile and resume don't state the answer, or when you are unsure. Leaving a field is always better than guessing.
 
 Rules:

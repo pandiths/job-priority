@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saved hiring posts · Job Radar</title>
+<style>
+:root{--bg:#f7f6fb;--panel:#fff;--line:#dedcf0;--ink:#1c1b2e;--mute:#63617a;--accent:#4b3fe0;--red:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#141320;--panel:#1d1c2c;--line:#34324a;--ink:#ecebf5;--mute:#a09eb8;--accent:#9c93ff;--red:#ff8a80}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 60px}h1{font-size:22px;margin:0 0 4px}.sub{color:var(--mute);margin-bottom:18px}
+a{color:var(--accent)}.p{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.top{display:flex;gap:10px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}.who{font-weight:600}.hl,.at,.m{color:var(--mute);font-size:13px}
+.tx{white-space:pre-wrap;margin:8px 0;max-height:150px;overflow:auto;font-size:14px}
+.co{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.co input{font:inherit;padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:200px}
+button{font:inherit;padding:5px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}button.del{color:var(--red)}
+ul{margin:4px 0;padding-left:20px}li{margin:3px 0}.tag{font-size:12px;color:var(--mute)}.empty{color:var(--mute);padding:30px 0}
+</style></head><body><main>
+<h1>Saved hiring posts</h1>
+<div class="sub">Posts you saved with the Job Radar icon on LinkedIn. <a href="/">Back to Job Radar</a></div>
+<div id="list"></div>
+</main><script>
+const el=(tag,t,cls)=>{const e=document.createElement(tag);if(t)e.textContent=t;if(cls)e.className=cls;return e};
+const link=(t,u)=>{const a=el("a",t);if(/^https?:\/\//.test(u)){a.href=u;a.target="_blank";a.rel="noopener noreferrer"}return a};
+const post=(path,body)=>fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>r.json());
+const NOTE={applied:"applied",filled:"form filled, waiting to submit",blocked:"blocked",skipped:"skipped"};
+function draw(posts){
+  const list=document.getElementById("list");list.replaceChildren();
+  if(!posts.length)return list.append(el("div","Nothing saved yet. On LinkedIn, scroll a hiring post to the middle of the window and click the Job Radar icon.","empty"));
+  for(const p of posts){
+    const c=el("div","","p"),top=el("div","","top"),left=el("div");
+    left.append(el("div",p.author||"Unknown author","who"),el("div",p.headline,"hl"));
+    const right=el("div","","at");right.append(document.createTextNode(new Date(p.at).toLocaleString()+" "));if(p.url)right.append(link("Open post",p.url));
+    top.append(left,right);c.append(top,el("div",p.text,"tx"));
+    const co=el("div","","co"),inp=el("input"),save=el("button","Save company"),del=el("button","Remove","del");
+    inp.value=p.company;inp.placeholder="Company";inp.setAttribute("aria-label","Company");
+    save.onclick=()=>post("/api/posts/company",{id:p.id,company:inp.value}).then(r=>draw(r.posts));
+    del.onclick=()=>post("/api/posts/delete",{id:p.id}).then(r=>draw(r.posts));
+    co.append(el("span","Company:","m"),inp,save,del);c.append(co);
+    if(p.matches.length){c.append(el("div","Open jobs at this company in Radar:","m"));const ul=el("ul");
+      for(const m of p.matches){const li=el("li");li.append(link(m.title,m.url));if(m.location)li.append(el("span"," · "+m.location,"tag"));if(NOTE[m.bucket])li.append(el("span"," ("+NOTE[m.bucket]+")","tag"));ul.append(li)}c.append(ul)}
+    else c.append(el("div",p.company?"No open jobs for this company in Radar yet.":"Company not recognised. Type it above to see matching jobs.","m"));
+    if(p.links.length){c.append(el("div","Links in the post:","m"));const ul=el("ul");for(const u of p.links){const li=el("li");li.append(link(u.length>80?u.slice(0,80)+"…":u,u));ul.append(li)}c.append(ul)}
+    list.append(c)}
+}
+fetch("/api/posts").then(r=>r.json()).then(draw);
+</script></body></html>

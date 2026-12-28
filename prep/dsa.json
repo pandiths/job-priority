@@ -1,0 +1,1232 @@
+{
+ "id": "dsa",
+ "title": "DSA coding round",
+ "format": {
+  "what": "One interviewer gives you one or two algorithm problems in a shared editor or on a whiteboard. No AI tools, no autocomplete, and often no way to run the code. You talk through your thinking, write working code in a language you choose, test it by hand, and state time and space complexity. A typical loop has one such round as a phone screen and one to three more in the onsite.",
+  "length": "45 minutes is the common slot (about 35 minutes of real problem time after introductions and your questions). Some companies book 60 minutes.",
+  "scored_on": [
+   "Communication: you ask clarifying questions, explain the plan before coding, and talk while you write",
+   "Problem solving: you reach a sound approach, compare options and trade-offs, and need few hints",
+   "Technical competency: you turn the idea into clean, correct code at a steady pace, with good names and structure",
+   "Testing: you walk your own code through normal and edge cases and fix bugs yourself before being told",
+   "Complexity analysis: correct time and space, and you can say why",
+   "Follow-ups: how you adapt when the interviewer changes a constraint or extends the problem"
+  ],
+  "changed_2026": [
+   "All large companies: algorithm rounds are still here. In an interviewing.io survey of interviewers in 2025, no respondent from a FAANG company said their company had dropped algorithmic questions, but 58 percent of FAANG interviewers said they had changed the questions they ask (variants, longer setups, open-ended problems) and about a third said they probe more with follow-ups.",
+   "Google: interviewers report moving away from stock LeetCode problems toward multi-part questions with abstract framing, unusual wording and two or more data structures combined (Pragmatic Engineer, September 2025). Sundar Pichai said Google would bring back at least one in-person round, and interviewing.io reported in October 2025 a pilot of two virtual rounds followed by three to four in-person rounds. Expect to code in a room, possibly on a whiteboard.",
+   "Meta: interviewers must flag suspected cheating in most interview types, and candidates are asked to share the full screen and turn off background filters. Questions are reported to be more open-ended variants of popular problems. Meta is also piloting an AI-assisted coding round that replaces one onsite coding round for some candidates. The other coding round and the phone screen stay classic, with no AI.",
+   "Amazon: interviewers report replacing copy-pasted LeetCode questions with problems that use the same ideas but different wording and framing, to catch memorised answers (Pragmatic Engineer, September 2025).",
+   "Startups: many have dropped pure algorithm rounds and take-homes for AI-assisted, work-like tasks. In the same survey, two thirds of startup respondents said AI had meaningfully changed their process. Still expect a classic round at big tech and at companies such as Stripe or Uber, where respondents reported no process change."
+  ]
+ },
+ "framework": [
+  {
+   "step": "Listen and restate",
+   "minutes": 2,
+   "detail": "Listen to the whole problem without typing. Then repeat it in one or two sentences. Say: Let me check I understand. I am given X and I need to return Y. Is that right?"
+  },
+  {
+   "step": "Clarify",
+   "minutes": 3,
+   "detail": "Ask about input size, value range, empty input, duplicates, negative numbers, sorted or not, and what to return when there is no answer. Say: How large can n get? Can the input be empty? Can values repeat? Write the answers as short comments at the top. The size of n tells you the target complexity."
+  },
+  {
+   "step": "Examples",
+   "minutes": 2,
+   "detail": "Write one normal example and one edge case, and work out the expected output by hand. Say: Let me try a small example to be sure about the output. This often reveals the pattern and gives you test cases for later."
+  },
+  {
+   "step": "Brute force",
+   "minutes": 3,
+   "detail": "State the simplest correct solution and its complexity in under a minute. Do not code it unless asked. Say: The direct way is to check every pair, which is O(n squared). I think we can do better. Let me look for repeated work."
+  },
+  {
+   "step": "Optimise",
+   "minutes": 6,
+   "detail": "Name the bottleneck, then look for a pattern cue: sorted input, contiguous range, top k, prerequisites, count the ways. Propose an approach, give its complexity, and compare it with the brute force. Say: The repeated work is the inner search. A hash map makes that lookup O(1), so the total is O(n) time and O(n) space. Does that sound good before I code it? Wait for agreement. If stuck, think out loud about what you tried and take a hint without fuss."
+  },
+  {
+   "step": "Plan in comments",
+   "minutes": 2,
+   "detail": "Write three to five comment lines with the steps of the algorithm. Say: I will write the steps first, then fill them in. This keeps you on track and shows structure even if you run out of time."
+  },
+  {
+   "step": "Code",
+   "minutes": 14,
+   "detail": "Write the code top to bottom, speaking one short sentence per block. Use clear names such as left, right, seen, count. Put a tricky part in a helper function and say you will come back to it. Say: This loop moves the right edge. This while loop shrinks the window when it is invalid. If you go silent for more than about twenty seconds, say what you are thinking."
+  },
+  {
+   "step": "Dry run",
+   "minutes": 5,
+   "detail": "Do not say you are done yet. Say: Let me trace this with my example. Walk line by line with the small example and track variables in a comment. Then check edge cases: empty input, one element, all equal, the answer at the first or last index. Fix bugs calmly and say what was wrong."
+  },
+  {
+   "step": "Complexity",
+   "minutes": 2,
+   "detail": "State time and space, and why. Say: Each element enters and leaves the window once, so time is O(n). The dict holds at most k keys, so space is O(k). Count the recursion stack and the sort as part of the cost."
+  },
+  {
+   "step": "Follow-ups",
+   "minutes": 4,
+   "detail": "The interviewer will change something: larger input, a stream, a new constraint, or a second part. Say what changes in your approach before touching the code. Say: If the data does not fit in memory, I would process it in chunks and keep only the heap of size k. Modern rounds put much of the signal here, so save time for it."
+  },
+  {
+   "step": "Wrap up",
+   "minutes": 2,
+   "detail": "Summarise in two sentences: the approach, its complexity, and one thing you would improve or test with more time. Then ask your own question about the team."
+  }
+ ],
+ "cheats": [
+  {
+   "title": "Input size to target complexity",
+   "body": "n up to about 10 or 12: O(n!) is fine, permutations.\nn up to about 20 or 25: O(2^n), subsets, bitmask DP.\nn up to about 500: O(n^3).\nn up to about 5,000: O(n^2).\nn up to about 100,000 or 1,000,000: O(n log n) or O(n).\nn larger than about 10^8, or a huge value range: O(log n) or O(1), think binary search or math.\nRule of thumb: Python runs roughly 10 to 50 million simple steps per second, so aim for the low end of these ranges."
+  },
+  {
+   "title": "Big-O of common structures",
+   "body": "Array (Python list): index O(1), append O(1) amortised, insert or delete in the middle O(n), search O(n).\nHash map or set (dict, set): insert, delete, lookup O(1) average, O(n) worst case.\nStack (list): push and pop at the end O(1).\nQueue (collections.deque): append and popleft O(1). list.pop(0) is O(n), never use it as a queue.\nLinked list: insert or delete at a known node O(1), search O(n).\nBinary heap (heapq): peek O(1), push and pop O(log n), heapify O(n).\nBalanced BST: search, insert, delete O(log n). Python has no built-in one.\nTrie: insert and search O(L) for a word of length L.\nUnion-find: find and union nearly O(1) with path compression and union by size.\nGraph traversal BFS or DFS: O(V + E).\nSorting: O(n log n). Dijkstra with a heap: O((V + E) log V)."
+  },
+  {
+   "title": "Cost of Python operations",
+   "body": "x in list: O(n). x in set or dict: O(1) average.\nlist.append, list.pop(): O(1). list.pop(0), list.insert(0, x): O(n).\nlist slicing a[i:j]: O(j - i), it makes a copy.\nsorted(a) and a.sort(): O(n log n), stable (Timsort).\nmin(a), max(a), sum(a), a.count(x), a.index(x), reversed copy a[::-1]: O(n).\nString concatenation in a loop: O(n^2) in total. Collect parts in a list and use ''.join(parts), which is O(n).\nString slicing and comparison: O(length). Strings are immutable.\ndict and set copy: O(n). len() of anything: O(1).\nheapq.heappush and heappop: O(log n). heapq.nlargest(k, a): O(n log k).\nbisect.bisect_left: O(log n). bisect.insort: O(n) because of the shift.\nRecursion limit is about 1000 frames by default. Deep DFS may need an explicit stack."
+  },
+  {
+   "title": "Python toolbox: collections and heapq",
+   "body": "from collections import Counter, defaultdict, deque, OrderedDict\nCounter(s) counts items. Counter(s).most_common(k) gives the k most frequent. Counter(a) == Counter(b) checks anagrams.\ndefaultdict(list) and defaultdict(int) remove the need for key checks.\ndeque: append, appendleft, pop, popleft all O(1). Use it for BFS and sliding windows.\nOrderedDict: move_to_end(key), popitem(last=False). Good for LRU.\nimport heapq. It is a min-heap on a plain list.\nheapq.heappush(h, x), heapq.heappop(h), h[0] to peek, heapq.heapify(a).\nMax-heap: push -x and negate when you pop.\nPush tuples (priority, index, item) so ties never compare the items.\nheapq.nlargest(k, a, key=f) and heapq.nsmallest(k, a, key=f).\nheapq.heapreplace(h, x) pops then pushes in one step."
+  },
+  {
+   "title": "Python toolbox: sorting, bisect, itertools",
+   "body": "sorted(a, key=lambda x: (x[0], -x[1])) sorts by first field ascending then second descending.\na.sort(reverse=True) sorts in place. sorted returns a new list.\nintervals.sort(key=lambda iv: iv[1]) sorts by end time.\nimport bisect. bisect_left(a, x) is the first index with a[i] >= x. bisect_right(a, x) is the first index with a[i] > x.\nCount of values less than x in a sorted list: bisect_left(a, x).\nfrom itertools import accumulate, combinations, permutations, product\nlist(accumulate(a)) gives running sums. combinations(a, 2) gives all pairs.\nfrom functools import lru_cache. Put @lru_cache(maxsize=None) on a recursive function for instant memoisation. Arguments must be hashable, so use tuples, not lists.\nfloat('inf') and float('-inf') for starting bounds.\nenumerate(a) for index and value. zip(a, a[1:]) for neighbours. divmod(a, b) for quotient and remainder.\nord('b') - ord('a') gives 1. s.isalnum(), s.lower(), s[::-1]."
+  },
+  {
+   "title": "Pattern recognition: cue to pattern",
+   "body": "Seen before, count, duplicates, pair sum in unsorted data: hash map or set.\nSorted array, pair or triplet, palindrome, in place: two pointers.\nLongest or shortest contiguous substring or subarray with a condition: sliding window.\nMatching brackets, next greater element, previous smaller: stack or monotonic stack.\nSorted or rotated input, O(log n), smallest value that works: binary search.\nReverse, middle, cycle, merge on nodes: linked list with dummy head and fast and slow pointers.\nTree depth, path, diameter: DFS. Tree levels or nearest: BFS.\nBST, sorted order, kth smallest: inorder traversal or bounds.\nTop k, kth largest, median of a stream, merge k lists: heap.\nAll subsets, permutations, combinations, small n: backtracking.\nGrid islands, connected regions, fewest steps with equal cost: graph BFS or DFS.\nPrerequisites, ordering, dependencies: topological sort.\nGroups merging, connected or not, redundant edge: union-find.\nMeetings, ranges, overlaps: sort the intervals.\nCount the ways, min or max cost, choices that overlap: dynamic programming.\nTwo strings or a grid with a cost: 2-D dynamic programming.\nPrefix lookup, autocomplete, word dictionary: trie.\nRange sums, subarray sum equals k, negatives present: prefix sums with a hash map.\nAppears once, no extra space, powers of two: bit manipulation.\nWeighted shortest path: Dijkstra. Negative weights or a limit on edges: Bellman-Ford.\nClass with O(1) operations: combine a dict with a list, linked list or heap."
+  },
+  {
+   "title": "Edge-case checklist",
+   "body": "Run through this before you say you are done.\nEmpty input: empty list, empty string, None root.\nOne element, two elements.\nAll elements equal. Duplicates.\nAlready sorted, reverse sorted.\nNegative numbers and zero. Very large values.\nThe answer at the first index, the last index, or not present at all.\nTarget smaller than everything or larger than everything.\nk equal to 0, 1, or n. k larger than n.\nOdd and even lengths (middle, median, palindrome).\nStrings: spaces, mixed case, punctuation, a single character.\nTrees: only a root, a completely skewed tree.\nGraphs: disconnected parts, a cycle, a self-loop, a node with no edges.\nGrids: one row, one column, one cell.\nIntervals: touching ends, one inside another, identical intervals.\nInteger issues: division by zero, truncation toward zero for negatives, overflow if the problem assumes 32 bits."
+  },
+  {
+   "title": "Templates worth memorising",
+   "body": "Binary search, first True: while lo < hi; mid = (lo + hi) // 2; if ok(mid) then hi = mid else lo = mid + 1; answer is lo.\nSliding window: for right in range(n): add a[right]; while window is invalid: remove a[left] and left += 1; update the best.\nBFS: queue = deque([start]); seen = {start}; pop from the left; for each neighbour not in seen, add to seen and append.\nGrid neighbours: for dr, dc in ((1,0),(-1,0),(0,1),(0,-1)), then check 0 <= nr < rows and 0 <= nc < cols.\nBacktracking: append the choice, recurse, pop the choice. Record a copy with path[:].\nUnion-find: find with path compression, union by size, return False if both ends share a root.\nTopological sort: indegree array, queue of zero indegree nodes, a cycle exists if the output is shorter than n.\nDijkstra: heap of (dist, node); skip the entry if dist is larger than the best known; relax neighbours.\nMonotonic stack: while the stack is not empty and its top is smaller than the current value, pop and answer; then push the index.\nPrefix sum count: seen = {0: 1}; total += x; count += seen.get(total - k, 0); seen[total] = seen.get(total, 0) + 1."
+  },
+  {
+   "title": "Phrases to say out loud",
+   "body": "Before coding: Let me restate the problem. Can I assume the input fits in memory? What should I return if there is no answer?\nBrute force: The simplest approach is this, which costs O(n squared). I will use it as a baseline and improve it.\nProposing: I think a sliding window fits because we want the longest contiguous range under a constraint.\nChecking in: Does this approach sound reasonable before I start coding?\nWhile coding: I am writing a helper for the neighbour check so the main loop stays readable.\nStuck: Here is what I know and what I tried. I am wondering whether sorting first would help.\nTaking a hint: That helps, thank you. So if I keep the minimum so far, I no longer need the inner loop.\nTesting: Let me trace the example by hand before I call it done.\nBug found: I see an off-by-one here. The loop should stop one earlier. Let me fix that.\nComplexity: Time is O(n log n) from the sort. Extra space is O(n) for the result.\nTrade-off: I could cut space to O(1) with two pointers, at the price of sorting the input in place."
+  },
+  {
+   "title": "Daily 45-minute practice loop",
+   "body": "Minutes 0 to 5: read the unit's learn text and retype the template from memory.\nMinutes 5 to 30: one new problem under a timer, talking out loud, following the interview routine. No autocomplete and no AI.\nMinutes 30 to 38: if you did not finish, read the hint, then the outline, and code it yourself without looking.\nMinutes 38 to 45: redo one problem from three days ago from a blank editor.\nRule: if you have no idea after 10 minutes, look at the hint. Struggling for 40 minutes on one problem teaches little.\nRule: a problem counts as learned only when you can solve it again a week later in under 20 minutes.\nOnce a week: do two problems back to back in 40 minutes with no running of code, which is how the two-question rounds at Meta feel."
+  }
+ ],
+ "units": [
+  {
+   "id": "dsa-01",
+   "title": "Arrays and hashing",
+   "minutes": 45,
+   "learn": "Use it when the question asks: have I seen this before, how many times, or which items belong together.\nCues: duplicates, anagrams, pairs that sum to a target, frequency, grouping, unsorted input, need O(n).\nApproach: walk the array once and keep a dict or set of what you have seen so far.\nA dict maps value to index or count. A set answers membership in O(1) on average.\nFor grouping, build a canonical key (sorted string, or a tuple of 26 letter counts) and append to a defaultdict(list).\nTrade: you spend O(n) extra memory to remove a nested loop.\nSay out loud: the brute force is O(n^2) pairs, a hash map gives me the complement lookup in O(1).",
+   "code": "from collections import Counter, defaultdict\n\ndef two_sum(nums, target):\n    seen = {}                      # value -> index\n    for i, x in enumerate(nums):\n        if target - x in seen:\n            return [seen[target - x], i]\n        seen[x] = i\n    return []\n\ndef group_by_key(words):\n    groups = defaultdict(list)\n    for w in words:\n        groups[\"\".join(sorted(w))].append(w)\n    return list(groups.values())\n\ndef most_common(nums, k):\n    return [x for x, _ in Counter(nums).most_common(k)]",
+   "tasks": [
+    {
+     "id": "dsa-01-a",
+     "text": "Contains Duplicate: say whether any value appears at least twice",
+     "url": "https://leetcode.com/problems/contains-duplicate/",
+     "level": "easy",
+     "hint": "A set remembers everything you have already passed.",
+     "answer": "Walk the array and add each value to a set.\nIf the value is already in the set, return True.\nIf the loop ends, return False.\nShortcut: compare len(set(nums)) with len(nums).\nTime O(n), space O(n)."
+    },
+    {
+     "id": "dsa-01-b",
+     "text": "Valid Anagram: check two strings use the same letters",
+     "url": "https://leetcode.com/problems/valid-anagram/",
+     "level": "easy",
+     "hint": "Two anagrams have identical letter counts.",
+     "answer": "If lengths differ, return False.\nCount letters of both strings with Counter and compare the two counters.\nAlternative: one array of 26 counts, add for s and subtract for t, all must end at zero.\nTime O(n), space O(1) for a fixed alphabet."
+    },
+    {
+     "id": "dsa-01-c",
+     "text": "Two Sum: find indices of two numbers adding to target",
+     "url": "https://leetcode.com/problems/two-sum/",
+     "level": "easy",
+     "hint": "For each number, ask whether its complement was seen earlier.",
+     "answer": "Keep a dict from value to index.\nFor each x at index i, look up target - x in the dict.\nIf found, return the stored index and i.\nOtherwise store x with index i and continue.\nChecking before storing avoids using the same element twice.\nTime O(n), space O(n)."
+    },
+    {
+     "id": "dsa-01-d",
+     "text": "Group Anagrams: bucket words that are anagrams of each other",
+     "url": "https://leetcode.com/problems/group-anagrams/",
+     "level": "medium",
+     "hint": "Find a key that is the same for every anagram of a word.",
+     "answer": "Use a defaultdict(list).\nKey each word by its sorted letters, or by a tuple of 26 letter counts.\nAppend the word to the bucket for its key.\nReturn the bucket values.\nTime O(n k log k) with sorting or O(n k) with counts, where k is word length. Space O(n k)."
+    },
+    {
+     "id": "dsa-01-e",
+     "text": "Longest Consecutive Sequence: longest run of consecutive integers in unsorted array",
+     "url": "https://leetcode.com/problems/longest-consecutive-sequence/",
+     "level": "medium",
+     "hint": "Only start counting from a number that has no left neighbour.",
+     "answer": "Put all numbers in a set.\nFor each number x in the set, skip it if x - 1 is also in the set, because it is not a start.\nIf it is a start, count up x + 1, x + 2 and so on while they are in the set.\nTrack the longest run.\nEach number is visited a constant number of times.\nTime O(n), space O(n)."
+    }
+   ]
+  },
+  {
+   "id": "dsa-02",
+   "title": "Two pointers",
+   "minutes": 45,
+   "learn": "Use it on a sorted array or a string when you compare items from two positions.\nCues: sorted input, pair or triplet with a target sum, palindrome, remove in place, container or water between walls.\nOpposite ends: left starts at 0, right at the end. Move the side that can improve the answer.\nSame direction: a slow pointer writes, a fast pointer reads. Good for in-place removal and deduplication.\nWhy it works: with sorted data, moving left raises the sum and moving right lowers it, so each step discards a whole row of pairs.\nFor three numbers: sort, fix one, then run two pointers on the rest. Skip equal neighbours to avoid duplicate answers.\nUsually O(n) time after an O(n log n) sort, O(1) extra space.",
+   "code": "def pair_with_sum(sorted_nums, target):\n    left, right = 0, len(sorted_nums) - 1\n    while left < right:\n        s = sorted_nums[left] + sorted_nums[right]\n        if s == target:\n            return [left, right]\n        if s < target:\n            left += 1\n        else:\n            right -= 1\n    return []\n\ndef remove_value_in_place(nums, val):\n    write = 0\n    for read in range(len(nums)):\n        if nums[read] != val:\n            nums[write] = nums[read]\n            write += 1\n    return write                   # new logical length",
+   "tasks": [
+    {
+     "id": "dsa-02-a",
+     "text": "Valid Palindrome: check string reads same ignoring punctuation and case",
+     "url": "https://leetcode.com/problems/valid-palindrome/",
+     "level": "easy",
+     "hint": "Walk inward from both ends and skip characters that are not letters or digits.",
+     "answer": "Set left at the start and right at the end.\nMove left forward while it is not alphanumeric, move right back the same way.\nCompare the two characters in lower case. If they differ, return False.\nMove both inward and repeat until they cross.\nTime O(n), space O(1)."
+    },
+    {
+     "id": "dsa-02-b",
+     "text": "Two Sum II: find pair with target sum in sorted array",
+     "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",
+     "level": "medium",
+     "hint": "Sorted input lets you decide which pointer to move from the current sum.",
+     "answer": "Left at 0, right at the last index.\nIf the sum is too small move left up, if too large move right down.\nReturn the two positions when the sum matches. The problem wants 1-based indices.\nTime O(n), space O(1)."
+    },
+    {
+     "id": "dsa-02-c",
+     "text": "3Sum: list all unique triplets that sum to zero",
+     "url": "https://leetcode.com/problems/3sum/",
+     "level": "medium",
+     "hint": "Sort, fix the first number, then it is Two Sum II on the rest.",
+     "answer": "Sort the array.\nFor each index i, skip it if it equals the previous value.\nRun left and right pointers on the part after i looking for sum equal to minus nums[i].\nOn a hit, record the triplet, move both pointers, and skip repeated values on the left.\nYou can stop early when nums[i] is positive.\nTime O(n^2), space O(1) besides the output and the sort."
+    },
+    {
+     "id": "dsa-02-d",
+     "text": "Container With Most Water: pick two lines holding the most water",
+     "url": "https://leetcode.com/problems/container-with-most-water/",
+     "level": "medium",
+     "hint": "The shorter wall limits the area, so that is the one to move.",
+     "answer": "Left and right at the two ends.\nArea is the shorter height times the distance. Track the best.\nMove the pointer at the shorter wall inward, because keeping it can never give a larger area with a smaller width.\nStop when the pointers meet.\nTime O(n), space O(1)."
+    },
+    {
+     "id": "dsa-02-e",
+     "text": "Trapping Rain Water: total water held between elevation bars",
+     "url": "https://leetcode.com/problems/trapping-rain-water/",
+     "level": "hard",
+     "hint": "Water above a bar depends on the tallest bar to its left and to its right.",
+     "answer": "Keep left and right pointers and the running max on each side.\nAlways process the side with the smaller running max.\nOn that side, water at the current bar is the running max minus the bar height, then move inward and update the max.\nThe other side is guaranteed to have a wall at least as tall, so the smaller max is the true limit.\nTime O(n), space O(1). A simpler version uses two prefix-max arrays with O(n) space."
+    }
+   ]
+  },
+  {
+   "id": "dsa-03",
+   "title": "Sliding window",
+   "minutes": 45,
+   "learn": "Use it for the best contiguous subarray or substring that satisfies a condition.\nCues: longest, shortest, or count of substrings or subarrays; at most k distinct; contains all characters of; fixed size k.\nApproach: grow the window by moving right one step at a time. While the window is invalid, shrink it from the left.\nKeep a small state for the window: a count dict, a running sum, or the number of satisfied requirements.\nLongest-type questions: record the answer after the shrink loop. Shortest-type: record inside the loop while the window is still valid.\nIt only works when growing can only make the condition worse (or only better). With negative numbers and sums, use prefix sums instead.\nEach index enters and leaves once, so the time is O(n).",
+   "code": "from collections import defaultdict\n\ndef longest_with_at_most_k_distinct(s, k):\n    count = defaultdict(int)\n    left = best = 0\n    for right, ch in enumerate(s):\n        count[ch] += 1\n        while len(count) > k:          # window invalid: shrink\n            count[s[left]] -= 1\n            if count[s[left]] == 0:\n                del count[s[left]]\n            left += 1\n        best = max(best, right - left + 1)\n    return best\n\ndef max_sum_fixed_window(nums, k):\n    window = sum(nums[:k])\n    best = window\n    for i in range(k, len(nums)):\n        window += nums[i] - nums[i - k]\n        best = max(best, window)\n    return best",
+   "tasks": [
+    {
+     "id": "dsa-03-a",
+     "text": "Best Time to Buy and Sell Stock: max profit from one buy then sell",
+     "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+     "level": "easy",
+     "hint": "Remember the cheapest price seen so far.",
+     "answer": "Track the lowest price so far and the best profit so far.\nFor each price, profit if sold today is price minus the lowest so far. Update the best.\nThen update the lowest price.\nThis is a window whose left edge jumps to each new minimum.\nTime O(n), space O(1)."
+    },
+    {
+     "id": "dsa-03-b",
+     "text": "Longest Substring Without Repeating Characters: longest substring with all distinct characters",
+     "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+     "level": "medium",
+     "hint": "When a repeat appears, move the left edge past the earlier copy.",
+     "answer": "Keep a dict from character to its last index and a left pointer.\nFor each right index, if the character was seen at or after left, set left to that index plus one.\nStore the new index and update the best length right - left + 1.\nTime O(n), space O(size of the alphabet)."
+    },
+    {
+     "id": "dsa-03-c",
+     "text": "Longest Repeating Character Replacement: longest same-letter window after k replacements",
+     "url": "https://leetcode.com/problems/longest-repeating-character-replacement/",
+     "level": "medium",
+     "hint": "A window is valid when its length minus its most common letter count is at most k.",
+     "answer": "Keep letter counts for the window and the highest count seen.\nGrow right. If window length minus the highest count exceeds k, remove the left character and move left by one.\nThe highest count does not need to be lowered when shrinking, since only a larger one can improve the answer.\nAnswer is the largest window size reached.\nTime O(n), space O(26)."
+    },
+    {
+     "id": "dsa-03-d",
+     "text": "Permutation in String: check if s2 contains a permutation of s1",
+     "url": "https://leetcode.com/problems/permutation-in-string/",
+     "level": "medium",
+     "hint": "A fixed window of length len(s1) with the same letter counts.",
+     "answer": "If s1 is longer than s2, return False.\nCount letters of s1 and of the first window of s2 in two arrays of 26.\nSlide the window by one: add the new letter, remove the old one, compare the arrays.\nReturn True on the first match.\nTime O(n) with a constant 26 for each comparison, space O(1)."
+    },
+    {
+     "id": "dsa-03-e",
+     "text": "Minimum Window Substring: smallest window of s covering all of t",
+     "url": "https://leetcode.com/problems/minimum-window-substring/",
+     "level": "hard",
+     "hint": "Count how many distinct required letters are fully satisfied.",
+     "answer": "Build need as the letter counts of t and required as the number of distinct letters.\nGrow right and add to window counts. When a letter reaches its needed count, increase formed.\nWhile formed equals required, record the window if it is the smallest, then drop the left letter and move left. If that letter falls below its need, decrease formed.\nReturn the best window or an empty string.\nTime O(n + m), space O(size of the alphabet)."
+    }
+   ]
+  },
+  {
+   "id": "dsa-04",
+   "title": "Stack and monotonic stack",
+   "minutes": 45,
+   "learn": "Plain stack cues: matching brackets, undo, evaluate an expression, the most recent unresolved item.\nMonotonic stack cues: next greater or next smaller element, days until warmer, largest rectangle, span.\nPlain stack: push opening items, pop when the matching closer arrives, and check the pop is what you expect.\nMonotonic stack: keep indices whose values are in decreasing (or increasing) order.\nWhen a new value breaks the order, pop. The new value is the answer for every index you pop.\nStore indices, not values, so you can compute distances and widths.\nEach index is pushed and popped at most once, so the whole loop is O(n) even with the inner while.",
+   "code": "def is_balanced(s):\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n    for ch in s:\n        if ch in pairs:\n            if not stack or stack.pop() != pairs[ch]:\n                return False\n        else:\n            stack.append(ch)\n    return not stack\n\ndef next_greater(nums):\n    res = [-1] * len(nums)\n    stack = []                         # indices, values decreasing\n    for i, x in enumerate(nums):\n        while stack and nums[stack[-1]] < x:\n            res[stack.pop()] = x\n        stack.append(i)\n    return res",
+   "tasks": [
+    {
+     "id": "dsa-04-a",
+     "text": "Valid Parentheses: check brackets are closed in correct order",
+     "url": "https://leetcode.com/problems/valid-parentheses/",
+     "level": "easy",
+     "hint": "The latest opened bracket must be the first one closed.",
+     "answer": "Map each closing bracket to its opener.\nPush openers. On a closer, the stack must be non-empty and its top must be the matching opener, otherwise return False.\nAt the end the stack must be empty.\nTime O(n), space O(n)."
+    },
+    {
+     "id": "dsa-04-b",
+     "text": "Min Stack: stack that also returns its minimum in O(1)",
+     "url": "https://leetcode.com/problems/min-stack/",
+     "level": "medium",
+     "hint": "Store the minimum so far next to every element.",
+     "answer": "Keep a stack of pairs: the value and the minimum of everything at or below it.\nOn push, the new minimum is min(value, current minimum).\nPop removes the pair, top reads the value, getMin reads the second field of the top pair.\nAll operations O(1) time, O(n) space."
+    },
+    {
+     "id": "dsa-04-c",
+     "text": "Evaluate Reverse Polish Notation: compute value of a postfix expression",
+     "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+     "level": "medium",
+     "hint": "Numbers go on the stack, operators consume the top two.",
+     "answer": "For each token: if it is an operator, pop b then a, apply a op b, and push the result.\nOtherwise push int(token).\nDivision must truncate toward zero, so use int(a / b) in Python, not floor division.\nThe final answer is the only item left.\nTime O(n), space O(n)."
+    },
+    {
+     "id": "dsa-04-d",
+     "text": "Daily Temperatures: days to wait until a warmer day",
+     "url": "https://leetcode.com/problems/daily-temperatures/",
+     "level": "medium",
+     "hint": "Keep a stack of days still waiting for a warmer day.",
+     "answer": "Keep a stack of indices with decreasing temperatures.\nFor each day i, while the stack top is colder than today, pop it and set its answer to i minus that index.\nPush i.\nDays left on the stack keep the answer 0.\nTime O(n), space O(n)."
+    },
+    {
+     "id": "dsa-04-e",
+     "text": "Largest Rectangle in Histogram: biggest rectangle under the bar chart",
+     "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+     "level": "hard",
+     "hint": "A bar's rectangle ends when a shorter bar appears on its right.",
+     "answer": "Keep a stack of indices with increasing heights. Append a height of 0 at the end to flush the stack.\nWhen the current bar is lower than the top, pop the top. Its height is the rectangle height.\nThe width runs from the new stack top plus one to the current index minus one. If the stack is empty the width is the current index.\nTrack the largest area.\nTime O(n), space O(n)."
+    }
+   ]
+  },
+  {
+   "id": "dsa-05",
+   "title": "Binary search",
+   "minutes": 45,
+   "learn": "Use it when the search space is sorted, or when a yes or no test flips exactly once as the candidate grows.\nCues: sorted array, rotated sorted array, need O(log n), minimise the maximum, smallest speed or capacity that works.\nClassic: keep lo and hi, look at mid, drop the half that cannot hold the answer.\nSearch on the answer: guess a value, write a check function feasible(x), then find the smallest x where it is True.\nPick one template and never change it. The one below finds the first index where the condition is True.\nRotated array: one half around mid is always sorted. Decide which, then test if the target lies inside it.\nIn Python, bisect_left and bisect_right do the classic version for you.\nTime O(log n), or O(n log range) when each check costs O(n).",
+   "code": "import bisect\n\ndef first_true(lo, hi, ok):\n    \"\"\"Smallest x in [lo, hi] with ok(x) True; returns hi + 1 if none.\"\"\"\n    hi += 1\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if ok(mid):\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo\n\ndef search(nums, target):\n    i = bisect.bisect_left(nums, target)\n    return i if i < len(nums) and nums[i] == target else -1\n\ndef min_speed(piles, hours):               # search on the answer\n    def ok(speed):\n        return sum((p + speed - 1) // speed for p in piles) <= hours\n    return first_true(1, max(piles), ok)",
+   "tasks": [
+    {
+     "id": "dsa-05-a",
+     "text": "Binary Search: find target index in a sorted array",
+     "url": "https://leetcode.com/problems/binary-search/",
+     "level": "easy",
+     "hint": "Write the loop with lo and hi both inclusive and shrink past mid.",
+     "answer": "Set lo to 0 and hi to the last index.\nWhile lo is at most hi, compute mid. Return mid on a match.\nIf nums[mid] is smaller than the target, set lo to mid + 1, else set hi to mid - 1.\nReturn -1 when the loop ends.\nTime O(log n), space O(1)."
+    },
+    {
+     "id": "dsa-05-b",
+     "text": "Search a 2D Matrix: find target in row-sorted, row-chained matrix",
+     "url": "https://leetcode.com/problems/search-a-2d-matrix/",
+     "level": "medium",
+     "hint": "Treat the matrix as one long sorted list.",
+     "answer": "With m rows and n columns, search indices 0 to m n - 1.\nIndex i maps to row i // n and column i % n.\nRun a normal binary search using that mapping.\nTime O(log(m n)), space O(1)."
+    },
+    {
+     "id": "dsa-05-c",
+     "text": "Koko Eating Bananas: slowest eating speed finishing within h hours",
+     "url": "https://leetcode.com/problems/koko-eating-bananas/",
+     "level": "medium",
+     "hint": "If speed k works, every faster speed works too.",
+     "answer": "The answer lies between 1 and the largest pile.\nFor a guessed speed, hours needed is the sum of ceil(pile / speed) over the piles.\nBinary search for the smallest speed whose hours are at most h.\nTime O(n log max_pile), space O(1)."
+    },
+    {
+     "id": "dsa-05-d",
+     "text": "Find Minimum in Rotated Sorted Array: locate smallest value after rotation",
+     "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+     "level": "medium",
+     "hint": "Compare mid with the right end to see which side holds the drop.",
+     "answer": "Keep lo and hi. While lo is less than hi, compute mid.\nIf nums[mid] is greater than nums[hi], the minimum is to the right, so lo becomes mid + 1.\nOtherwise the minimum is at mid or to its left, so hi becomes mid.\nReturn nums[lo].\nTime O(log n), space O(1)."
+    },
+    {
+     "id": "dsa-05-e",
+     "text": "Search in Rotated Sorted Array: find target index after unknown rotation",
+     "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+     "level": "medium",
+     "hint": "One of the two halves around mid is always properly sorted.",
+     "answer": "Standard loop with lo and hi inclusive. Return mid on a match.\nIf nums[lo] is at most nums[mid], the left half is sorted. If the target lies between nums[lo] and nums[mid], go left, else go right.\nOtherwise the right half is sorted. If the target lies between nums[mid] and nums[hi], go right, else go left.\nReturn -1 if not found.\nTime O(log n), space O(1)."
+    }
+   ]
+  },
+  {
+   "id": "dsa-06",
+   "title": "Linked list",
+   "minutes": 40,
+   "learn": "Cues: the input is a ListNode, reverse, merge, find the middle, detect a cycle, remove the nth from the end.\nThree tools solve almost everything.\nDummy head: create a fake node before the head so the head needs no special case, and return dummy.next.\nFast and slow pointers: fast moves two steps, slow one. Slow ends at the middle. If they ever meet there is a cycle.\nReversal: keep prev and cur, save cur.next, point cur.next to prev, then move both forward.\nHarder problems combine them, for example find the middle, reverse the second half, then weave the halves.\nDraw three or four boxes and arrows before you code. Most bugs are a lost next pointer.\nTime O(n), space O(1) for the iterative versions.",
+   "code": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\ndef reverse(head):\n    prev, cur = None, head\n    while cur:\n        nxt = cur.next\n        cur.next = prev\n        prev, cur = cur, nxt\n    return prev\n\ndef middle(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow, fast = slow.next, fast.next.next\n    return slow\n\ndef merge_sorted(a, b):\n    dummy = tail = ListNode()\n    while a and b:\n        if a.val <= b.val:\n            tail.next, a = a, a.next\n        else:\n            tail.next, b = b, b.next\n        tail = tail.next\n    tail.next = a or b\n    return dummy.next",
+   "tasks": [
+    {
+     "id": "dsa-06-a",
+     "text": "Reverse Linked List: reverse a singly linked list",
+     "url": "https://leetcode.com/problems/reverse-linked-list/",
+     "level": "easy",
+     "hint": "Save the next node before you overwrite the pointer.",
+     "answer": "Keep prev as None and cur as head.\nIn each step store cur.next, point cur.next at prev, then advance prev and cur.\nWhen cur is None, prev is the new head.\nTime O(n), space O(1). The recursive version uses O(n) stack."
+    },
+    {
+     "id": "dsa-06-b",
+     "text": "Merge Two Sorted Lists: splice two sorted lists into one",
+     "url": "https://leetcode.com/problems/merge-two-sorted-lists/",
+     "level": "easy",
+     "hint": "A dummy node removes the special case for the first element.",
+     "answer": "Create a dummy node and a tail pointer.\nWhile both lists have nodes, attach the smaller one to tail and advance that list and tail.\nAttach whatever remains of the non-empty list.\nReturn dummy.next.\nTime O(n + m), space O(1)."
+    },
+    {
+     "id": "dsa-06-c",
+     "text": "Linked List Cycle: detect whether the list loops back",
+     "url": "https://leetcode.com/problems/linked-list-cycle/",
+     "level": "easy",
+     "hint": "A faster runner will lap a slower one on a circular track.",
+     "answer": "Move slow by one node and fast by two.\nIf fast or fast.next becomes None, there is no cycle.\nIf slow and fast become the same node, there is a cycle.\nTime O(n), space O(1). A set of visited nodes also works with O(n) space."
+    },
+    {
+     "id": "dsa-06-d",
+     "text": "Remove Nth Node From End of List: delete nth node counting from tail",
+     "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+     "level": "medium",
+     "hint": "Keep two pointers n nodes apart.",
+     "answer": "Start both pointers at a dummy node placed before the head.\nAdvance the first pointer n steps.\nMove both until the first reaches the last node. The second now sits just before the node to delete.\nSkip it with second.next = second.next.next and return dummy.next.\nTime O(n) in one pass, space O(1)."
+    },
+    {
+     "id": "dsa-06-e",
+     "text": "Reorder List: interleave first half with reversed second half",
+     "url": "https://leetcode.com/problems/reorder-list/",
+     "level": "medium",
+     "hint": "Three small known steps: middle, reverse, merge.",
+     "answer": "Find the middle with slow and fast pointers.\nCut the list after the middle and reverse the second half.\nWeave the two halves: take one node from the first, then one from the second, until the second is used up.\nTime O(n), space O(1)."
+    }
+   ]
+  },
+  {
+   "id": "dsa-07",
+   "title": "Trees: DFS and BFS",
+   "minutes": 45,
+   "learn": "Cues: the input is a TreeNode, depth, path, diameter, level by level, view from a side, compare two trees.\nDFS (recursion) fits questions answered from the children upward: height, diameter, path sums, same tree.\nWrite the recursion as: base case for None, get the answer from left and right, combine, return.\nMany problems need two things: a value returned to the parent and a best answer tracked in an outer variable.\nBFS (queue) fits questions about levels: level order, right side view, minimum depth.\nFor BFS, read the queue length at the start of each level and pop exactly that many nodes.\nAlways state the base case first, and check a single node and a skewed tree.\nTime O(n). Space O(h) for DFS, where h is the height, and O(w) for BFS, where w is the widest level.",
+   "code": "from collections import deque\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef max_depth(root):\n    if not root:\n        return 0\n    return 1 + max(max_depth(root.left), max_depth(root.right))\n\ndef level_order(root):\n    if not root:\n        return []\n    out, queue = [], deque([root])\n    while queue:\n        level = []\n        for _ in range(len(queue)):\n            node = queue.popleft()\n            level.append(node.val)\n            if node.left:\n                queue.append(node.left)\n            if node.right:\n                queue.append(node.right)\n        out.append(level)\n    return out",
+   "tasks": [
+    {
+     "id": "dsa-07-a",
+     "text": "Invert Binary Tree: mirror the tree left to right",
+     "url": "https://leetcode.com/problems/invert-binary-tree/",
+     "level": "easy",
+     "hint": "Swap the two children, then do the same below.",
+     "answer": "If the node is None, return None.\nSwap node.left and node.right.\nRecurse into both children and return the node.\nTime O(n), space O(h)."
+    },
+    {
+     "id": "dsa-07-b",
+     "text": "Maximum Depth of Binary Tree: number of nodes on longest root-to-leaf path",
+     "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+     "level": "easy",
+     "hint": "The depth of a node is one more than its deeper child.",
+     "answer": "Base case: an empty tree has depth 0.\nReturn 1 plus the larger of the depths of the left and right subtrees.\nA BFS that counts levels also works.\nTime O(n), space O(h)."
+    },
+    {
+     "id": "dsa-07-c",
+     "text": "Diameter of Binary Tree: longest path between any two nodes",
+     "url": "https://leetcode.com/problems/diameter-of-binary-tree/",
+     "level": "easy",
+     "hint": "The longest path through a node is left height plus right height.",
+     "answer": "Write a helper that returns the height of a subtree.\nInside it, after getting left and right heights, update a shared best with left + right.\nReturn 1 + max(left, right) to the parent.\nThe answer is the best value, counted in edges.\nTime O(n), space O(h)."
+    },
+    {
+     "id": "dsa-07-d",
+     "text": "Binary Tree Level Order Traversal: return node values level by level",
+     "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+     "level": "medium",
+     "hint": "Freeze the queue size at the start of each level.",
+     "answer": "Return an empty list for an empty tree.\nPut the root in a deque.\nWhile the queue is not empty, read its size, pop that many nodes, collect their values, and push their children.\nAppend each level list to the result.\nTime O(n), space O(n)."
+    },
+    {
+     "id": "dsa-07-e",
+     "text": "Binary Tree Maximum Path Sum: largest sum along any tree path",
+     "url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+     "level": "hard",
+     "hint": "Return one branch to the parent but score both branches at the node.",
+     "answer": "Helper returns the best sum of a path that starts at the node and goes down one side.\nTake left and right gains, each clipped to at least 0 so negative branches are dropped.\nUpdate the global best with node value plus both gains.\nReturn node value plus the larger gain.\nStart the best at negative infinity so an all-negative tree works.\nTime O(n), space O(h)."
+    }
+   ]
+  },
+  {
+   "id": "dsa-08",
+   "title": "Binary search tree",
+   "minutes": 40,
+   "learn": "Cues: the problem says BST, sorted order, kth smallest, validate, lowest common ancestor, range of values.\nKey property: everything in the left subtree is smaller than the node and everything in the right is larger.\nConsequence one: an inorder traversal visits values in sorted order. Kth smallest is the kth node of inorder.\nConsequence two: you can walk down like a binary search, choosing one side at each node, in O(h).\nValidation: pass an allowed range (low, high) down the tree. Checking only the direct children is wrong.\nLowest common ancestor in a BST: the first node whose value lies between the two targets.\nLearn the iterative inorder with an explicit stack. It lets you stop early.\nO(h) is O(log n) only if the tree is balanced. Say that out loud.",
+   "code": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef inorder(root):\n    stack, node = [], root\n    while stack or node:\n        while node:\n            stack.append(node)\n            node = node.left\n        node = stack.pop()\n        yield node.val\n        node = node.right\n\ndef is_valid_bst(node, low=float(\"-inf\"), high=float(\"inf\")):\n    if not node:\n        return True\n    if not (low < node.val < high):\n        return False\n    return (is_valid_bst(node.left, low, node.val) and\n            is_valid_bst(node.right, node.val, high))\n\ndef insert(root, val):\n    if not root:\n        return TreeNode(val)\n    if val < root.val:\n        root.left = insert(root.left, val)\n    else:\n        root.right = insert(root.right, val)\n    return root",
+   "tasks": [
+    {
+     "id": "dsa-08-a",
+     "text": "Lowest Common Ancestor of a BST: deepest node above both targets",
+     "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+     "level": "medium",
+     "hint": "Find where the two targets split to different sides.",
+     "answer": "Start at the root.\nIf both targets are smaller than the node, go left. If both are larger, go right.\nOtherwise the node is between them or equals one of them, so it is the answer.\nTime O(h), space O(1) iteratively."
+    },
+    {
+     "id": "dsa-08-b",
+     "text": "Insert into a Binary Search Tree: add a value keeping BST order",
+     "url": "https://leetcode.com/problems/insert-into-a-binary-search-tree/",
+     "level": "medium",
+     "hint": "Walk down as if searching and attach at the first empty spot.",
+     "answer": "If the tree is empty, the new node is the root.\nCompare the value with the current node and move left or right.\nWhen the chosen child is None, attach the new node there.\nReturn the original root.\nTime O(h), space O(1) iteratively or O(h) recursively."
+    },
+    {
+     "id": "dsa-08-c",
+     "text": "Validate Binary Search Tree: check every node respects BST ordering",
+     "url": "https://leetcode.com/problems/validate-binary-search-tree/",
+     "level": "medium",
+     "hint": "Every node has a legal range inherited from all its ancestors.",
+     "answer": "Recurse with a low and a high bound, starting at minus and plus infinity.\nThe node value must be strictly between the bounds.\nGo left with the high bound set to the node value, go right with the low bound set to it.\nAlternative: inorder traversal must be strictly increasing.\nTime O(n), space O(h)."
+    },
+    {
+     "id": "dsa-08-d",
+     "text": "Kth Smallest Element in a BST: return kth value in sorted order",
+     "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+     "level": "medium",
+     "hint": "Inorder traversal of a BST is already sorted.",
+     "answer": "Run an iterative inorder traversal with a stack.\nEach time you pop a node, decrease k. When k reaches 0, return that value.\nStopping early avoids visiting the whole tree.\nTime O(h + k), space O(h)."
+    },
+    {
+     "id": "dsa-08-e",
+     "text": "Construct Binary Tree from Preorder and Inorder: rebuild tree from two traversals",
+     "url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+     "level": "medium",
+     "hint": "Preorder gives the root, inorder tells you how many nodes go left.",
+     "answer": "Build a dict from value to its index in inorder.\nKeep a pointer into preorder. The next preorder value is the root of the current subtree.\nIts inorder index splits the current inorder range into left and right parts.\nBuild the left subtree first, then the right, each on its range of indices.\nPass index bounds instead of slicing lists.\nTime O(n), space O(n)."
+    }
+   ]
+  },
+  {
+   "id": "dsa-09",
+   "title": "Heap and top-k",
+   "minutes": 45,
+   "learn": "Cues: k largest, k smallest, k closest, k most frequent, median of a stream, merge k sorted, always take the best next item.\nA heap gives the smallest item in O(1) and push or pop in O(log n).\nPython heapq is a min-heap only. For a max-heap push negative values, or tuples with a negated key.\nTop k largest: keep a min-heap of size k. Its root is the kth largest. Time O(n log k).\nTwo heaps: a max-heap for the lower half and a min-heap for the upper half give a running median.\nMerge k sorted: put the head of each list in a heap, pop the smallest, push its successor.\nPush tuples such as (priority, tie_breaker, item) so Python never has to compare the items themselves.\nheapify builds a heap from a list in O(n).",
+   "code": "import heapq\nfrom collections import Counter\n\ndef k_largest(nums, k):\n    heap = []                          # min-heap of size k\n    for x in nums:\n        heapq.heappush(heap, x)\n        if len(heap) > k:\n            heapq.heappop(heap)\n    return sorted(heap, reverse=True)\n\ndef top_k_frequent(nums, k):\n    count = Counter(nums)\n    return heapq.nlargest(k, count, key=count.get)\n\nclass MedianFinder:\n    def __init__(self):\n        self.low, self.high = [], []   # low is a max-heap (negated)\n\n    def add(self, x):\n        heapq.heappush(self.low, -x)\n        heapq.heappush(self.high, -heapq.heappop(self.low))\n        if len(self.high) > len(self.low):\n            heapq.heappush(self.low, -heapq.heappop(self.high))\n\n    def median(self):\n        if len(self.low) > len(self.high):\n            return -self.low[0]\n        return (-self.low[0] + self.high[0]) / 2",
+   "tasks": [
+    {
+     "id": "dsa-09-a",
+     "text": "Kth Largest Element in a Stream: report kth largest after each insertion",
+     "url": "https://leetcode.com/problems/kth-largest-element-in-a-stream/",
+     "level": "easy",
+     "hint": "You only need to remember the k largest values.",
+     "answer": "Keep a min-heap holding at most k values.\nOn each add, push the value and pop if the heap grows past k.\nThe heap root is the kth largest.\nEach add is O(log k), space O(k)."
+    },
+    {
+     "id": "dsa-09-b",
+     "text": "K Closest Points to Origin: return k points nearest to (0,0)",
+     "url": "https://leetcode.com/problems/k-closest-points-to-origin/",
+     "level": "medium",
+     "hint": "Compare squared distances, no square root needed.",
+     "answer": "Compute x squared plus y squared for each point.\nKeep a max-heap of size k by pushing the negated distance, popping when the size exceeds k.\nThe points left in the heap are the answer.\nTime O(n log k), space O(k). heapq.nsmallest with a key does the same."
+    },
+    {
+     "id": "dsa-09-c",
+     "text": "Kth Largest Element in an Array: find kth largest without full sort",
+     "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+     "level": "medium",
+     "hint": "A min-heap of size k keeps the answer at its root.",
+     "answer": "Push each number into a min-heap and pop whenever the size passes k.\nAt the end the root is the kth largest.\nTime O(n log k), space O(k).\nMention quickselect as the follow-up: average O(n), worst case O(n^2)."
+    },
+    {
+     "id": "dsa-09-d",
+     "text": "Top K Frequent Elements: return k values that appear most often",
+     "url": "https://leetcode.com/problems/top-k-frequent-elements/",
+     "level": "medium",
+     "hint": "Count first, then pick the k biggest counts.",
+     "answer": "Count values with Counter.\nOption one: heap of size k over the counts, O(n log k).\nOption two, bucket sort: make a list of buckets indexed by frequency from 0 to n, put each value in its bucket, then read buckets from high to low until k values are collected. That is O(n).\nSpace O(n)."
+    },
+    {
+     "id": "dsa-09-e",
+     "text": "Find Median from Data Stream: running median as numbers arrive",
+     "url": "https://leetcode.com/problems/find-median-from-data-stream/",
+     "level": "hard",
+     "hint": "Split the numbers into a lower half and an upper half.",
+     "answer": "Keep a max-heap for the lower half and a min-heap for the upper half.\nOn add: push to the lower heap, move its largest to the upper heap, and if the upper heap is now bigger move its smallest back.\nThe lower heap then has the same size or one extra.\nMedian is the top of the lower heap, or the average of the two tops when sizes are equal.\nAdd O(log n), median O(1), space O(n)."
+    }
+   ]
+  },
+  {
+   "id": "dsa-10",
+   "title": "Backtracking",
+   "minutes": 45,
+   "learn": "Cues: all subsets, all permutations, all combinations, every valid arrangement, word search on a grid, small input limits.\nIdea: build the answer one choice at a time with DFS. Choose, explore, then undo the choice.\nTemplate: a recursive function with the current partial path and the position to choose from next.\nSubsets and combinations pass a start index so earlier items are not reused in a different order.\nPermutations loop over all items and skip the ones already used.\nPrune early: stop a branch as soon as it cannot lead to a valid answer.\nDuplicates in the input: sort first and skip a value equal to the previous one at the same depth.\nCopy the path when you record it, because the same list keeps changing.\nTime is exponential: about 2^n for subsets and n! for permutations, times the cost of copying.",
+   "code": "def subsets(nums):\n    res, path = [], []\n    def dfs(start):\n        res.append(path[:])            # record a copy\n        for i in range(start, len(nums)):\n            path.append(nums[i])       # choose\n            dfs(i + 1)                 # explore\n            path.pop()                 # undo\n    dfs(0)\n    return res\n\ndef permutations(nums):\n    res, path, used = [], [], [False] * len(nums)\n    def dfs():\n        if len(path) == len(nums):\n            res.append(path[:])\n            return\n        for i, x in enumerate(nums):\n            if used[i]:\n                continue\n            used[i] = True\n            path.append(x)\n            dfs()\n            path.pop()\n            used[i] = False\n    dfs()\n    return res",
+   "tasks": [
+    {
+     "id": "dsa-10-a",
+     "text": "Subsets: generate every subset of distinct integers",
+     "url": "https://leetcode.com/problems/subsets/",
+     "level": "medium",
+     "hint": "At each index you either take the number or skip it.",
+     "answer": "DFS with a start index and a path.\nRecord a copy of the path on every call.\nLoop i from start, append nums[i], recurse with i + 1, then pop.\nTime O(n 2^n), space O(n) for the recursion besides the output."
+    },
+    {
+     "id": "dsa-10-b",
+     "text": "Combination Sum: combinations reaching target, numbers reusable without limit",
+     "url": "https://leetcode.com/problems/combination-sum/",
+     "level": "medium",
+     "hint": "Recurse with the same index to allow reuse.",
+     "answer": "DFS with a start index, the remaining target and a path.\nIf remaining is 0, record a copy. If it is negative, stop.\nLoop i from start, append candidates[i], recurse with i (not i + 1) and the reduced target, then pop.\nSorting lets you break the loop once a candidate exceeds the remaining target.\nTime is exponential in target divided by the smallest candidate. Space is the recursion depth."
+    },
+    {
+     "id": "dsa-10-c",
+     "text": "Permutations: generate every ordering of distinct integers",
+     "url": "https://leetcode.com/problems/permutations/",
+     "level": "medium",
+     "hint": "Track which numbers are already in the current ordering.",
+     "answer": "DFS with a path and a used array.\nWhen the path has n numbers, record a copy.\nOtherwise try every unused number: mark it, append, recurse, pop, unmark.\nTime O(n n!), space O(n) besides the output."
+    },
+    {
+     "id": "dsa-10-d",
+     "text": "Word Search: check if word exists along adjacent grid cells",
+     "url": "https://leetcode.com/problems/word-search/",
+     "level": "medium",
+     "hint": "Mark a cell while it is on the current path and restore it afterwards.",
+     "answer": "Try every cell as a start.\nDFS takes a cell and the index in the word. Fail if out of bounds or the letter does not match.\nSucceed when the index reaches the last letter.\nTemporarily overwrite the cell with a marker, try the four neighbours, then restore the letter.\nTime O(m n 3^L) where L is the word length, space O(L)."
+    },
+    {
+     "id": "dsa-10-e",
+     "text": "N-Queens: place n queens so none attack each other",
+     "url": "https://leetcode.com/problems/n-queens/",
+     "level": "hard",
+     "hint": "Place one queen per row and remember blocked columns and diagonals.",
+     "answer": "Go row by row.\nKeep three sets: used columns, used row - col diagonals, used row + col diagonals.\nFor each column in the row, skip it if any set blocks it. Otherwise add to the sets, place the queen, recurse to the next row, then remove.\nWhen the row equals n, convert the placement into strings and record it.\nTime about O(n!), space O(n)."
+    }
+   ]
+  },
+  {
+   "id": "dsa-11",
+   "title": "Graphs: BFS and DFS",
+   "minutes": 45,
+   "learn": "Cues: grid of land and water, islands, regions, connected, network, shortest number of steps, spread over time.\nModel first: say what the nodes are and what the edges are. A grid cell has up to four neighbours.\nDFS or BFS both work for reach and count questions. Mark a node visited when you add it, not when you pop it.\nBFS gives the shortest path when every step costs the same. Process the queue level by level to count steps.\nMulti-source BFS: put all starting cells in the queue at once, for example all rotten oranges.\nCounting components: loop over all nodes and start a traversal from each unvisited one.\nBuild an adjacency list with defaultdict(list) when you are given an edge list.\nIn Python, deep recursion can hit the recursion limit on big grids, so iterative BFS is safer.\nTime O(V + E), which is O(rows x cols) on a grid. Space O(V).",
+   "code": "from collections import deque, defaultdict\n\ndef count_islands(grid):\n    if not grid:\n        return 0\n    rows, cols = len(grid), len(grid[0])\n    seen = set()\n    count = 0\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] != \"1\" or (r, c) in seen:\n                continue\n            count += 1\n            queue = deque([(r, c)])\n            seen.add((r, c))\n            while queue:\n                cr, cc = queue.popleft()\n                for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n                    nr, nc = cr + dr, cc + dc\n                    if (0 <= nr < rows and 0 <= nc < cols\n                            and grid[nr][nc] == \"1\" and (nr, nc) not in seen):\n                        seen.add((nr, nc))\n                        queue.append((nr, nc))\n    return count\n\ndef shortest_steps(edges, start, goal):\n    graph = defaultdict(list)\n    for a, b in edges:\n        graph[a].append(b)\n        graph[b].append(a)\n    queue, dist = deque([start]), {start: 0}\n    while queue:\n        node = queue.popleft()\n        if node == goal:\n            return dist[node]\n        for nxt in graph[node]:\n            if nxt not in dist:\n                dist[nxt] = dist[node] + 1\n                queue.append(nxt)\n    return -1",
+   "tasks": [
+    {
+     "id": "dsa-11-a",
+     "text": "Number of Islands: count groups of connected land cells",
+     "url": "https://leetcode.com/problems/number-of-islands/",
+     "level": "medium",
+     "hint": "Each time you find unvisited land, flood the whole island.",
+     "answer": "Scan every cell.\nWhen a land cell has not been visited, add one to the count and run BFS or DFS from it, marking every reachable land cell.\nMark by a visited set or by overwriting the cell with water.\nTime O(m n), space O(m n) in the worst case."
+    },
+    {
+     "id": "dsa-11-b",
+     "text": "Max Area of Island: size of the largest connected land region",
+     "url": "https://leetcode.com/problems/max-area-of-island/",
+     "level": "medium",
+     "hint": "Same flood fill, but count the cells you visit.",
+     "answer": "Scan every cell and start a traversal from each unvisited land cell.\nThe traversal returns how many cells it marked.\nKeep the maximum over all traversals.\nTime O(m n), space O(m n)."
+    },
+    {
+     "id": "dsa-11-c",
+     "text": "Clone Graph: deep copy a connected undirected graph",
+     "url": "https://leetcode.com/problems/clone-graph/",
+     "level": "medium",
+     "hint": "A dict from original node to its copy doubles as the visited set.",
+     "answer": "Return None for an empty input.\nDFS or BFS from the given node.\nWhen you first see a node, create its copy and store it in the dict.\nFor each neighbour, clone it if needed, then append the neighbour's copy to the current copy's list.\nTime O(V + E), space O(V)."
+    },
+    {
+     "id": "dsa-11-d",
+     "text": "Rotting Oranges: minutes until all fresh oranges rot",
+     "url": "https://leetcode.com/problems/rotting-oranges/",
+     "level": "medium",
+     "hint": "Start BFS from all rotten oranges at the same time.",
+     "answer": "Count fresh oranges and put every rotten cell in a queue.\nProcess the queue one level per minute. Each rotten cell rots its fresh neighbours, which join the queue and reduce the fresh count.\nCount a minute only when a level actually rots something.\nReturn the minutes if fresh is 0, otherwise -1.\nTime O(m n), space O(m n)."
+    },
+    {
+     "id": "dsa-11-e",
+     "text": "Word Ladder: fewest one-letter changes between two words",
+     "url": "https://leetcode.com/problems/word-ladder/",
+     "level": "hard",
+     "hint": "Words are nodes, and an edge joins words that differ by one letter.",
+     "answer": "Put the word list in a set. If the end word is missing, return 0.\nBFS from the start word with a step count of 1.\nFor each word, try replacing each position with each of 26 letters. If the new word is in the set, remove it and push it with one more step.\nReturn the step count when the end word is reached, or 0.\nTime O(N L^2 26) for N words of length L, counting string building. Space O(N L)."
+    }
+   ]
+  },
+  {
+   "id": "dsa-12",
+   "title": "Topological sort",
+   "minutes": 40,
+   "learn": "Cues: prerequisites, dependencies, build order, tasks that must come before others, detect a cycle in a directed graph.\nThe graph is directed and the answer is an order where every edge points forward.\nKahn's algorithm (BFS): count incoming edges for each node. Start with all nodes that have zero.\nPop a node, add it to the order, and lower the count of each neighbour. A neighbour that reaches zero joins the queue.\nIf the order ends with fewer nodes than the graph has, there is a cycle and no valid order exists.\nDFS alternative: three colours (unvisited, in progress, done). Meeting an in-progress node means a cycle.\nRead the edge direction carefully. A pair [a, b] meaning b before a is an edge from b to a.\nTime O(V + E), space O(V + E).",
+   "code": "from collections import deque, defaultdict\n\ndef topo_order(n, edges):\n    \"\"\"edges are (before, after) pairs over nodes 0..n-1; returns [] on a cycle.\"\"\"\n    graph = defaultdict(list)\n    indegree = [0] * n\n    for before, after in edges:\n        graph[before].append(after)\n        indegree[after] += 1\n    queue = deque(i for i in range(n) if indegree[i] == 0)\n    order = []\n    while queue:\n        node = queue.popleft()\n        order.append(node)\n        for nxt in graph[node]:\n            indegree[nxt] -= 1\n            if indegree[nxt] == 0:\n                queue.append(nxt)\n    return order if len(order) == n else []",
+   "tasks": [
+    {
+     "id": "dsa-12-a",
+     "text": "Course Schedule: decide whether all courses can be finished",
+     "url": "https://leetcode.com/problems/course-schedule/",
+     "level": "medium",
+     "hint": "The courses can be finished only if the prerequisite graph has no cycle.",
+     "answer": "Build an adjacency list from prerequisite to course and an indegree array.\nRun Kahn's algorithm starting from courses with indegree 0.\nCount how many courses you pop.\nReturn True if the count equals the number of courses.\nTime O(V + E), space O(V + E)."
+    },
+    {
+     "id": "dsa-12-b",
+     "text": "Course Schedule II: return one valid order to take courses",
+     "url": "https://leetcode.com/problems/course-schedule-ii/",
+     "level": "medium",
+     "hint": "Same as Course Schedule, but keep the order you pop nodes in.",
+     "answer": "Run Kahn's algorithm and append each popped course to a list.\nIf the list has all courses, return it. Otherwise return an empty list because of a cycle.\nTime O(V + E), space O(V + E)."
+    },
+    {
+     "id": "dsa-12-c",
+     "text": "Find Eventual Safe States: list nodes that can never reach a cycle",
+     "url": "https://leetcode.com/problems/find-eventual-safe-states/",
+     "level": "medium",
+     "hint": "Reverse the edges, then nodes with no outgoing edges are the starting points.",
+     "answer": "A node is safe if every path from it ends at a terminal node.\nBuild the reversed graph and count each node's original outgoing edges.\nPut all nodes with zero outgoing edges in a queue.\nPop a node, mark it safe, and for each node that pointed to it lower its count. When a count reaches zero, that node is safe too, so push it.\nReturn the safe nodes in increasing order.\nTime O(V + E), space O(V + E)."
+    },
+    {
+     "id": "dsa-12-d",
+     "text": "Alien Dictionary: derive letter order from sorted alien words",
+     "url": "https://leetcode.com/problems/alien-dictionary/",
+     "level": "hard",
+     "hint": "Each pair of neighbouring words gives at most one ordering rule.",
+     "answer": "Create a node for every letter that appears.\nCompare each word with the next one. The first position where they differ gives an edge from the first letter to the second.\nIf a longer word comes before its own prefix, the input is invalid, so return an empty string.\nTopologically sort the letters. If not all letters come out, there is a cycle, so return an empty string.\nTime O(total characters), space O(letters + edges). This problem needs LeetCode Premium."
+    }
+   ]
+  },
+  {
+   "id": "dsa-13",
+   "title": "Union-find (disjoint set)",
+   "minutes": 40,
+   "learn": "Cues: are these two connected, number of groups, merge accounts or sets, redundant edge, connections arriving one at a time.\nIt tracks groups of items. find(x) returns the leader of x's group. union(a, b) merges two groups.\nPath compression: while finding, point nodes closer to the leader.\nUnion by size or rank: attach the smaller group under the larger one.\nWith both, each operation is almost constant time (inverse Ackermann).\nCount components: start at n and subtract one for every union that really merges two groups.\nCycle in an undirected graph: an edge whose two ends already share a leader closes a cycle.\nUse it instead of BFS or DFS when edges arrive over time or you only need connectivity, not paths.",
+   "code": "class DSU:\n    def __init__(self, n):\n        self.parent = list(range(n))\n        self.size = [1] * n\n        self.components = n\n\n    def find(self, x):\n        while self.parent[x] != x:\n            self.parent[x] = self.parent[self.parent[x]]   # path halving\n            x = self.parent[x]\n        return x\n\n    def union(self, a, b):\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb:\n            return False               # already connected\n        if self.size[ra] < self.size[rb]:\n            ra, rb = rb, ra\n        self.parent[rb] = ra\n        self.size[ra] += self.size[rb]\n        self.components -= 1\n        return True",
+   "tasks": [
+    {
+     "id": "dsa-13-a",
+     "text": "Number of Connected Components in an Undirected Graph: count separate groups of nodes",
+     "url": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/",
+     "level": "medium",
+     "hint": "Every successful union reduces the number of groups by one.",
+     "answer": "Create a DSU with n nodes and a count of n.\nUnion the two ends of each edge. Decrease the count when the union merges two different groups.\nReturn the count.\nTime O((V + E) a(n)), which is near linear. Space O(V). This problem needs LeetCode Premium."
+    },
+    {
+     "id": "dsa-13-b",
+     "text": "Graph Valid Tree: check edges form one connected acyclic graph",
+     "url": "https://leetcode.com/problems/graph-valid-tree/",
+     "level": "medium",
+     "hint": "A tree with n nodes has exactly n - 1 edges and no cycle.",
+     "answer": "If the number of edges is not n - 1, return False.\nUnion the ends of each edge. If a union finds both ends already connected, there is a cycle, so return False.\nWith n - 1 edges and no cycle the graph must be connected, so return True.\nNear linear time, space O(n). This problem needs LeetCode Premium."
+    },
+    {
+     "id": "dsa-13-c",
+     "text": "Redundant Connection: find the edge that creates a cycle",
+     "url": "https://leetcode.com/problems/redundant-connection/",
+     "level": "medium",
+     "hint": "The first edge joining two already connected nodes is the extra one.",
+     "answer": "Create a DSU for nodes 1 to n.\nProcess edges in the given order and union their ends.\nThe first edge whose union returns False is the answer. Because the graph has exactly one extra edge, this is also the last such edge in the input.\nNear linear time, space O(n)."
+    },
+    {
+     "id": "dsa-13-d",
+     "text": "Accounts Merge: merge accounts that share any email address",
+     "url": "https://leetcode.com/problems/accounts-merge/",
+     "level": "medium",
+     "hint": "Union emails, not accounts.",
+     "answer": "Give every distinct email an id and remember the owner name for each email.\nFor each account, union its first email with every other email in that account.\nGroup all emails by their leader.\nFor each group, output the name followed by the sorted emails.\nTime O(N log N) because of the sorting, where N is the total number of emails. Space O(N)."
+    }
+   ]
+  },
+  {
+   "id": "dsa-14",
+   "title": "Intervals",
+   "minutes": 40,
+   "learn": "Cues: meetings, bookings, time ranges, overlap, merge, insert, minimum rooms, remove the fewest to avoid overlap.\nStep one is almost always to sort, usually by start time. For removing the fewest, sort by end time.\nTwo intervals a and b overlap when a.start <= b.end and b.start <= a.end. Ask whether touching ends count as overlap.\nMerge: walk the sorted list. If the current start is at most the last merged end, extend that end. Otherwise start a new interval.\nMinimum rooms: a min-heap of end times, or a sweep line with +1 at each start and -1 at each end.\nIn a sweep, sort so that an end comes before a start at the same time, when touching meetings do not clash.\nTime O(n log n) from the sort. Space O(n) for the output or the heap.",
+   "code": "import heapq\n\ndef merge_intervals(intervals):\n    merged = []\n    for start, end in sorted(intervals):\n        if merged and start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged\n\ndef min_rooms(intervals):\n    ends = []                          # min-heap of end times in use\n    for start, end in sorted(intervals):\n        if ends and ends[0] <= start:\n            heapq.heapreplace(ends, end)\n        else:\n            heapq.heappush(ends, end)\n    return len(ends)",
+   "tasks": [
+    {
+     "id": "dsa-14-a",
+     "text": "Meeting Rooms: check if one person can attend all meetings",
+     "url": "https://leetcode.com/problems/meeting-rooms/",
+     "level": "easy",
+     "hint": "After sorting, only neighbours can clash.",
+     "answer": "Sort the meetings by start time.\nFor each meeting after the first, if its start is before the previous end, return False.\nReturn True otherwise.\nTime O(n log n), space O(1) besides the sort. This problem needs LeetCode Premium."
+    },
+    {
+     "id": "dsa-14-b",
+     "text": "Merge Intervals: combine all overlapping intervals",
+     "url": "https://leetcode.com/problems/merge-intervals/",
+     "level": "medium",
+     "hint": "Sort by start and compare each interval with the last one you kept.",
+     "answer": "Sort by start.\nKeep a result list. For each interval, if it starts at or before the end of the last kept interval, extend that end to the larger of the two ends.\nOtherwise append it as a new interval.\nTime O(n log n), space O(n)."
+    },
+    {
+     "id": "dsa-14-c",
+     "text": "Insert Interval: add an interval into a sorted non-overlapping list",
+     "url": "https://leetcode.com/problems/insert-interval/",
+     "level": "medium",
+     "hint": "Three phases: before the new interval, overlapping it, after it.",
+     "answer": "Copy every interval that ends before the new one starts.\nWhile the next interval starts at or before the new end, absorb it by widening the new interval with min of starts and max of ends.\nAppend the widened new interval.\nCopy the remaining intervals.\nTime O(n), space O(n)."
+    },
+    {
+     "id": "dsa-14-d",
+     "text": "Non-overlapping Intervals: fewest removals so no intervals overlap",
+     "url": "https://leetcode.com/problems/non-overlapping-intervals/",
+     "level": "medium",
+     "hint": "Keep the interval that ends earliest, it leaves the most room.",
+     "answer": "Sort by end time.\nTrack the end of the last kept interval, starting at minus infinity.\nIf the next interval starts at or after that end, keep it and update the end. Otherwise count one removal.\nTime O(n log n), space O(1) besides the sort."
+    },
+    {
+     "id": "dsa-14-e",
+     "text": "Meeting Rooms II: minimum rooms needed for all meetings",
+     "url": "https://leetcode.com/problems/meeting-rooms-ii/",
+     "level": "medium",
+     "hint": "A room frees up when the earliest ending meeting is over.",
+     "answer": "Sort by start time and keep a min-heap of end times.\nFor each meeting, if the smallest end is at or before its start, reuse that room by replacing the end. Otherwise push a new end.\nThe heap size at the end is the number of rooms.\nTime O(n log n), space O(n). This problem needs LeetCode Premium."
+    }
+   ]
+  },
+  {
+   "id": "dsa-15",
+   "title": "Greedy",
+   "minutes": 40,
+   "learn": "Cues: maximum or minimum with a simple local rule, can you reach the end, fewest jumps, a single pass answer exists.\nGreedy means taking the best looking choice now and never undoing it.\nIt is only right when you can argue that the local choice never hurts the final answer.\nCommon shapes: track the furthest reach, reset a running total when it turns harmful, sort then pick by earliest end.\nHow to find it: solve small examples by hand and look for a rule you always follow.\nHow to defend it: an exchange argument. Any optimal answer can be changed to use my choice without getting worse.\nIf you find a counterexample, fall back to dynamic programming.\nInterviewers push on correctness here, so say why it works before you code.\nUsually O(n) or O(n log n) time and O(1) space.",
+   "code": "def max_subarray(nums):                # Kadane\n    best = cur = nums[0]\n    for x in nums[1:]:\n        cur = max(x, cur + x)          # extend, or restart at x\n        best = max(best, cur)\n    return best\n\ndef can_reach_end(nums):\n    reach = 0\n    for i, jump in enumerate(nums):\n        if i > reach:\n            return False\n        reach = max(reach, i + jump)\n    return True\n\ndef min_jumps(nums):\n    jumps = cur_end = furthest = 0\n    for i in range(len(nums) - 1):\n        furthest = max(furthest, i + nums[i])\n        if i == cur_end:               # must jump now\n            jumps += 1\n            cur_end = furthest\n    return jumps",
+   "tasks": [
+    {
+     "id": "dsa-15-a",
+     "text": "Maximum Subarray: largest sum of any contiguous subarray",
+     "url": "https://leetcode.com/problems/maximum-subarray/",
+     "level": "medium",
+     "hint": "A negative running sum can only hurt what comes next.",
+     "answer": "Keep the best sum of a subarray ending at the current index.\nIt is either the current number alone or the current number plus the previous running sum.\nTrack the largest value seen.\nStart from the first element so an all-negative array works.\nTime O(n), space O(1)."
+    },
+    {
+     "id": "dsa-15-b",
+     "text": "Jump Game: decide if the last index is reachable",
+     "url": "https://leetcode.com/problems/jump-game/",
+     "level": "medium",
+     "hint": "Track the furthest index you can reach so far.",
+     "answer": "Walk left to right with a reach value starting at 0.\nIf the current index is beyond reach, return False.\nUpdate reach with index plus jump length.\nReturn True if the loop finishes.\nTime O(n), space O(1)."
+    },
+    {
+     "id": "dsa-15-c",
+     "text": "Jump Game II: fewest jumps to reach the last index",
+     "url": "https://leetcode.com/problems/jump-game-ii/",
+     "level": "medium",
+     "hint": "Think of it as BFS levels over index ranges.",
+     "answer": "Keep the end of the range reachable with the current number of jumps and the furthest index reachable with one more.\nWalk indices up to the second last. Update furthest at each index.\nWhen you hit the end of the current range, add a jump and set the range end to furthest.\nTime O(n), space O(1)."
+    },
+    {
+     "id": "dsa-15-d",
+     "text": "Gas Station: find starting station to complete the circular route",
+     "url": "https://leetcode.com/problems/gas-station/",
+     "level": "medium",
+     "hint": "If you run dry at station j, no station between the start and j can work.",
+     "answer": "If total gas is less than total cost, return -1.\nWalk the stations keeping a tank value. Add gas minus cost at each one.\nWhen the tank goes negative, set the start to the next station and reset the tank to 0.\nThe final start is the answer, guaranteed because the total is enough.\nTime O(n), space O(1)."
+    },
+    {
+     "id": "dsa-15-e",
+     "text": "Partition Labels: split string so each letter stays in one part",
+     "url": "https://leetcode.com/problems/partition-labels/",
+     "level": "medium",
+     "hint": "A part must stretch to the last occurrence of every letter inside it.",
+     "answer": "Record the last index of each letter.\nWalk the string keeping the end of the current part as the max last index of letters seen.\nWhen the current index equals that end, close the part, record its length, and start a new one.\nTime O(n), space O(26)."
+    }
+   ]
+  },
+  {
+   "id": "dsa-16",
+   "title": "1-D dynamic programming",
+   "minutes": 45,
+   "learn": "Cues: count the ways, minimum or maximum cost, can it be done, choices at each step, overlapping subproblems, greedy fails.\nRecipe in four steps, said out loud.\nOne: define the state in words, for example dp[i] is the best answer for the first i items.\nTwo: write the transition, how dp[i] comes from smaller states.\nThree: base cases.\nFour: order of filling and where the final answer sits.\nStart top-down with recursion plus a cache if that is easier to see, then convert to a bottom-up loop.\nIf dp[i] only needs the last one or two values, keep two variables and drop the array.\nTypical families: Fibonacci style (stairs, robber), unbounded choices (coin change), look back at all j < i (LIS, word break).\nTime is the number of states times the work per state.",
+   "code": "from functools import lru_cache\n\ndef coin_change(coins, amount):        # bottom-up\n    INF = float(\"inf\")\n    dp = [0] + [INF] * amount          # dp[a] = fewest coins to make a\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a and dp[a - c] + 1 < dp[a]:\n                dp[a] = dp[a - c] + 1\n    return dp[amount] if dp[amount] != INF else -1\n\ndef rob(nums):                         # rolling two variables\n    prev = cur = 0\n    for x in nums:\n        prev, cur = cur, max(cur, prev + x)\n    return cur\n\ndef climb(n):                          # top-down with a cache\n    @lru_cache(maxsize=None)\n    def ways(i):\n        return 1 if i <= 1 else ways(i - 1) + ways(i - 2)\n    return ways(n)",
+   "tasks": [
+    {
+     "id": "dsa-16-a",
+     "text": "Climbing Stairs: count ways to climb taking one or two steps",
+     "url": "https://leetcode.com/problems/climbing-stairs/",
+     "level": "easy",
+     "hint": "The last move was either one step or two steps.",
+     "answer": "Ways to reach step i equals ways to reach i - 1 plus ways to reach i - 2.\nBase cases: one way to stand at step 0 and one way to reach step 1.\nKeep only the last two values while looping up to n.\nTime O(n), space O(1)."
+    },
+    {
+     "id": "dsa-16-b",
+     "text": "House Robber: max loot without robbing two adjacent houses",
+     "url": "https://leetcode.com/problems/house-robber/",
+     "level": "medium",
+     "hint": "At each house choose between skipping it and robbing it.",
+     "answer": "Let cur be the best total up to the current house and prev the best up to the one before.\nFor each house, the new best is max(cur, prev + money).\nShift prev and cur forward.\nTime O(n), space O(1)."
+    },
+    {
+     "id": "dsa-16-c",
+     "text": "Coin Change: fewest coins that add up to an amount",
+     "url": "https://leetcode.com/problems/coin-change/",
+     "level": "medium",
+     "hint": "Build the answer for every amount from 0 up to the target.",
+     "answer": "dp[a] is the fewest coins to make amount a. dp[0] is 0 and the rest start at infinity.\nFor each amount a and each coin c not larger than a, dp[a] is the min of itself and dp[a - c] + 1.\nReturn dp[amount], or -1 if it is still infinity.\nGreedy by largest coin fails for some coin sets, which is why DP is needed.\nTime O(amount x coins), space O(amount)."
+    },
+    {
+     "id": "dsa-16-d",
+     "text": "Longest Increasing Subsequence: length of longest strictly increasing subsequence",
+     "url": "https://leetcode.com/problems/longest-increasing-subsequence/",
+     "level": "medium",
+     "hint": "dp[i] is the best subsequence that ends exactly at index i.",
+     "answer": "Simple DP: dp[i] is 1 plus the largest dp[j] over all j before i with a smaller value. Answer is the max of dp. Time O(n^2), space O(n).\nFaster: keep a list tails where tails[k] is the smallest possible tail of an increasing subsequence of length k + 1.\nFor each number, use bisect_left to find its position in tails. Replace that entry, or append if it is past the end.\nThe length of tails is the answer. Time O(n log n), space O(n)."
+    },
+    {
+     "id": "dsa-16-e",
+     "text": "Word Break: decide if string splits into dictionary words",
+     "url": "https://leetcode.com/problems/word-break/",
+     "level": "medium",
+     "hint": "A prefix is breakable if a shorter breakable prefix is followed by a word.",
+     "answer": "Put the words in a set.\ndp[i] is True if the first i characters can be split. dp[0] is True.\nFor each i, check every j before i: if dp[j] is True and s[j:i] is in the set, set dp[i] True and stop.\nLimit j to the longest word length to save work.\nReturn dp[len(s)].\nTime O(n^2) set lookups, each costing up to the word length. Space O(n)."
+    }
+   ]
+  },
+  {
+   "id": "dsa-17",
+   "title": "2-D dynamic programming",
+   "minutes": 45,
+   "learn": "Cues: two strings compared, a grid with moves right and down, items plus a capacity or target (knapsack).\nThe state needs two indices: dp[i][j] for prefixes of two strings, a cell in a grid, or item i with budget j.\nTwo strings: if the last characters match, use the diagonal. Otherwise combine left and up.\nGrid paths: a cell is the sum (or min) of the cell above and the cell to the left.\nKnapsack: for each item decide take or skip. 0/1 knapsack loops the budget downward in a 1-D array. Unbounded loops upward.\nAdd an extra row and column for the empty prefix so base cases are simple.\nDraw the table for a tiny example and fill three or four cells by hand before coding.\nOften you can keep only the previous row to cut space from O(m n) to O(n).\nTime O(m n).",
+   "code": "def lcs(a, b):\n    m, n = len(a), len(b)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if a[i - 1] == b[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1] + 1\n            else:\n                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\n    return dp[m][n]\n\ndef unique_paths(m, n):\n    row = [1] * n                      # one row is enough\n    for _ in range(1, m):\n        for j in range(1, n):\n            row[j] += row[j - 1]\n    return row[-1]\n\ndef count_combinations(coins, amount): # unbounded knapsack\n    dp = [1] + [0] * amount\n    for c in coins:\n        for a in range(c, amount + 1):\n            dp[a] += dp[a - c]\n    return dp[amount]",
+   "tasks": [
+    {
+     "id": "dsa-17-a",
+     "text": "Unique Paths: count right-and-down routes across a grid",
+     "url": "https://leetcode.com/problems/unique-paths/",
+     "level": "medium",
+     "hint": "You can only arrive from above or from the left.",
+     "answer": "Paths to a cell equal paths to the cell above plus paths to the cell on the left.\nThe first row and first column are all 1.\nFill row by row. One row of size n is enough because the old value at j is the cell above.\nTime O(m n), space O(n)."
+    },
+    {
+     "id": "dsa-17-b",
+     "text": "Longest Common Subsequence: longest sequence appearing in both strings in order",
+     "url": "https://leetcode.com/problems/longest-common-subsequence/",
+     "level": "medium",
+     "hint": "Compare the last characters of the two prefixes.",
+     "answer": "dp[i][j] is the answer for the first i characters of one string and first j of the other.\nIf the two last characters match, dp[i][j] is dp[i-1][j-1] + 1.\nOtherwise it is the max of dp[i-1][j] and dp[i][j-1].\nRow 0 and column 0 are 0.\nTime O(m n), space O(m n), or O(n) with two rows."
+    },
+    {
+     "id": "dsa-17-c",
+     "text": "Coin Change II: count combinations of coins making an amount",
+     "url": "https://leetcode.com/problems/coin-change-ii/",
+     "level": "medium",
+     "hint": "Loop coins on the outside so order does not create duplicates.",
+     "answer": "dp[a] is the number of combinations that make amount a, with dp[0] equal to 1.\nFor each coin, loop a from the coin value up to the amount and add dp[a - coin] to dp[a].\nPutting coins in the outer loop counts each combination once regardless of order.\nTime O(coins x amount), space O(amount)."
+    },
+    {
+     "id": "dsa-17-d",
+     "text": "Target Sum: count plus-minus sign assignments reaching the target",
+     "url": "https://leetcode.com/problems/target-sum/",
+     "level": "medium",
+     "hint": "Turn it into choosing a subset with a fixed sum.",
+     "answer": "Let P be the sum of numbers given plus. Then P = (total + target) / 2.\nIf total + target is odd or the target's absolute value exceeds total, return 0.\nCount subsets that sum to P with 0/1 knapsack: dp[0] is 1, and for each number loop s from P down to the number adding dp[s - number].\nLooping downward stops a number being used twice.\nTime O(n x P), space O(P). A cache keyed on (index, running sum) also works."
+    },
+    {
+     "id": "dsa-17-e",
+     "text": "Edit Distance: fewest insert, delete, replace operations between words",
+     "url": "https://leetcode.com/problems/edit-distance/",
+     "level": "medium",
+     "hint": "Look at the last characters: equal means free, otherwise try three edits.",
+     "answer": "dp[i][j] is the cost to turn the first i characters of word1 into the first j of word2.\nBase: dp[i][0] is i and dp[0][j] is j.\nIf the last characters match, dp[i][j] is dp[i-1][j-1].\nOtherwise it is 1 plus the min of dp[i-1][j] (delete), dp[i][j-1] (insert) and dp[i-1][j-1] (replace).\nTime O(m n), space O(m n), reducible to O(n)."
+    }
+   ]
+  },
+  {
+   "id": "dsa-18",
+   "title": "Tries",
+   "minutes": 40,
+   "learn": "Cues: prefix, autocomplete, starts with, dictionary of words, wildcard search, many words searched in a grid.\nA trie is a tree where each edge is a character and each path from the root spells a prefix.\nEach node has a dict of children and a flag that says a word ends here.\nInsert and search walk one node per character, so they cost O(L) for a word of length L, no matter how many words are stored.\nUse a trie when you run many prefix queries. For a single exact lookup a set is simpler.\nWildcard search: on a dot, try every child with DFS.\nGrid plus word list: build a trie of the words and DFS the grid while walking the trie, so dead prefixes are cut at once.\nSpace is O(total characters) in the worst case.",
+   "code": "class TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.is_word = False\n\nclass Trie:\n    def __init__(self):\n        self.root = TrieNode()\n\n    def insert(self, word):\n        node = self.root\n        for ch in word:\n            node = node.children.setdefault(ch, TrieNode())\n        node.is_word = True\n\n    def _walk(self, prefix):\n        node = self.root\n        for ch in prefix:\n            node = node.children.get(ch)\n            if node is None:\n                return None\n        return node\n\n    def search(self, word):\n        node = self._walk(word)\n        return node is not None and node.is_word\n\n    def starts_with(self, prefix):\n        return self._walk(prefix) is not None",
+   "tasks": [
+    {
+     "id": "dsa-18-a",
+     "text": "Longest Common Prefix: longest prefix shared by all strings",
+     "url": "https://leetcode.com/problems/longest-common-prefix/",
+     "level": "easy",
+     "hint": "Compare the strings column by column.",
+     "answer": "Take the first string as the reference.\nFor each position i, check that every other string has the same character at i.\nStop at the first mismatch or when a string runs out, and return the prefix up to i.\nA trie also works: walk down while each node has one child and is not a word end.\nTime O(total characters), space O(1)."
+    },
+    {
+     "id": "dsa-18-b",
+     "text": "Implement Trie: build insert, search and startsWith for words",
+     "url": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+     "level": "medium",
+     "hint": "Each node needs a children dict and an end-of-word flag.",
+     "answer": "Insert: walk from the root, creating missing child nodes, and set the flag on the last node.\nSearch: walk the characters. Fail if a child is missing. Succeed only if the last node has the flag.\nStartsWith: same walk, but succeed if the walk finishes.\nEach operation O(L) time. Space O(total characters)."
+    },
+    {
+     "id": "dsa-18-c",
+     "text": "Design Add and Search Words: word store supporting dot wildcard search",
+     "url": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+     "level": "medium",
+     "hint": "A dot means try every child at that position.",
+     "answer": "Add is a normal trie insert.\nSearch is a DFS with a node and an index into the word.\nAt the end of the word return the node's flag.\nFor a normal letter follow that child or fail. For a dot, recurse into every child and return True if any succeeds.\nTime O(L) without dots and up to O(26^d x L) with d dots. Space O(total characters)."
+    },
+    {
+     "id": "dsa-18-d",
+     "text": "Word Search II: find all dictionary words present in a grid",
+     "url": "https://leetcode.com/problems/word-search-ii/",
+     "level": "hard",
+     "hint": "Search all words at once by walking a trie alongside the grid DFS.",
+     "answer": "Insert every word into a trie and store the full word at its end node.\nStart a DFS from each cell with the trie root.\nAt a cell, move to the child for its letter, or stop if there is none.\nIf that node holds a word, add it to the result and clear it to avoid duplicates.\nMark the cell, explore four neighbours, restore the cell.\nRemove trie nodes that have no children left to prune later searches.\nTime O(m n 4 x 3^(L-1)) in the worst case, space O(total characters)."
+    }
+   ]
+  },
+  {
+   "id": "dsa-19",
+   "title": "Prefix sums",
+   "minutes": 40,
+   "learn": "Cues: sum of a range, many range queries, number of subarrays with sum k, subarray divisible by k, numbers can be negative.\nBuild prefix[i] as the sum of the first i elements, with prefix[0] equal to 0.\nThen the sum of elements from index l to r inclusive is prefix[r + 1] - prefix[l]. Building is O(n), each query O(1).\nCounting subarrays with sum k: a subarray ending here has sum k when an earlier prefix equals the current prefix minus k.\nSo keep a dict of how many times each prefix sum has been seen, and seed it with {0: 1}.\nThis works with negative numbers, where a sliding window does not.\nThe same idea covers products (prefix and suffix products), 2-D grids, and remainders modulo k.\n2-D: P[r+1][c+1] = grid[r][c] + P[r][c+1] + P[r+1][c] - P[r][c].",
+   "code": "from collections import defaultdict\nfrom itertools import accumulate\n\ndef build_prefix(nums):\n    return [0] + list(accumulate(nums))\n\ndef range_sum(prefix, left, right):    # inclusive indices\n    return prefix[right + 1] - prefix[left]\n\ndef count_subarrays_with_sum(nums, k):\n    seen = defaultdict(int)\n    seen[0] = 1                        # the empty prefix\n    total = count = 0\n    for x in nums:\n        total += x\n        count += seen[total - k]\n        seen[total] += 1\n    return count",
+   "tasks": [
+    {
+     "id": "dsa-19-a",
+     "text": "Range Sum Query Immutable: answer many inclusive range-sum queries",
+     "url": "https://leetcode.com/problems/range-sum-query-immutable/",
+     "level": "easy",
+     "hint": "Pay O(n) once so each query is a single subtraction.",
+     "answer": "In the constructor build prefix with a leading 0.\nA query from left to right returns prefix[right + 1] - prefix[left].\nBuild O(n), query O(1), space O(n)."
+    },
+    {
+     "id": "dsa-19-b",
+     "text": "Find Pivot Index: index where left sum equals right sum",
+     "url": "https://leetcode.com/problems/find-pivot-index/",
+     "level": "easy",
+     "hint": "The right sum is the total minus the left sum minus the current value.",
+     "answer": "Compute the total.\nWalk the array with a running left sum.\nAt index i, if left equals total - left - nums[i], return i.\nThen add nums[i] to left.\nReturn -1 if no index works.\nTime O(n), space O(1)."
+    },
+    {
+     "id": "dsa-19-c",
+     "text": "Product of Array Except Self: product of all other elements, no division",
+     "url": "https://leetcode.com/problems/product-of-array-except-self/",
+     "level": "medium",
+     "hint": "Each answer is the product of everything before times everything after.",
+     "answer": "First pass left to right: store in result[i] the product of all elements before i.\nSecond pass right to left: keep a running product of elements after i and multiply it into result[i].\nNo division is used, so zeros are handled naturally.\nTime O(n), extra space O(1) besides the output."
+    },
+    {
+     "id": "dsa-19-d",
+     "text": "Subarray Sum Equals K: count contiguous subarrays summing to k",
+     "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+     "level": "medium",
+     "hint": "Two prefix sums that differ by k mark a subarray with sum k.",
+     "answer": "Keep a dict of prefix sum counts seeded with 0 seen once.\nFor each number, add it to the running sum.\nAdd to the answer the number of times running sum minus k has been seen.\nThen record the running sum.\nSliding window fails here because numbers can be negative.\nTime O(n), space O(n)."
+    },
+    {
+     "id": "dsa-19-e",
+     "text": "Continuous Subarray Sum: find length-two-plus subarray summing to multiple of k",
+     "url": "https://leetcode.com/problems/continuous-subarray-sum/",
+     "level": "medium",
+     "hint": "Two prefix sums with the same remainder differ by a multiple of k.",
+     "answer": "Keep a dict from remainder to the earliest index where it appeared, seeded with remainder 0 at index -1.\nFor each index, update the running sum modulo k.\nIf the remainder was seen before and the distance is at least 2, return True.\nOnly store a remainder the first time, to keep the earliest index.\nTime O(n), space O(min(n, k))."
+    }
+   ]
+  },
+  {
+   "id": "dsa-20",
+   "title": "Bit manipulation",
+   "minutes": 30,
+   "learn": "Cues: appears once while others appear twice, no extra memory, count set bits, powers of two, do arithmetic without plus.\nXOR facts: a ^ a is 0, a ^ 0 is a, and order does not matter. XOR of a whole list cancels all pairs.\nn & (n - 1) clears the lowest set bit. A positive n is a power of two when n & (n - 1) is 0.\nn & 1 tests the lowest bit. n >> 1 halves. 1 << k is the mask for bit k.\nSet bit k with n | (1 << k). Clear it with n & ~(1 << k). Test it with (n >> k) & 1.\nPython integers have no fixed width. When a problem assumes 32 bits, mask with 0xFFFFFFFF and convert negatives by hand.\nA subset of n items can be stored as an n-bit number, which is useful as a DP state for small n.\nThis topic is asked less often. Know the five or six tricks and move on.",
+   "code": "def single_number(nums):\n    result = 0\n    for x in nums:\n        result ^= x\n    return result\n\ndef count_set_bits(n):\n    count = 0\n    while n:\n        n &= n - 1                     # drop the lowest set bit\n        count += 1\n    return count\n\ndef is_power_of_two(n):\n    return n > 0 and n & (n - 1) == 0\n\ndef add_32bit(a, b):                   # sum without + or -\n    mask = 0xFFFFFFFF\n    while b & mask:\n        a, b = a ^ b, (a & b) << 1\n    a &= mask\n    return a if a <= 0x7FFFFFFF else ~(a ^ mask)",
+   "tasks": [
+    {
+     "id": "dsa-20-a",
+     "text": "Single Number: find the value that appears only once",
+     "url": "https://leetcode.com/problems/single-number/",
+     "level": "easy",
+     "hint": "XOR cancels equal pairs.",
+     "answer": "XOR all numbers together starting from 0.\nEvery value that appears twice cancels to 0, leaving the single one.\nTime O(n), space O(1)."
+    },
+    {
+     "id": "dsa-20-b",
+     "text": "Number of 1 Bits: count set bits in an integer",
+     "url": "https://leetcode.com/problems/number-of-1-bits/",
+     "level": "easy",
+     "hint": "n & (n - 1) removes one set bit each time.",
+     "answer": "Loop while n is not zero.\nReplace n with n & (n - 1) and add one to the count.\nThe loop runs once per set bit.\nTime O(number of set bits), at most 32. Space O(1)."
+    },
+    {
+     "id": "dsa-20-c",
+     "text": "Counting Bits: set-bit counts for every number up to n",
+     "url": "https://leetcode.com/problems/counting-bits/",
+     "level": "easy",
+     "hint": "The count for i reuses the count for i with its last bit removed.",
+     "answer": "Make an array of n + 1 zeros.\nFor i from 1 to n, bits[i] is bits[i >> 1] plus (i & 1).\nThis is a small DP on the number's own bits.\nTime O(n), space O(n) for the output."
+    },
+    {
+     "id": "dsa-20-d",
+     "text": "Missing Number: find the absent value in range zero to n",
+     "url": "https://leetcode.com/problems/missing-number/",
+     "level": "easy",
+     "hint": "XOR every index and every value together.",
+     "answer": "Start with n.\nFor each index i, XOR in both i and nums[i].\nEverything present cancels and the missing number remains.\nAlternative: n (n + 1) / 2 minus the sum of the array.\nTime O(n), space O(1)."
+    },
+    {
+     "id": "dsa-20-e",
+     "text": "Sum of Two Integers: add two integers without plus or minus",
+     "url": "https://leetcode.com/problems/sum-of-two-integers/",
+     "level": "medium",
+     "hint": "XOR adds without carry, AND shifted left is the carry.",
+     "answer": "Repeat: the partial sum is a XOR b and the carry is (a AND b) shifted left by one.\nSet a to the partial sum and b to the carry until the carry is zero.\nIn Python, keep values inside 32 bits with the mask 0xFFFFFFFF, because integers never overflow.\nAt the end, if the result is above 0x7FFFFFFF convert it back to a negative number.\nTime O(32), space O(1)."
+    }
+   ]
+  },
+  {
+   "id": "dsa-21",
+   "title": "Shortest paths (Dijkstra)",
+   "minutes": 45,
+   "learn": "Cues: weighted graph, cheapest or fastest route, minimum time for a signal to reach all nodes, minimise the worst step on a path.\nBFS is enough when all edges cost the same. With non-negative weights use Dijkstra. With negative weights use Bellman-Ford.\nDijkstra: a min-heap of (distance, node). Pop the closest node, relax its edges, push the improved neighbours.\nPython has no decrease-key, so push duplicates and skip a popped entry whose distance is worse than the best known.\nThe first time a node is popped, its distance is final.\nVariants: the cost of a path can be the max edge on it (minimum effort, swim in rising water). Replace the sum with max.\nA limit on the number of stops: use Bellman-Ford for k + 1 rounds, or add stops to the state.\nTime O((V + E) log V) with a binary heap. Space O(V + E).",
+   "code": "import heapq\nfrom collections import defaultdict\n\ndef dijkstra(n, edges, source):\n    \"\"\"edges: (u, v, w) directed, w >= 0, nodes 0..n-1. Returns list of distances.\"\"\"\n    graph = defaultdict(list)\n    for u, v, w in edges:\n        graph[u].append((v, w))\n    dist = [float(\"inf\")] * n\n    dist[source] = 0\n    heap = [(0, source)]\n    while heap:\n        d, node = heapq.heappop(heap)\n        if d > dist[node]:\n            continue                   # stale entry\n        for nxt, w in graph[node]:\n            nd = d + w\n            if nd < dist[nxt]:\n                dist[nxt] = nd\n                heapq.heappush(heap, (nd, nxt))\n    return dist",
+   "tasks": [
+    {
+     "id": "dsa-21-a",
+     "text": "Network Delay Time: time for a signal to reach every node",
+     "url": "https://leetcode.com/problems/network-delay-time/",
+     "level": "medium",
+     "hint": "The answer is the largest of the shortest distances from the source.",
+     "answer": "Build an adjacency list of the directed weighted edges.\nRun Dijkstra from node k.\nIf any node is unreachable, return -1. Otherwise return the maximum distance.\nRemember nodes are numbered from 1.\nTime O(E log V), space O(V + E)."
+    },
+    {
+     "id": "dsa-21-b",
+     "text": "Path With Minimum Effort: grid path minimising the largest height step",
+     "url": "https://leetcode.com/problems/path-with-minimum-effort/",
+     "level": "medium",
+     "hint": "The cost of a path is its worst step, not the sum.",
+     "answer": "Run Dijkstra on grid cells starting at the top-left with effort 0.\nMoving to a neighbour gives effort max(current effort, absolute height difference).\nPush the neighbour if this beats its best known effort.\nReturn the effort when the bottom-right cell is popped.\nTime O(m n log(m n)), space O(m n). Binary search on the effort plus BFS also works."
+    },
+    {
+     "id": "dsa-21-c",
+     "text": "Cheapest Flights Within K Stops: lowest fare using at most k stops",
+     "url": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
+     "level": "medium",
+     "hint": "At most k stops means at most k + 1 flights.",
+     "answer": "Use Bellman-Ford limited to k + 1 rounds.\nStart with prices at infinity except the source at 0.\nIn each round copy the prices, then relax every flight using the previous round's prices and writing into the copy.\nThe copy prevents chaining two flights in one round.\nReturn the destination price, or -1 if it is still infinity.\nTime O(k x E), space O(V)."
+    },
+    {
+     "id": "dsa-21-d",
+     "text": "Swim in Rising Water: earliest time to cross a rising-water grid",
+     "url": "https://leetcode.com/problems/swim-in-rising-water/",
+     "level": "hard",
+     "hint": "Minimise the highest cell on the path from corner to corner.",
+     "answer": "Push the top-left cell on a min-heap with its own height as the time.\nPop the cell with the smallest time. If it is the bottom-right, return the time.\nFor each unvisited neighbour, mark it visited and push max(current time, neighbour height).\nThis is Dijkstra where path cost is the max cell value.\nTime O(n^2 log n), space O(n^2)."
+    }
+   ]
+  },
+  {
+   "id": "dsa-22",
+   "title": "Design-style problems",
+   "minutes": 45,
+   "learn": "Cues: implement a class, design a cache, every operation must be O(1) or O(log n), get and put, a stream of calls.\nThe task is to combine basic structures so that every required operation is fast.\nStart by listing the operations and the target complexity for each. Then pick structures to match.\nCommon pairings: dict plus doubly linked list for LRU, dict plus list for random access with O(1) delete, dict plus sorted list with binary search for time-based lookups, dict plus heap for top items.\nIn Python, OrderedDict gives move_to_end and popitem(last=False), which is an LRU in a few lines.\nMany interviewers then ask you to build the linked list by hand, so practise both versions.\nTalk about the API first, write clean small methods, and name invariants, for example the list is ordered from oldest to newest.\nThese rounds also check code quality: naming, helper methods, and edge cases such as capacity one.",
+   "code": "from collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.data = OrderedDict()      # oldest first, newest last\n\n    def get(self, key):\n        if key not in self.data:\n            return -1\n        self.data.move_to_end(key)\n        return self.data[key]\n\n    def put(self, key, value):\n        if key in self.data:\n            self.data.move_to_end(key)\n        self.data[key] = value\n        if len(self.data) > self.capacity:\n            self.data.popitem(last=False)   # evict least recently used",
+   "tasks": [
+    {
+     "id": "dsa-22-a",
+     "text": "LRU Cache: fixed-size cache evicting the least recently used",
+     "url": "https://leetcode.com/problems/lru-cache/",
+     "level": "medium",
+     "hint": "A dict finds the node, a doubly linked list keeps the usage order.",
+     "answer": "Keep a dict from key to node and a doubly linked list with dummy head and tail.\nThe node next to the tail is the most recent, the node next to the head is the oldest.\nGet: if the key is missing return -1. Otherwise unlink the node, insert it at the recent end, and return its value.\nPut: if the key exists, update and move it. Otherwise create a node, insert it, and if the size passes capacity remove the oldest node and delete its key from the dict.\nStore the key inside the node so eviction can clean the dict.\nGet and put O(1), space O(capacity)."
+    },
+    {
+     "id": "dsa-22-b",
+     "text": "Time Based Key-Value Store: get the value at or before a timestamp",
+     "url": "https://leetcode.com/problems/time-based-key-value-store/",
+     "level": "medium",
+     "hint": "Timestamps for a key arrive in increasing order, so the list is already sorted.",
+     "answer": "Keep a dict from key to a list of (timestamp, value) pairs.\nSet appends to the list.\nGet runs a binary search for the rightmost pair whose timestamp is at most the query.\nReturn its value, or an empty string if there is none.\nSet O(1), get O(log n), space O(n)."
+    },
+    {
+     "id": "dsa-22-c",
+     "text": "Insert Delete GetRandom O(1): set with constant-time random element",
+     "url": "https://leetcode.com/problems/insert-delete-getrandom-o1/",
+     "level": "medium",
+     "hint": "To delete from the middle of a list in O(1), swap with the last element.",
+     "answer": "Keep a list of values and a dict from value to its index in the list.\nInsert: if absent, append and record the index.\nRemove: look up the index, copy the last value into that slot, update that value's index, pop the list, delete the key.\nGetRandom: random.choice on the list.\nAll operations O(1) on average, space O(n)."
+    },
+    {
+     "id": "dsa-22-d",
+     "text": "Design Twitter: post, follow, unfollow and a ten-item news feed",
+     "url": "https://leetcode.com/problems/design-twitter/",
+     "level": "medium",
+     "hint": "The feed is a merge of several lists that are each sorted by time.",
+     "answer": "Keep a global counter as the time, a dict from user to their list of (time, tweet id), and a dict from user to a set of followees.\nPost appends to the user's list.\nFeed: for the user and each followee, push their latest tweet on a heap keyed by time, newest first.\nPop up to ten times. After each pop, push the previous tweet from the same user.\nFollow and unfollow add to or discard from the set.\nFeed O(F + 10 log F) for F followees. Space O(users + tweets + follow links)."
+    },
+    {
+     "id": "dsa-22-e",
+     "text": "LFU Cache: cache evicting the least frequently used key",
+     "url": "https://leetcode.com/problems/lfu-cache/",
+     "level": "hard",
+     "hint": "Group keys by use count and remember the smallest count.",
+     "answer": "Keep a dict from key to (value, count).\nKeep a dict from count to an OrderedDict of keys, which preserves recency inside one count.\nTrack min_count.\nTouching a key moves it from its count bucket to the next one. If its old bucket was the min and is now empty, raise min_count.\nPut on a new key when full: evict the oldest key in the min_count bucket, then insert the new key with count 1 and set min_count to 1.\nHandle capacity 0.\nGet and put O(1), space O(capacity)."
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  "Starting to code in the first two minutes without asking a single clarifying question or agreeing the approach with the interviewer.",
+  "Going silent while thinking or typing. The interviewer cannot give credit for reasoning they cannot hear.",
+  "Reciting a memorised solution. Interviewers now use reworded variants and follow-up questions, and a memorised answer falls apart at the first twist.",
+  "Skipping the brute force and then freezing while hunting for the perfect solution. A stated baseline earns credit and often points to the optimisation.",
+  "Declaring the code finished without tracing an example by hand, so the interviewer finds the bug instead of you.",
+  "Forgetting edge cases: empty input, one element, duplicates, negative numbers, answer at the boundary.",
+  "Wrong or missing complexity, for example forgetting the cost of sorting, slicing, string concatenation, or the recursion stack.",
+  "Ignoring or arguing with hints. A hint is information. Use it quickly and say how it changes your plan.",
+  "Poor time control: twenty minutes on the first problem's small details when a second problem or a follow-up is still to come.",
+  "Practising only with autocomplete, a run button and AI help, then having to write code in a plain editor or on a whiteboard in person."
+ ],
+ "sources": [
+  {
+   "title": "interviewing.io: How is AI changing interview processes? Not much and a whole lot (interviewer survey, updated October 2025)",
+   "url": "https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot"
+  },
+  {
+   "title": "The Pragmatic Engineer: The Pulse 146, how AI is changing tech interviews (September 2025)",
+   "url": "https://newsletter.pragmaticengineer.com/p/the-pulse-146"
+  },
+  {
+   "title": "interviewing.io: How hard is it to cheat with ChatGPT in technical interviews",
+   "url": "https://interviewing.io/blog/how-hard-is-it-to-cheat-with-chatgpt-in-technical-interviews"
+  },
+  {
+   "title": "interviewing.io: How to use AI in Meta's AI-assisted coding interview",
+   "url": "https://interviewing.io/blog/how-to-use-ai-in-meta-s-ai-assisted-coding-interview-with-real-prompts-and-examples"
+  },
+  {
+   "title": "Axios: Companies embrace in-person interviews to dodge the chatbots (August 2025)",
+   "url": "https://www.axios.com/2025/08/12/in-person-job-interview-artificial-intelligence"
+  },
+  {
+   "title": "Entrepreneur: Google and McKinsey bring back in-person interviews to combat AI cheating",
+   "url": "https://www.entrepreneur.com/business-news/google-mckinsey-reintroduce-in-person-interviews-due-to-ai/496041"
+  },
+  {
+   "title": "Tech Interview Handbook: coding interview rubrics (communication, problem solving, technical competency, testing)",
+   "url": "https://www.techinterviewhandbook.org/coding-signals/"
+  },
+  {
+   "title": "Tech Interview Handbook: best practice questions (Blind 75 by week)",
+   "url": "https://www.techinterviewhandbook.org/best-practice-questions/"
+  },
+  {
+   "title": "Tech Interview Handbook: Grind 75",
+   "url": "https://www.techinterviewhandbook.org/grind75/"
+  },
+  {
+   "title": "NeetCode: practice lists (NeetCode 150)",
+   "url": "https://neetcode.io/practice"
+  },
+  {
+   "title": "NeetCode solutions repository (problem list with LeetCode slugs)",
+   "url": "https://github.com/neetcode-gh/leetcode"
+  },
+  {
+   "title": "Exponent: Google coding interview rubric",
+   "url": "https://www.tryexponent.com/blog/google-coding-interview-rubric"
+  }
+ ]
+}

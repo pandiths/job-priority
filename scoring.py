@@ -10,6 +10,9 @@ from ats_score import score as ats, text_of  # noqa: E402
 
 WEIGHTS = dict(fit=30, timing=20, level=15, sponsor=15, brand=15, location=5)
 APPLY_NOW, STRONG = 82, 62
+# Skanda's full-time experience: Cognizant Sept 2021 to May 2024, plus Software Solutions USA since Jul 2026.
+MY_YEARS = 3
+BLOCK_YEARS = MY_YEARS + 2  # 5+ years: screened out almost everywhere
 
 TIER1 = "google meta apple microsoft amazon nvidia netflix openai anthropic tiktok bytedance databricks stripe uber airbnb linkedin snowflake xai waymo".split()
 TIER2 = "salesforce adobe snap snapchat pinterest coinbase figma doordash lyft robinhood reddit instacart cloudflare datadog discord dropbox roblox scale scaleai cursor cognition perplexity notion ramp plaid rippling rubrik mongodb elastic cisco intel paypal qualcomm walmart capitalone hudsonrivertrading janestreet jumptrading cerebras togetherai anyscale glean harvey sierra palantir block samsara twilio atlassian workday expedia".split()
@@ -109,7 +112,9 @@ def required_years(text):
 def sponsor_signal(text):
     """Sentence-level, because a bare "H-1B" often sits inside a refusal (Roblox) and a refusal can follow a yes (Anthropic)."""
     yes = no = False
-    for sent in re.split(r"(?<=[.!?])\s+|\n+", text or ""):
+    # "e.g." and "i.e." aren't sentence ends: Capital One's "will not sponsor ... (e.g. H1B, F-1 OPT ...)" split there and read as a yes.
+    text = re.sub(r"\b(e\.g|i\.e|incl|etc)\.", r"\1", text or "", flags=re.I)
+    for sent in re.split(r"(?<=[.!?])\s+|\n+", text):
         if not SPONSOR_WORD.search(sent) or VISA_QUESTION.search(sent):
             continue
         if NEGATION.search(sent):
@@ -121,11 +126,15 @@ def sponsor_signal(text):
 
 def blocked(job, years):
     text = job.get("text") or ""
+    if years is not None and years >= BLOCK_YEARS:
+        return f"Requires {years}+ years; you have about {MY_YEARS}"
     for reason, pat in BLOCKS:
         if re.search(pat, text, re.I):
             return reason
     if sponsor_signal(text) == "no":
         return "No visa sponsorship"
+    if re.search(r"\b[SLP]MTS\b", job.get("title") or ""):
+        return "Senior level (SMTS/LMTS/PMTS need 5+ years)"
     if re.search(r"public sector|federal|government|\bdod\b", job.get("title") or "", re.I):
         return "Public sector role, usually citizens only"
     if GRAD_ONLY.search(text) and not re.search(r"recent graduate", text, re.I):
@@ -169,7 +178,7 @@ def level_score(years, title, seniority):
         return 100
     if years is None:
         return 65
-    return {0: 70, 1: 80, 2: 100, 3: 90, 4: 70, 5: 50, 6: 35}.get(years, 20)
+    return {0: 70, 1: 80, 2: 100, 3: 90, 4: 30}.get(years, 10)  # 4 = one year short of the minimum: allowed, ranked well down
 
 
 def brand_score(company):
